@@ -21,7 +21,7 @@ Re-verify on the fork with `npm run preflight` (it re-runs `tsc` twice and the f
 | Measurement | Value |
 |---|---|
 | `npm run typecheck` | clean (TypeScript 6.0.3, strict, noUnusedLocals) |
-| `npm test` | 45 tests in 2 files, coverage thresholds pass (94.7% lines, 80.3% branches, 95.0% functions, 92.9% statements) |
+| `npm test` | 47 tests in 3 files, coverage thresholds pass (95.2% lines, 81.4% branches, 95.8% functions, 93.5% statements) |
 | `npm run demo:fixture` | 5 queued files: 2 accepted (`ACCEPT_TYPE_ONLY`), 1 runtime-flagged, 2 `NEEDS_HUMAN` (cheat ×3 attempts, `eval()` risk); stage errors 10 → 3; audit passes |
 | `npm run verify:fixture` | kill -9 during Typist → resume `from=typist`, Analyst ran once, audit passes |
 

@@ -1,7 +1,7 @@
 {
-  "receiptId": "73036c03e00cf6d4",
-  "ts": "2026-12-21T09:58:24.208Z",
-  "runId": "noImplicitAny-20261221095808",
+  "receiptId": "f48e7ff6e48ae9d4",
+  "ts": "2026-12-21T10:13:17.219Z",
+  "runId": "noImplicitAny-20261221101302",
   "itemId": "src/runtime-shift.ts",
   "file": "src/runtime-shift.ts",
   "attempt": 1,
@@ -34,7 +34,7 @@
     "ran": true,
     "passed": true,
     "total": 0,
-    "durationMs": 185
+    "durationMs": 173
   },
   "sonar": {
     "gate": "SKIPPED_FIXTURE",
@@ -52,6 +52,6 @@
     "risk": "LOW"
   },
   "model": "scripted-analyst (rules-based)",
-  "baseSha": "aa95e38111cbd312b8eb7eeb45d18f0f94de5368",
+  "baseSha": "36f0e38df7471675a7aa1c4f8144be983f9b9b95",
   "patch": "/workspace/chats/14c1ac44b75b96129ca5c15f/ratchet/.ratchet-demo/run/patches/src-runtime-shift-ts-a1.patch"
 }

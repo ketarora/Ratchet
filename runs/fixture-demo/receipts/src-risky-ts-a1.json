@@ -1,7 +1,7 @@
 {
-  "receiptId": "08ed244e7e55b13d",
-  "ts": "2026-12-21T09:58:22.978Z",
-  "runId": "noImplicitAny-20261221095808",
+  "receiptId": "a21b2ec383871d39",
+  "ts": "2026-12-21T10:13:15.943Z",
+  "runId": "noImplicitAny-20261221101302",
   "itemId": "src/risky.ts",
   "file": "src/risky.ts",
   "attempt": 1,
@@ -53,5 +53,5 @@
     "risk": "HIGH"
   },
   "model": "scripted-analyst (rules-based)",
-  "baseSha": "aa95e38111cbd312b8eb7eeb45d18f0f94de5368"
+  "baseSha": "36f0e38df7471675a7aa1c4f8144be983f9b9b95"
 }

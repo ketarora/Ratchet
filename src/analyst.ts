@@ -12,8 +12,15 @@ export const ANALYST_INSTRUCTIONS = [
 ].join(" ");
 
 const MAX_ERROR_LINES = 40;
+const MAX_SOURCE_LINES = 80;
+const MAX_SOURCE_LINE_LENGTH = 200;
 
-export function buildAnalystPrompt(item: QueueItem, attempt: number, retryReasons: string[]): string {
+export function buildAnalystPrompt(
+  item: QueueItem,
+  attempt: number,
+  retryReasons: string[],
+  source = "",
+): string {
   const lines = [
     `ITEM: ${item.file}`,
     `ATTEMPT: ${attempt}`,
@@ -27,6 +34,19 @@ export function buildAnalystPrompt(item: QueueItem, attempt: number, retryReason
   if (retryReasons.length > 0) {
     lines.push("PREVIOUS ATTEMPT WAS REJECTED:");
     lines.push(...retryReasons.map((reason) => `- ${reason}`));
+  }
+  const sourceLines = source.replace(/\r\n/g, "\n").split("\n");
+  if (source.trim() !== "") {
+    const shownCount = Math.min(sourceLines.length, MAX_SOURCE_LINES);
+    lines.push(`FILE CONTENT (first ${shownCount} of ${sourceLines.length} lines; line numbers on the left):`);
+    for (let i = 0; i < shownCount; i += 1) {
+      const raw = sourceLines[i] ?? "";
+      const text = raw.length > MAX_SOURCE_LINE_LENGTH ? `${raw.slice(0, MAX_SOURCE_LINE_LENGTH)}…` : raw;
+      lines.push(`${String(i + 1).padStart(4, " ")}| ${text}`);
+    }
+    if (sourceLines.length > MAX_SOURCE_LINES) {
+      lines.push(`... ${sourceLines.length - MAX_SOURCE_LINES} more lines not shown`);
+    }
   }
   lines.push("Decide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.");
   return lines.join("\n");

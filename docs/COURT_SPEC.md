@@ -61,3 +61,5 @@ Caveat: enums, namespaces, parameter properties, decorator metadata and value-ca
 10. Complexity increase → REJECT (unit + fixture `runtime-shift` attempt variant).
 11. Receipt deterministic: same inputs → same id; changing only Sonar or test duration keeps the id (unit).
 12. Real-mode Sonar gate: red gate → reject with condition + issue feedback → retry → green gate → only the green commit stays on staging (`test/flow.test.ts`, mocked HTTP + local bare remote).
+13. Real-mode gate timeout (`NONE` forever) → `HELD_SONAR`, commit rolled back locally and on the remote, audit still passes (`test/flow.test.ts`).
+14. Live Omega Analyst path: with `OMEGA_LIVE_MODEL=openai-compatible:mock-model` and a local mock server, the prompt carries the file excerpt, the reply is recorded with `source: "live"` and the receipt names the model (`test/live-analyst.test.ts`).

@@ -4,7 +4,7 @@
 
 ## Headline
 
-- Shift window: 2026-12-21T09:58:08.734Z → 2026-12-21T09:58:26.948Z (18.2s)
+- Shift window: 2026-12-21T10:13:02.325Z → 2026-12-21T10:13:19.812Z (17.5s)
 - Files: 2 accepted · 1 runtime-flagged · 2 need you · 0 held by Sonar · 0 not reached (of 5 queued)
 - Ratchet (noImplicitAny, stage errors in scope): 10 → 3 (7 closed)
 - Stop reason: queue_exhausted
@@ -19,8 +19,8 @@
 
 | File | Errors | Emit identical | Receipt | Gate |
 | --- | --- | --- | --- | --- |
-| `src/format.ts` | 3 → 0 | yes | `58adb0a849ffb909` | SKIPPED_FIXTURE |
-| `src/money.ts` | 4 → 0 | yes | `fd8e820dd877749d` | SKIPPED_FIXTURE |
+| `src/format.ts` | 3 → 0 | yes | `cfb1efe979633e22` | SKIPPED_FIXTURE |
+| `src/money.ts` | 4 → 0 | yes | `1912c7eb8c801bb0` | SKIPPED_FIXTURE |
 
 ## Cheat Log
 
@@ -30,10 +30,10 @@
 
 ## What went wrong
 
-- 2026-12-21T09:58:17.526Z: resumed src/money.ts (attempt 1) from typist (superstep 1; kept input,analyst)
-- 2026-12-21T09:58:20.233Z: attempt 1 on src/cheat.ts rejected — cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)
-- 2026-12-21T09:58:21.593Z: attempt 2 on src/cheat.ts rejected — cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)
-- 2026-12-21T09:58:22.879Z: attempt 3 on src/cheat.ts rejected — cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)
+- 2026-12-21T10:13:10.862Z: resumed src/money.ts (attempt 1) from typist (superstep 1; kept input,analyst)
+- 2026-12-21T10:13:13.658Z: attempt 1 on src/cheat.ts rejected — cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)
+- 2026-12-21T10:13:14.743Z: attempt 2 on src/cheat.ts rejected — cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)
+- 2026-12-21T10:13:15.811Z: attempt 3 on src/cheat.ts rejected — cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)
 - Stop reason: queue_exhausted
 
 ## Needs you
@@ -46,7 +46,7 @@
 
 ## Cost & time
 
-- Wall clock: 18.2s
+- Wall clock: 17.5s
 - Tirion calls: 6 · attempts started: 7
 - Analyst model: scripted-analyst (rules-based) · Typist: fixture-scripted-editor (Tirion headless)
 - Receipts written: 7 · every number above comes from runs/ledger.jsonl and runs/receipts/

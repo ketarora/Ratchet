@@ -321,6 +321,80 @@ describe("real-mode Sonar gate with mocked GitHub/Sonar HTTP", () => {
   }, 60_000);
 });
 
+describe("real-mode Sonar gate: timeout is never a pass", () => {
+  it("holds the item as HELD_SONAR and rolls the staging branch back when the gate never decides", async () => {
+    const root = tempDir();
+    const work = join(root, "target");
+    const runDir = join(root, "run");
+    const bare = join(root, "remote.git");
+    setupFixtureRepo(work, SOURCE);
+    git(root, ["init", "-q", "--bare", bare]);
+    git(work, ["remote", "add", "origin", "https://github.com/ketarora/swagger.git"]);
+    git(work, ["config", `url.${bare}.insteadOf`, "https://github.com/ketarora/swagger.git"]);
+    const base = currentHead(work);
+    let prExists = false;
+    let gateCalls = 0;
+    const json = (data: unknown, status = 200): Response => new Response(JSON.stringify(data), { status });
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
+      const url = String(input);
+      const method = init?.method ?? "GET";
+      if (url.includes("api.github.com/repos/ketarora/swagger/pulls")) {
+        if (method === "GET") {
+          return json(prExists ? [{ number: 9, html_url: "https://github.com/ketarora/swagger/pull/9", body: null }] : []);
+        }
+        if (method === "POST") {
+          prExists = true;
+          return json({ number: 9, html_url: "https://github.com/ketarora/swagger/pull/9" }, 201);
+        }
+        return json({});
+      }
+      if (url.includes("/api/qualitygates/project_status")) {
+        gateCalls += 1;
+        return json({ projectStatus: { status: "NONE", conditions: [] } });
+      }
+      return json({}, 404);
+    }) as typeof fetch;
+    try {
+      const summary = await runNightShift(
+        fixtureOptions(work, runDir, EXPECTED, {
+          mode: "real",
+          maxAttempts: 3,
+          maxTirionCalls: 1,
+          testCommand: "node test/run.ts",
+          sonar: {
+            enabled: true,
+            hostUrl: "https://sonarcloud.io",
+            token: "sonar-token",
+            projectKey: "ketarora_swagger",
+            timeoutMs: 30,
+            pollMs: 1,
+          },
+        }),
+      );
+      expect(summary.heldSonar).toBe(1);
+      expect(summary.accepted).toBe(0);
+      expect(summary.stopReason).toBe("max_tirion_calls");
+      expect(gateCalls).toBeGreaterThan(0);
+      const receipt = readReceipts(runDir)[0];
+      expect(receipt?.verdict).toBe("ACCEPT_TYPE_ONLY");
+      expect(receipt?.sonar.gate).toBe("TIMEOUT");
+      expect(receipt?.sonar.pr).toBe(9);
+      expect(receipt?.sonar.note).toContain("no gate decision");
+      const held = readEvents(runDir).find((event) => event.itemId === "src/money.ts" && event.stage === "item" && event.status === "held_sonar");
+      expect(held?.note).toContain("pull-request gate TIMEOUT");
+      // The commit was rolled back locally and on the remote: staging == main again.
+      expect(git(work, ["rev-parse", "night-shift/staging"]).stdout.trim()).toBe(base);
+      expect(git(bare, ["rev-parse", "night-shift/staging"]).stdout.trim()).toBe(base);
+      expect(git(work, ["rev-parse", "main"]).stdout.trim()).toBe(base);
+      const audit = runAudit(runDir);
+      expect(audit.violations).toEqual([]);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  }, 60_000);
+});
+
 describe("audit invariants", () => {
   async function finishedRun(): Promise<{ work: string; runDir: string }> {
     const { work, runDir, expectedDir } = freshFixture();

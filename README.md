@@ -14,7 +14,7 @@ never commits to `main`; a human merges the staging pull request in the morning.
 | Piece | Status |
 |---|---|
 | Fixture/demo pipeline (`npm run demo:fixture`) | **Working and tested.** 5 fixture files → 2 accepted (`ACCEPT_TYPE_ONLY`), 1 runtime-flagged, 2 need a human (cheat ×3, eval risk). Labelled `FIXTURE / DEMO MODE` everywhere. |
-| Automated tests | `npm test` → 45 tests, coverage gates pass (94.7% lines, 80.3% branches). Includes real `git`, real `tsc`, a `kill -9` + resume test and a real-mode Sonar gate test with mocked GitHub/Sonar HTTP. |
+| Automated tests | `npm test` → 47 tests in 3 files, coverage gates pass (95.2% lines, 81.4% branches). Includes real `git`, real `tsc`, a `kill -9` + resume test, real-mode Sonar gate tests with mocked GitHub/Sonar HTTP (green; red → feedback → retry → green; timeout → `HELD_SONAR` + rollback) and the live Omega Analyst path against a local OpenAI-compatible mock server. |
 | Tier-1 kill -9 resume | `npm run verify:fixture` kills the whole process during the Typist step, resumes from the Omega checkpoint (`from=typist`), Analyst runs once, `npm run audit` passes A1–A7. |
 | Omega workflow | One durable workflow per file (Analyst agent step → Typist tool → Court tool → Gate tool → final), `checkpoint.json` saved on every `workflow.checkpointed` event, resumed with `runner.resume(...)`. |
 | SonarQube own project (CI) | Workflow `.github/workflows/ci.yml` uploads tests + lcov + scanner with `sonar.qualitygate.wait=true`. **Pending:** repo `ketarora/ratchet` not created yet at the time of writing, so no scan has run. |
@@ -76,13 +76,13 @@ npm run report              # re-render runs/morning-report.md / .html
 
 - **Real:** all Court logic, the Omega workflow + checkpoint/resume, the durable on-disk ledger, git staging/commit/PR code, Sonar client and gate polling (tested against mocked HTTP), Tirion headless invocation (`tirion --cd … --prompt @file --mode build --access workspace --prompt-permission-mode allow-and-record --format result-json --ephemeral`; tested with fake binaries), the fixture kill/resume check, CI workflow.
 - **Fixture/demo only:** `fixtures/mini-ts` + `fixtures/mini-ts-expected` and the scripted typist/analyst stand-ins. Receipts say `SKIPPED_FIXTURE`; the report says `FIXTURE / DEMO MODE`.
-- **Not done:** later ratchet stages (`strictNullChecks`, `strictFunctionTypes`, `useUnknownInCatchVariables`); a live LLM analyst has not been exercised here (no provider auth in this workspace — the scripted analyst is the default and `OMEGA_LIVE_MODEL` selects a live Omega model); the real target run itself.
+- **Not done:** later ratchet stages (`strictNullChecks`, `strictFunctionTypes`, `useUnknownInCatchVariables`); the live Omega Analyst is tested against a local OpenAI-compatible mock server (`test/live-analyst.test.ts`) but not against a paid provider (no provider auth in this workspace — the scripted analyst is the default and `OMEGA_LIVE_MODEL` selects a live Omega model); the real target run itself.
 
 ## Honest limits
 
 - **Erasable syntax:** P2 holds for type erasure. Enums, namespaces, parameter properties, decorator metadata or `verbatimModuleSyntax`-style value imports can change emit; Court treats any emit difference as `RUNTIME_FLAGGED` (the safe direction), so those files never auto-stage.
 - **Runtime fixes need a human:** a file whose only clean fix changes runtime behaviour is flagged with a patch, not merged.
-- **Analyst context:** the Analyst sees the stage errors, risk signals, test-file flag and previous rejection reasons — not call sites; the live-model prompt says so and falls back to the scripted decision if a reply is malformed or tries to `PROCEED` on a HIGH-risk file.
+- **Analyst context:** the Analyst sees the stage errors, risk signals, test-file flag, previous rejection reasons and an excerpt of the file (first 80 lines, 200 characters per line, read from the item's base commit) — not its call sites; a malformed live reply falls back to the scripted decision, and a live model may never `PROCEED` on a HIGH-risk file.
 - **Sonar lag:** the gate is polled with a timeout; no decision within the timeout (or an unreachable API) means `HELD_SONAR` + rollback, never a pass. Rollback re-pushes staging (`--force-with-lease`, `--force` fallback), so the staging branch must be crew-owned: humans only merge the PR, never commit to `night-shift/staging` during a run.
 - **Token scopes:** use a fine-grained GitHub token limited to the target fork (contents + pull requests write) and a SonarQube Cloud user token; nothing secret is written to the repo.
 - **Target sample size of one:** thresholds were tuned on `nestjs/swagger` (TS 6.0.3, vitest). `noImplicitAny` on test/e2e files often needs runtime changes (mocks typed `any`), so many test files are expected to end as `NEEDS_HUMAN` or `RUNTIME_FLAGGED`; the report states exact numbers.

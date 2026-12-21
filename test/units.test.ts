@@ -585,7 +585,15 @@ describe("analyst", () => {
   };
 
   it("builds prompts and scripted decisions", () => {
-    const prompt = buildAnalystPrompt(item, 2, ["cheat: as any at line 4"]);
+    const prompt = buildAnalystPrompt(item, 2, ["cheat: as any at line 4"], "export function f(x) {\n  return x;\n}\n");
+    expect(prompt).toContain("FILE CONTENT (first 4 of 4 lines");
+    expect(prompt).toContain("   1| export function f(x) {");
+    expect(buildAnalystPrompt(item, 1, [])).not.toContain("FILE CONTENT");
+    const longSource = Array.from({ length: 90 }, (_, i) => `const line${i + 1} = ${i + 1};${i === 0 ? "x".repeat(250) : ""}`).join("\n");
+    const longPrompt = buildAnalystPrompt(item, 1, [], longSource);
+    expect(longPrompt).toContain("FILE CONTENT (first 80 of 90 lines");
+    expect(longPrompt).toContain("... 10 more lines not shown");
+    expect(longPrompt).toContain("…");
     expect(prompt).toContain("ITEM: src/a.ts");
     expect(prompt).toContain("ATTEMPT: 2");
     expect(prompt).toContain("PREVIOUS ATTEMPT WAS REJECTED");

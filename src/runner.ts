@@ -287,6 +287,8 @@ export async function runNightShift(options: RunOptions): Promise<RunSummary> {
     appendHeartbeat(runDir, currentItem);
   }, heartbeatMs);
   heartbeat.unref();
+  // Record one beat immediately so even a very short run proves it was alive.
+  appendHeartbeat(runDir, currentItem);
 
   const budgetStop = (): string | null => {
     if (meta.maxMinutes > 0 && (now() - startedAtMs) / 60_000 >= meta.maxMinutes) return "max_minutes";
@@ -344,7 +346,9 @@ export async function runNightShift(options: RunOptions): Promise<RunSummary> {
         }
 
         const retryReasons = readJson<string[]>(join(dir, "reasons.json")) ?? [];
-        const analystPrompt = existingInput?.analystPrompt ?? buildAnalystPrompt(item, attempt, retryReasons);
+        const analystPrompt =
+          existingInput?.analystPrompt ??
+          buildAnalystPrompt(item, attempt, retryReasons, readFileAt(options.targetDir, base, item.file));
         const input: AttemptInput = existingInput ?? {
           itemId: item.id,
           attempt,
@@ -497,6 +501,7 @@ export async function runNightShift(options: RunOptions): Promise<RunSummary> {
         }
         writeJson(join(attemptDir(runDir, item.id, attempt + 1), "reasons.json"), outcome.reasons.slice(0, 12));
       }
+      appendHeartbeat(runDir, currentItem);
       if (stopReason !== "queue_exhausted") break;
     }
   } finally {
