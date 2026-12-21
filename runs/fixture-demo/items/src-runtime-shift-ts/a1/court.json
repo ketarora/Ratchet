@@ -1,0 +1,8 @@
+{
+  "verdict": "ACCEPT_RUNTIME_FLAGGED",
+  "reasons": [
+    "runtime-affecting: emitted JavaScript differs from the original"
+  ],
+  "cheat": [],
+  "receiptId": "73036c03e00cf6d4"
+}

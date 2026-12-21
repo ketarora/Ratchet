@@ -1,0 +1,7 @@
+{
+  "plan": "Add explicit type annotations to remove the noImplicitAny errors (L1: TS7006 Parameter 'value' implicitly has an 'any' type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments. Last attempt was rejected: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1).",
+  "risk": "LOW",
+  "verdict": "PROCEED",
+  "reasons": [],
+  "source": "scripted"
+}

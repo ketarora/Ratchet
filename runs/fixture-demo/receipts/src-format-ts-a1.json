@@ -1,0 +1,55 @@
+{
+  "receiptId": "58adb0a849ffb909",
+  "ts": "2026-12-21T09:58:25.761Z",
+  "runId": "noImplicitAny-20261221095808",
+  "itemId": "src/format.ts",
+  "file": "src/format.ts",
+  "attempt": 1,
+  "verdict": "ACCEPT_TYPE_ONLY",
+  "reasons": [],
+  "beforeHash": "5ad6d3657b8f753c3cbea201ca0cd094c2a130917b78a6167aca04ac806c9d43",
+  "afterHash": "022b612f9f1e269d51d26988ce70adcf1a4eb70a4040b4ea620037762e1c33d2",
+  "emitHashBefore": "8e226b63067bf81dd61fb9f9ea583140880164d347478c8dc81221bc44b802ab",
+  "emitHashAfter": "8e226b63067bf81dd61fb9f9ea583140880164d347478c8dc81221bc44b802ab",
+  "emitIdentical": true,
+  "tsc": {
+    "fileBefore": 3,
+    "fileAfter": 0,
+    "projectBefore": 6,
+    "projectAfter": 3
+  },
+  "anyCount": {
+    "before": 0,
+    "after": 0
+  },
+  "complexity": {
+    "before": 1,
+    "after": 1
+  },
+  "cheat": [],
+  "tests": {
+    "baselinePassed": true,
+    "ran": true,
+    "passed": true,
+    "total": 0,
+    "durationMs": 165
+  },
+  "sonar": {
+    "gate": "SKIPPED_FIXTURE",
+    "newIssues": 0,
+    "note": "fixture/demo mode: SonarQube gate not run"
+  },
+  "typist": {
+    "provider": "fixture",
+    "exitCode": 0,
+    "durationMs": 1,
+    "changed": true
+  },
+  "analyst": {
+    "source": "scripted",
+    "verdict": "PROCEED",
+    "risk": "LOW"
+  },
+  "model": "scripted-analyst (rules-based)",
+  "baseSha": "aa95e38111cbd312b8eb7eeb45d18f0f94de5368"
+}

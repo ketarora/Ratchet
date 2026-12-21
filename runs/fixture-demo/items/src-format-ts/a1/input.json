@@ -1,0 +1,6 @@
+{
+  "itemId": "src/format.ts",
+  "attempt": 1,
+  "baseSha": "aa95e38111cbd312b8eb7eeb45d18f0f94de5368",
+  "analystPrompt": "ITEM: src/format.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (3):\n- L3: TS7006 Parameter 'items' implicitly has an 'any' type.\n- L11: TS7006 Parameter 'items' implicitly has an 'any' type.\n- L11: TS7006 Parameter 'name' implicitly has an 'any' type.\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+}

@@ -1,0 +1,363 @@
+{
+  "workflowRunId": "workflow_run_40c4168b-e648-4842-aa59-55d276680962",
+  "checkpoint": {
+    "id": "workflow_checkpoint_9a977128-755a-42e4-9711-1507a77cd480",
+    "phase": "finished",
+    "superstep": 5,
+    "createdAt": "2026-12-21T09:58:24.214Z",
+    "completedNodeIds": [
+      "input",
+      "analyst",
+      "typist",
+      "court",
+      "gate",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "analyst",
+      "typist",
+      "court",
+      "gate",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-analyst",
+      "analyst-typist",
+      "typist-court",
+      "court-gate",
+      "gate-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "itemId": "src/runtime-shift.ts",
+        "attempt": 1,
+        "baseSha": "aa95e38111cbd312b8eb7eeb45d18f0f94de5368",
+        "analystPrompt": "ITEM: src/runtime-shift.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'value' implicitly has an 'any' type.\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+      },
+      "nodes": {
+        "input": {
+          "itemId": "src/runtime-shift.ts",
+          "attempt": 1,
+          "baseSha": "aa95e38111cbd312b8eb7eeb45d18f0f94de5368",
+          "analystPrompt": "ITEM: src/runtime-shift.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'value' implicitly has an 'any' type.\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+        },
+        "analyst": {
+          "id": "run_ea88db56-f97f-4c3e-b2e1-207cee616ed8",
+          "agentId": "ratchet-analyst",
+          "sessionId": "session_2d1bb453-fe8f-4509-95e5-c87e3479d5a3",
+          "traceId": "trace_2a4f59da-ae48-4d59-9eee-ffa014471f46",
+          "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L1: TS7006 Parameter 'value' implicitly has an 'any' type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "typist": {
+          "id": "tool_call_61caffc9-1582-4747-a7dc-640dbdff49d0",
+          "name": "typist",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "skipped": false,
+            "changed": true,
+            "provider": "fixture",
+            "durationMs": 1,
+            "note": null
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "court": {
+          "id": "tool_call_885f1f8e-408a-40a5-8f46-77551db16ee5",
+          "name": "court",
+          "ok": true,
+          "content": {
+            "verdict": "ACCEPT_RUNTIME_FLAGGED",
+            "reasons": [
+              "runtime-affecting: emitted JavaScript differs from the original"
+            ],
+            "cheat": [],
+            "receiptId": "73036c03e00cf6d4"
+          },
+          "metadata": {
+            "durationMs": 1146
+          }
+        },
+        "gate": {
+          "id": "tool_call_06230862-26e6-462e-b1a5-ea763370717f",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "outcome": "FLAGGED",
+            "reasons": [
+              "runtime-affecting: emitted JavaScript differs from the original"
+            ],
+            "receiptId": "73036c03e00cf6d4"
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "final": {
+          "id": "tool_call_06230862-26e6-462e-b1a5-ea763370717f",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "outcome": "FLAGGED",
+            "reasons": [
+              "runtime-affecting: emitted JavaScript differs from the original"
+            ],
+            "receiptId": "73036c03e00cf6d4"
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-21T09:58:23.056Z",
+          "endedAt": "2026-12-21T09:58:23.057Z",
+          "input": {
+            "itemId": "src/runtime-shift.ts",
+            "attempt": 1,
+            "baseSha": "aa95e38111cbd312b8eb7eeb45d18f0f94de5368",
+            "analystPrompt": "ITEM: src/runtime-shift.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'value' implicitly has an 'any' type.\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          },
+          "output": {
+            "itemId": "src/runtime-shift.ts",
+            "attempt": 1,
+            "baseSha": "aa95e38111cbd312b8eb7eeb45d18f0f94de5368",
+            "analystPrompt": "ITEM: src/runtime-shift.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'value' implicitly has an 'any' type.\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          }
+        },
+        {
+          "nodeId": "analyst",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-21T09:58:23.057Z",
+          "endedAt": "2026-12-21T09:58:23.059Z",
+          "input": "ITEM: src/runtime-shift.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'value' implicitly has an 'any' type.\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
+          "output": {
+            "id": "run_ea88db56-f97f-4c3e-b2e1-207cee616ed8",
+            "agentId": "ratchet-analyst",
+            "sessionId": "session_2d1bb453-fe8f-4509-95e5-c87e3479d5a3",
+            "traceId": "trace_2a4f59da-ae48-4d59-9eee-ffa014471f46",
+            "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L1: TS7006 Parameter 'value' implicitly has an 'any' type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_ea88db56-f97f-4c3e-b2e1-207cee616ed8",
+          "runtimeTraceId": "trace_2a4f59da-ae48-4d59-9eee-ffa014471f46"
+        },
+        {
+          "nodeId": "typist",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-21T09:58:23.060Z",
+          "endedAt": "2026-12-21T09:58:23.062Z",
+          "input": {
+            "id": "run_ea88db56-f97f-4c3e-b2e1-207cee616ed8",
+            "agentId": "ratchet-analyst",
+            "sessionId": "session_2d1bb453-fe8f-4509-95e5-c87e3479d5a3",
+            "traceId": "trace_2a4f59da-ae48-4d59-9eee-ffa014471f46",
+            "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L1: TS7006 Parameter 'value' implicitly has an 'any' type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_61caffc9-1582-4747-a7dc-640dbdff49d0",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": false,
+              "changed": true,
+              "provider": "fixture",
+              "durationMs": 1,
+              "note": null
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_61caffc9-1582-4747-a7dc-640dbdff49d0",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": false,
+              "changed": true,
+              "provider": "fixture",
+              "durationMs": 1,
+              "note": null
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          }
+        },
+        {
+          "nodeId": "court",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-21T09:58:23.063Z",
+          "endedAt": "2026-12-21T09:58:24.210Z",
+          "input": {
+            "id": "tool_call_61caffc9-1582-4747-a7dc-640dbdff49d0",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": false,
+              "changed": true,
+              "provider": "fixture",
+              "durationMs": 1,
+              "note": null
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "output": {
+            "id": "tool_call_885f1f8e-408a-40a5-8f46-77551db16ee5",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "ACCEPT_RUNTIME_FLAGGED",
+              "reasons": [
+                "runtime-affecting: emitted JavaScript differs from the original"
+              ],
+              "cheat": [],
+              "receiptId": "73036c03e00cf6d4"
+            },
+            "metadata": {
+              "durationMs": 1146
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_885f1f8e-408a-40a5-8f46-77551db16ee5",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "ACCEPT_RUNTIME_FLAGGED",
+              "reasons": [
+                "runtime-affecting: emitted JavaScript differs from the original"
+              ],
+              "cheat": [],
+              "receiptId": "73036c03e00cf6d4"
+            },
+            "metadata": {
+              "durationMs": 1146
+            }
+          }
+        },
+        {
+          "nodeId": "gate",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-21T09:58:24.212Z",
+          "endedAt": "2026-12-21T09:58:24.213Z",
+          "input": {
+            "id": "tool_call_885f1f8e-408a-40a5-8f46-77551db16ee5",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "ACCEPT_RUNTIME_FLAGGED",
+              "reasons": [
+                "runtime-affecting: emitted JavaScript differs from the original"
+              ],
+              "cheat": [],
+              "receiptId": "73036c03e00cf6d4"
+            },
+            "metadata": {
+              "durationMs": 1146
+            }
+          },
+          "output": {
+            "id": "tool_call_06230862-26e6-462e-b1a5-ea763370717f",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "FLAGGED",
+              "reasons": [
+                "runtime-affecting: emitted JavaScript differs from the original"
+              ],
+              "receiptId": "73036c03e00cf6d4"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_06230862-26e6-462e-b1a5-ea763370717f",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "FLAGGED",
+              "reasons": [
+                "runtime-affecting: emitted JavaScript differs from the original"
+              ],
+              "receiptId": "73036c03e00cf6d4"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-21T09:58:24.214Z",
+          "endedAt": "2026-12-21T09:58:24.214Z",
+          "input": {
+            "id": "tool_call_06230862-26e6-462e-b1a5-ea763370717f",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "FLAGGED",
+              "reasons": [
+                "runtime-affecting: emitted JavaScript differs from the original"
+              ],
+              "receiptId": "73036c03e00cf6d4"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "output": {
+            "id": "tool_call_06230862-26e6-462e-b1a5-ea763370717f",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "FLAGGED",
+              "reasons": [
+                "runtime-affecting: emitted JavaScript differs from the original"
+              ],
+              "receiptId": "73036c03e00cf6d4"
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "246a907eabfa806e91bd88e87a4b1cee645d3d73f85e38e60820b22573682e6b"
+  }
+}

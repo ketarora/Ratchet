@@ -1,0 +1,12 @@
+{
+  "createdAt": "2026-12-21T09:58:11.152Z",
+  "stage": "noImplicitAny",
+  "filesInScope": 6,
+  "queuedFiles": 5,
+  "totalErrors": 0,
+  "stageErrors": 10,
+  "explicitAnyInScope": 0,
+  "suppressionInScope": 0,
+  "testsPassed": true,
+  "testCommand": "node test/run.ts"
+}

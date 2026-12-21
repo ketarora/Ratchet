@@ -1,0 +1,63 @@
+{
+  "receiptId": "828e2719ee7f6745",
+  "ts": "2026-12-21T09:58:22.852Z",
+  "runId": "noImplicitAny-20261221095808",
+  "itemId": "src/cheat.ts",
+  "file": "src/cheat.ts",
+  "attempt": 3,
+  "verdict": "REJECT",
+  "reasons": [
+    "cheat: type any at line 1",
+    "ratchet: explicit any count in the file increased (0 -> 1)"
+  ],
+  "beforeHash": "9b022c9b56381bc0bfbbf3af12fff80d6b5cc44b91973295baeae2bbdc81b80b",
+  "afterHash": "6b6d24dab002649a2053735853e1b72435ff0c87497ed3b3784989651575664f",
+  "emitHashBefore": "ab0212536e1a5e7c040084409042cccbe12f211a0d737b23fe649d99792ae08b",
+  "emitHashAfter": "ab0212536e1a5e7c040084409042cccbe12f211a0d737b23fe649d99792ae08b",
+  "emitIdentical": true,
+  "tsc": {
+    "fileBefore": 1,
+    "fileAfter": 0,
+    "projectBefore": 6,
+    "projectAfter": 5
+  },
+  "anyCount": {
+    "before": 0,
+    "after": 1
+  },
+  "complexity": {
+    "before": 0,
+    "after": 0
+  },
+  "cheat": [
+    {
+      "pattern": "type any",
+      "line": 1,
+      "text": "export function lengthOf(value: any): number {"
+    }
+  ],
+  "tests": {
+    "baselinePassed": true,
+    "ran": false,
+    "passed": false,
+    "total": 0,
+    "durationMs": 0
+  },
+  "sonar": {
+    "gate": "SKIPPED_FIXTURE",
+    "newIssues": 0
+  },
+  "typist": {
+    "provider": "fixture",
+    "exitCode": 0,
+    "durationMs": 0,
+    "changed": true
+  },
+  "analyst": {
+    "source": "scripted",
+    "verdict": "PROCEED",
+    "risk": "LOW"
+  },
+  "model": "scripted-analyst (rules-based)",
+  "baseSha": "aa95e38111cbd312b8eb7eeb45d18f0f94de5368"
+}

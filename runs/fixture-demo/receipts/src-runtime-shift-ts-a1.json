@@ -1,0 +1,57 @@
+{
+  "receiptId": "73036c03e00cf6d4",
+  "ts": "2026-12-21T09:58:24.208Z",
+  "runId": "noImplicitAny-20261221095808",
+  "itemId": "src/runtime-shift.ts",
+  "file": "src/runtime-shift.ts",
+  "attempt": 1,
+  "verdict": "ACCEPT_RUNTIME_FLAGGED",
+  "reasons": [
+    "runtime-affecting: emitted JavaScript differs from the original"
+  ],
+  "beforeHash": "e7378b3e0a479decbdf41f9dd654b1b0de70d9203719d2f0d6d5d29fffe2a229",
+  "afterHash": "1b2dfe3b94fb9905b41fd7448f9fc83d24252dae475daa697a70e8762639243c",
+  "emitHashBefore": "bbc6552e088149633a2ba3c07a0ad41571a279549de84d514ad7198cdaa153ad",
+  "emitHashAfter": "d0627cfd3b13d4e7f2f1056ca3ab6a8d41acf0ac93f7fa1eb7726c4875b0c3ed",
+  "emitIdentical": false,
+  "tsc": {
+    "fileBefore": 1,
+    "fileAfter": 0,
+    "projectBefore": 6,
+    "projectAfter": 5
+  },
+  "anyCount": {
+    "before": 0,
+    "after": 0
+  },
+  "complexity": {
+    "before": 2,
+    "after": 2
+  },
+  "cheat": [],
+  "tests": {
+    "baselinePassed": true,
+    "ran": true,
+    "passed": true,
+    "total": 0,
+    "durationMs": 185
+  },
+  "sonar": {
+    "gate": "SKIPPED_FIXTURE",
+    "newIssues": 0
+  },
+  "typist": {
+    "provider": "fixture",
+    "exitCode": 0,
+    "durationMs": 1,
+    "changed": true
+  },
+  "analyst": {
+    "source": "scripted",
+    "verdict": "PROCEED",
+    "risk": "LOW"
+  },
+  "model": "scripted-analyst (rules-based)",
+  "baseSha": "aa95e38111cbd312b8eb7eeb45d18f0f94de5368",
+  "patch": "/workspace/chats/14c1ac44b75b96129ca5c15f/ratchet/.ratchet-demo/run/patches/src-runtime-shift-ts-a1.patch"
+}

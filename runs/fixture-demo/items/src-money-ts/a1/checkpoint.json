@@ -1,0 +1,349 @@
+{
+  "workflowRunId": "workflow_run_3242b902-6eb7-49df-bbbd-c8db37b72f9a",
+  "checkpoint": {
+    "id": "workflow_checkpoint_3dd67e00-9d86-4158-a354-8694e292a0fb",
+    "phase": "finished",
+    "superstep": 5,
+    "createdAt": "2026-12-21T09:58:19.103Z",
+    "completedNodeIds": [
+      "input",
+      "analyst",
+      "typist",
+      "court",
+      "gate",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "analyst",
+      "typist",
+      "court",
+      "gate",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-analyst",
+      "analyst-typist",
+      "typist-court",
+      "court-gate",
+      "gate-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "itemId": "src/money.ts",
+        "attempt": 1,
+        "baseSha": "47298b497bf07055b9de0c8accf810f065fa0f9d",
+        "analystPrompt": "ITEM: src/money.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (4):\n- L1: TS7006 Parameter 'a' implicitly has an 'any' type.\n- L1: TS7006 Parameter 'b' implicitly has an 'any' type.\n- L5: TS7006 Parameter 'paise' implicitly has an 'any' type.\n- L5: TS7006 Parameter 'symbol' implicitly has an 'any' type.\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+      },
+      "nodes": {
+        "input": {
+          "itemId": "src/money.ts",
+          "attempt": 1,
+          "baseSha": "47298b497bf07055b9de0c8accf810f065fa0f9d",
+          "analystPrompt": "ITEM: src/money.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (4):\n- L1: TS7006 Parameter 'a' implicitly has an 'any' type.\n- L1: TS7006 Parameter 'b' implicitly has an 'any' type.\n- L5: TS7006 Parameter 'paise' implicitly has an 'any' type.\n- L5: TS7006 Parameter 'symbol' implicitly has an 'any' type.\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+        },
+        "analyst": {
+          "id": "run_83c66c48-8b84-42d2-9376-9d33b7e622b0",
+          "agentId": "ratchet-analyst",
+          "sessionId": "session_4172ebae-5313-4a8e-ae7f-7a546e5141c8",
+          "traceId": "trace_7245dcac-cd02-493a-a826-f54ea106ede1",
+          "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L1: TS7006 Parameter 'a' implicitly has an 'any' type.; L1: TS7006 Parameter 'b' implicitly has an 'any' type.; L5: TS7006 Parameter 'paise' implicitly has an 'any' type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "typist": {
+          "id": "tool_call_4342b9e1-9fce-4991-8a28-be53401bb24d",
+          "name": "typist",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "skipped": false,
+            "changed": true,
+            "provider": "fixture",
+            "durationMs": 1,
+            "note": null
+          },
+          "metadata": {
+            "durationMs": 4
+          }
+        },
+        "court": {
+          "id": "tool_call_5660333e-af4c-4076-b829-ff2e0ceab219",
+          "name": "court",
+          "ok": true,
+          "content": {
+            "verdict": "ACCEPT_TYPE_ONLY",
+            "reasons": [],
+            "cheat": [],
+            "receiptId": "fd8e820dd877749d"
+          },
+          "metadata": {
+            "durationMs": 1341
+          }
+        },
+        "gate": {
+          "id": "tool_call_f0edb886-04e4-4ac9-bc9a-7fd5f81814f5",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "outcome": "DONE",
+            "reasons": [],
+            "receiptId": "fd8e820dd877749d",
+            "sonar": "SKIPPED_FIXTURE"
+          },
+          "metadata": {
+            "durationMs": 156
+          }
+        },
+        "final": {
+          "id": "tool_call_f0edb886-04e4-4ac9-bc9a-7fd5f81814f5",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "outcome": "DONE",
+            "reasons": [],
+            "receiptId": "fd8e820dd877749d",
+            "sonar": "SKIPPED_FIXTURE"
+          },
+          "metadata": {
+            "durationMs": 156
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-21T09:58:11.270Z",
+          "endedAt": "2026-12-21T09:58:11.274Z",
+          "input": {
+            "itemId": "src/money.ts",
+            "attempt": 1,
+            "baseSha": "47298b497bf07055b9de0c8accf810f065fa0f9d",
+            "analystPrompt": "ITEM: src/money.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (4):\n- L1: TS7006 Parameter 'a' implicitly has an 'any' type.\n- L1: TS7006 Parameter 'b' implicitly has an 'any' type.\n- L5: TS7006 Parameter 'paise' implicitly has an 'any' type.\n- L5: TS7006 Parameter 'symbol' implicitly has an 'any' type.\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          },
+          "output": {
+            "itemId": "src/money.ts",
+            "attempt": 1,
+            "baseSha": "47298b497bf07055b9de0c8accf810f065fa0f9d",
+            "analystPrompt": "ITEM: src/money.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (4):\n- L1: TS7006 Parameter 'a' implicitly has an 'any' type.\n- L1: TS7006 Parameter 'b' implicitly has an 'any' type.\n- L5: TS7006 Parameter 'paise' implicitly has an 'any' type.\n- L5: TS7006 Parameter 'symbol' implicitly has an 'any' type.\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          }
+        },
+        {
+          "nodeId": "analyst",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-21T09:58:11.280Z",
+          "endedAt": "2026-12-21T09:58:11.344Z",
+          "input": "ITEM: src/money.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (4):\n- L1: TS7006 Parameter 'a' implicitly has an 'any' type.\n- L1: TS7006 Parameter 'b' implicitly has an 'any' type.\n- L5: TS7006 Parameter 'paise' implicitly has an 'any' type.\n- L5: TS7006 Parameter 'symbol' implicitly has an 'any' type.\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
+          "output": {
+            "id": "run_83c66c48-8b84-42d2-9376-9d33b7e622b0",
+            "agentId": "ratchet-analyst",
+            "sessionId": "session_4172ebae-5313-4a8e-ae7f-7a546e5141c8",
+            "traceId": "trace_7245dcac-cd02-493a-a826-f54ea106ede1",
+            "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L1: TS7006 Parameter 'a' implicitly has an 'any' type.; L1: TS7006 Parameter 'b' implicitly has an 'any' type.; L5: TS7006 Parameter 'paise' implicitly has an 'any' type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_83c66c48-8b84-42d2-9376-9d33b7e622b0",
+          "runtimeTraceId": "trace_7245dcac-cd02-493a-a826-f54ea106ede1"
+        },
+        {
+          "nodeId": "typist",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-21T09:58:17.583Z",
+          "endedAt": "2026-12-21T09:58:17.595Z",
+          "input": {
+            "id": "run_83c66c48-8b84-42d2-9376-9d33b7e622b0",
+            "agentId": "ratchet-analyst",
+            "sessionId": "session_4172ebae-5313-4a8e-ae7f-7a546e5141c8",
+            "traceId": "trace_7245dcac-cd02-493a-a826-f54ea106ede1",
+            "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L1: TS7006 Parameter 'a' implicitly has an 'any' type.; L1: TS7006 Parameter 'b' implicitly has an 'any' type.; L5: TS7006 Parameter 'paise' implicitly has an 'any' type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_4342b9e1-9fce-4991-8a28-be53401bb24d",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": false,
+              "changed": true,
+              "provider": "fixture",
+              "durationMs": 1,
+              "note": null
+            },
+            "metadata": {
+              "durationMs": 4
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_4342b9e1-9fce-4991-8a28-be53401bb24d",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": false,
+              "changed": true,
+              "provider": "fixture",
+              "durationMs": 1,
+              "note": null
+            },
+            "metadata": {
+              "durationMs": 4
+            }
+          }
+        },
+        {
+          "nodeId": "court",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-21T09:58:17.598Z",
+          "endedAt": "2026-12-21T09:58:18.941Z",
+          "input": {
+            "id": "tool_call_4342b9e1-9fce-4991-8a28-be53401bb24d",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": false,
+              "changed": true,
+              "provider": "fixture",
+              "durationMs": 1,
+              "note": null
+            },
+            "metadata": {
+              "durationMs": 4
+            }
+          },
+          "output": {
+            "id": "tool_call_5660333e-af4c-4076-b829-ff2e0ceab219",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "ACCEPT_TYPE_ONLY",
+              "reasons": [],
+              "cheat": [],
+              "receiptId": "fd8e820dd877749d"
+            },
+            "metadata": {
+              "durationMs": 1341
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_5660333e-af4c-4076-b829-ff2e0ceab219",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "ACCEPT_TYPE_ONLY",
+              "reasons": [],
+              "cheat": [],
+              "receiptId": "fd8e820dd877749d"
+            },
+            "metadata": {
+              "durationMs": 1341
+            }
+          }
+        },
+        {
+          "nodeId": "gate",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-21T09:58:18.942Z",
+          "endedAt": "2026-12-21T09:58:19.099Z",
+          "input": {
+            "id": "tool_call_5660333e-af4c-4076-b829-ff2e0ceab219",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "ACCEPT_TYPE_ONLY",
+              "reasons": [],
+              "cheat": [],
+              "receiptId": "fd8e820dd877749d"
+            },
+            "metadata": {
+              "durationMs": 1341
+            }
+          },
+          "output": {
+            "id": "tool_call_f0edb886-04e4-4ac9-bc9a-7fd5f81814f5",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "DONE",
+              "reasons": [],
+              "receiptId": "fd8e820dd877749d",
+              "sonar": "SKIPPED_FIXTURE"
+            },
+            "metadata": {
+              "durationMs": 156
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_f0edb886-04e4-4ac9-bc9a-7fd5f81814f5",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "DONE",
+              "reasons": [],
+              "receiptId": "fd8e820dd877749d",
+              "sonar": "SKIPPED_FIXTURE"
+            },
+            "metadata": {
+              "durationMs": 156
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-21T09:58:19.100Z",
+          "endedAt": "2026-12-21T09:58:19.102Z",
+          "input": {
+            "id": "tool_call_f0edb886-04e4-4ac9-bc9a-7fd5f81814f5",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "DONE",
+              "reasons": [],
+              "receiptId": "fd8e820dd877749d",
+              "sonar": "SKIPPED_FIXTURE"
+            },
+            "metadata": {
+              "durationMs": 156
+            }
+          },
+          "output": {
+            "id": "tool_call_f0edb886-04e4-4ac9-bc9a-7fd5f81814f5",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "DONE",
+              "reasons": [],
+              "receiptId": "fd8e820dd877749d",
+              "sonar": "SKIPPED_FIXTURE"
+            },
+            "metadata": {
+              "durationMs": 156
+            }
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "246a907eabfa806e91bd88e87a4b1cee645d3d73f85e38e60820b22573682e6b"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "receiptId": "08ed244e7e55b13d",
+  "ts": "2026-12-21T09:58:22.978Z",
+  "runId": "noImplicitAny-20261221095808",
+  "itemId": "src/risky.ts",
+  "file": "src/risky.ts",
+  "attempt": 1,
+  "verdict": "NEEDS_HUMAN",
+  "reasons": [
+    "risk signal: eval()"
+  ],
+  "beforeHash": "5e07e12fa3a0221dd4e99b0c3adf4daa109cc365b00f8254597f586fd065de05",
+  "afterHash": "5e07e12fa3a0221dd4e99b0c3adf4daa109cc365b00f8254597f586fd065de05",
+  "emitHashBefore": "afafe64a1463689ad9d70619e385bd7887dff9c1d72f9e226179f8ad6ac46efb",
+  "emitHashAfter": "afafe64a1463689ad9d70619e385bd7887dff9c1d72f9e226179f8ad6ac46efb",
+  "emitIdentical": true,
+  "tsc": {
+    "fileBefore": 1,
+    "fileAfter": 1,
+    "projectBefore": 6,
+    "projectAfter": 6
+  },
+  "anyCount": {
+    "before": 0,
+    "after": 0
+  },
+  "complexity": {
+    "before": 0,
+    "after": 0
+  },
+  "cheat": [],
+  "tests": {
+    "baselinePassed": true,
+    "ran": false,
+    "passed": false,
+    "total": 0,
+    "durationMs": 0
+  },
+  "sonar": {
+    "gate": "SKIPPED_FIXTURE",
+    "newIssues": 0
+  },
+  "typist": {
+    "provider": "fixture",
+    "exitCode": null,
+    "durationMs": 0,
+    "changed": false,
+    "note": "analyst needs human"
+  },
+  "analyst": {
+    "source": "scripted",
+    "verdict": "NEEDS_HUMAN",
+    "risk": "HIGH"
+  },
+  "model": "scripted-analyst (rules-based)",
+  "baseSha": "aa95e38111cbd312b8eb7eeb45d18f0f94de5368"
+}

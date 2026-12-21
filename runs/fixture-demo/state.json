@@ -1,0 +1,8 @@
+{
+  "projectStageErrors": 3,
+  "perFileStageErrors": {
+    "src/cheat.ts": 1,
+    "src/risky.ts": 1,
+    "src/runtime-shift.ts": 1
+  }
+}

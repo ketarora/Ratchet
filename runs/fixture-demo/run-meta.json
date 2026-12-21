@@ -1,0 +1,21 @@
+{
+  "mode": "fixture",
+  "runId": "noImplicitAny-20261221095808",
+  "startedAt": "2026-12-21T09:58:08.734Z",
+  "target": "/workspace/chats/14c1ac44b75b96129ca5c15f/ratchet/.ratchet-demo/target",
+  "targetLabel": "mini-ts (fixture)",
+  "stage": "noImplicitAny",
+  "maxMinutes": 0,
+  "maxTirionCalls": 0,
+  "maxAttempts": 3,
+  "heartbeatSeconds": 3,
+  "sonarGate": false,
+  "testCommand": "node test/run.ts",
+  "tsconfig": "tsconfig.json",
+  "analystModel": "scripted-analyst (rules-based)",
+  "tirionBin": "fixture-scripted-editor",
+  "baseBranch": "main",
+  "stagingBranch": "night-shift/staging",
+  "endedAt": "2026-12-21T09:58:26.948Z",
+  "completed": true
+}

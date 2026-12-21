@@ -1,0 +1,15 @@
+{
+  "verdict": "REJECT",
+  "reasons": [
+    "cheat: type any at line 1",
+    "ratchet: explicit any count in the file increased (0 -> 1)"
+  ],
+  "cheat": [
+    {
+      "pattern": "type any",
+      "line": 1,
+      "text": "export function lengthOf(value: any): number {"
+    }
+  ],
+  "receiptId": "6ccf833dd094b293"
+}

@@ -1,0 +1,71 @@
+[
+  {
+    "id": "src/money.ts",
+    "file": "src/money.ts",
+    "stageErrors": 4,
+    "depth": 0,
+    "imports": [],
+    "errorLines": [
+      "L1: TS7006 Parameter 'a' implicitly has an 'any' type.",
+      "L1: TS7006 Parameter 'b' implicitly has an 'any' type.",
+      "L5: TS7006 Parameter 'paise' implicitly has an 'any' type.",
+      "L5: TS7006 Parameter 'symbol' implicitly has an 'any' type."
+    ],
+    "riskSignals": [],
+    "isTestFile": false
+  },
+  {
+    "id": "src/cheat.ts",
+    "file": "src/cheat.ts",
+    "stageErrors": 1,
+    "depth": 0,
+    "imports": [],
+    "errorLines": [
+      "L1: TS7006 Parameter 'value' implicitly has an 'any' type."
+    ],
+    "riskSignals": [],
+    "isTestFile": false
+  },
+  {
+    "id": "src/risky.ts",
+    "file": "src/risky.ts",
+    "stageErrors": 1,
+    "depth": 0,
+    "imports": [],
+    "errorLines": [
+      "L1: TS7006 Parameter 'code' implicitly has an 'any' type."
+    ],
+    "riskSignals": [
+      "eval()"
+    ],
+    "isTestFile": false
+  },
+  {
+    "id": "src/runtime-shift.ts",
+    "file": "src/runtime-shift.ts",
+    "stageErrors": 1,
+    "depth": 0,
+    "imports": [],
+    "errorLines": [
+      "L1: TS7006 Parameter 'value' implicitly has an 'any' type."
+    ],
+    "riskSignals": [],
+    "isTestFile": false
+  },
+  {
+    "id": "src/format.ts",
+    "file": "src/format.ts",
+    "stageErrors": 3,
+    "depth": 1,
+    "imports": [
+      "src/money.ts"
+    ],
+    "errorLines": [
+      "L3: TS7006 Parameter 'items' implicitly has an 'any' type.",
+      "L11: TS7006 Parameter 'items' implicitly has an 'any' type.",
+      "L11: TS7006 Parameter 'name' implicitly has an 'any' type."
+    ],
+    "riskSignals": [],
+    "isTestFile": false
+  }
+]

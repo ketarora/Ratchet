@@ -1,0 +1,9 @@
+{
+  "plan": "Do not edit automatically.",
+  "risk": "HIGH",
+  "verdict": "NEEDS_HUMAN",
+  "reasons": [
+    "risk signal: eval()"
+  ],
+  "source": "scripted"
+}

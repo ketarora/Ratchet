@@ -1,0 +1,6 @@
+{
+  "itemId": "src/cheat.ts",
+  "attempt": 2,
+  "baseSha": "aa95e38111cbd312b8eb7eeb45d18f0f94de5368",
+  "analystPrompt": "ITEM: src/cheat.ts\nATTEMPT: 2\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'value' implicitly has an 'any' type.\nPREVIOUS ATTEMPT WAS REJECTED:\n- cheat: type any at line 1\n- ratchet: explicit any count in the file increased (0 -> 1)\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+}

@@ -1,0 +1,6 @@
+{
+  "itemId": "src/money.ts",
+  "attempt": 1,
+  "baseSha": "47298b497bf07055b9de0c8accf810f065fa0f9d",
+  "analystPrompt": "ITEM: src/money.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (4):\n- L1: TS7006 Parameter 'a' implicitly has an 'any' type.\n- L1: TS7006 Parameter 'b' implicitly has an 'any' type.\n- L5: TS7006 Parameter 'paise' implicitly has an 'any' type.\n- L5: TS7006 Parameter 'symbol' implicitly has an 'any' type.\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+.env
+*.tsbuildinfo
+.ratchet-demo/
+.DS_Store

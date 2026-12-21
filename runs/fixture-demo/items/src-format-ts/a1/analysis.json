@@ -1,0 +1,7 @@
+{
+  "plan": "Add explicit type annotations to remove the noImplicitAny errors (L3: TS7006 Parameter 'items' implicitly has an 'any' type.; L11: TS7006 Parameter 'items' implicitly has an 'any' type.; L11: TS7006 Parameter 'name' implicitly has an 'any' type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.",
+  "risk": "LOW",
+  "verdict": "PROCEED",
+  "reasons": [],
+  "source": "scripted"
+}
