@@ -17,11 +17,11 @@ Deadline: **Wed 23 Dec, 23:59 IST**. Plan A: run the night of **Mon 21 → Tue 2
    git clone https://github.com/ketarora/swagger.git ../swagger
    cd ../swagger && npm ci && npm test        # expect ~927 tests pass in ~90 s
    ```
-   Leave `../swagger` clean on `main` (Ratchet creates `night-shift/staging` itself).
+   Leave `../swagger` clean on `master` — the fork's default branch (Ratchet creates `night-shift/staging` itself). Ratchet's default base branch is `main`, so set `RATCHET_BASE_BRANCH=master` in `.env`; preflight fails if base branch and GitHub default branch differ.
 4. **SonarQube Cloud** (sign in with GitHub; Free plan):
    - Import `ketarora/Ratchet` → project key `ketarora_Ratchet` (matches `sonar-project.properties`; the repo name has a capital R), org `ketarora`.
      In the GitHub repo add secret **`SONAR_TOKEN`** = a SonarQube Cloud user token (My Account → Security). CI (`.github/workflows/ci.yml`) runs tests + coverage + scanner with `sonar.qualitygate.wait=true` on every push/PR to `main`.
-   - Import the fork as a second project. Set its **project key to `ketarora_swagger`** (Project settings → Update key) and keep **Automatic Analysis ON** for it. On the Free plan pull-request analysis works only for PRs whose base is the main branch — that is exactly how Ratchet uses it (`night-shift/staging` → `main`).
+   - Import the fork as a second project. Set its **project key to `ketarora_swagger`** (Project settings → Update key) and keep **Automatic Analysis ON** for it. On the Free plan pull-request analysis works only for PRs whose base is the default branch — that is exactly how Ratchet uses it (`night-shift/staging` → `master`).
    - Keep the default **Sonar way** quality gate (Free plan has no custom gates). New-code conditions: ratings A, 100% hotspots reviewed, ≥80% coverage on new code (skipped when no coverage is imported, and for PRs with <20 changed lines), ≤3% duplication. `NOSONAR` is rejected by the Court, never added.
    - If the target PR shows a **security hotspot**, open it in SonarQube Cloud and review it (Safe/Fixed) while the gate is waiting; otherwise a hotspot left unreviewed keeps the gate red until timeout.
 5. **Tirion** (the only runtime editor of target code)
@@ -35,7 +35,7 @@ Deadline: **Wed 23 Dec, 23:59 IST**. Plan A: run the night of **Mon 21 → Tue 2
    cd ratchet && npm ci && cp .env.example .env
    ```
    Fill `.env`:
-   - `RATCHET_TARGET=/absolute/path/to/swagger`
+   - `RATCHET_TARGET=/absolute/path/to/swagger`, `RATCHET_BASE_BRANCH=master` (fork default branch)
    - `RATCHET_TEST_CMD=npm test --silent`
    - `SONAR_TOKEN=<SonarQube Cloud user token>`
    - `SONAR_TARGET_PROJECT_KEY=ketarora_swagger`, `SONAR_PROJECT_KEY=ketarora_Ratchet`

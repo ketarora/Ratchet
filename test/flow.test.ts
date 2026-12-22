@@ -630,6 +630,37 @@ describe("preflight", () => {
     expect(denied.checks.find((check) => check.name === "github")?.ok).toBe(false);
     expect(denied.checks.find((check) => check.name === "sonar target gate")?.ok).toBe(false);
 
+    const wrongBranch = await runPreflight({
+      env,
+      targetDir: work,
+      mode: "real",
+      testCommand: "node test/run.ts",
+      testTimeoutMs: 30_000,
+      http: async (url) => {
+        if (url.includes("api.github.com")) {
+          return { status: 200, data: { default_branch: "master", permissions: { push: true } } };
+        }
+        return { status: 200, data: { projectStatus: { status: "OK" } } };
+      },
+    });
+    expect(wrongBranch.ok).toBe(false);
+    expect(wrongBranch.checks.find((check) => check.name === "github")?.ok).toBe(false);
+    expect(wrongBranch.checks.find((check) => check.name === "github")?.detail).toContain("set RATCHET_BASE_BRANCH=master");
+    const fixedBranch = await runPreflight({
+      env: { ...env, RATCHET_BASE_BRANCH: "master" },
+      targetDir: work,
+      mode: "real",
+      testCommand: "node test/run.ts",
+      testTimeoutMs: 30_000,
+      http: async (url) => {
+        if (url.includes("api.github.com")) {
+          return { status: 200, data: { default_branch: "master", permissions: { push: true } } };
+        }
+        return { status: 200, data: { projectStatus: { status: "OK" } } };
+      },
+    });
+    expect(fixedBranch.checks.find((check) => check.name === "github")?.ok).toBe(true);
+
     const noRemote = freshFixture();
     const gated = await runPreflight({
       env: { ...env, TIRION_BIN: "/nonexistent/tirion" },

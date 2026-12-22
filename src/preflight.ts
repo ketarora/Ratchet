@@ -51,7 +51,7 @@ async function checkSonarProject(
   return { name, ok: true, detail: `${hostUrl} project ${projectKey} reachable; main branch gate: ${gate.status}` };
 }
 
-async function checkGitHubToken(token: string, targetDir: string, http: HttpJson): Promise<PreflightCheck> {
+async function checkGitHubToken(token: string, targetDir: string, baseBranch: string, http: HttpJson): Promise<PreflightCheck> {
   const repo = parseGitHubRepo(remoteUrl(targetDir) ?? "");
   if (repo === null) return { name: "github", ok: false, detail: "origin remote is not a GitHub repository" };
   if (token === "") return { name: "github", ok: false, detail: "GITHUB_TOKEN is missing" };
@@ -65,10 +65,12 @@ async function checkGitHubToken(token: string, targetDir: string, http: HttpJson
     }
     const data = response.data as { default_branch?: string; permissions?: { push?: boolean } };
     const push = data.permissions?.push === true;
+    const defaultBranch = data.default_branch ?? "?";
+    const branchOk = defaultBranch === baseBranch;
     return {
       name: "github",
-      ok: push,
-      detail: `${repo.owner}/${repo.repo} reachable (default branch ${data.default_branch ?? "?"}); push permission: ${String(push)}`,
+      ok: push && branchOk,
+      detail: `${repo.owner}/${repo.repo} reachable (default branch ${defaultBranch}); push permission: ${String(push)}; base branch ${baseBranch}${branchOk ? "" : ` (set RATCHET_BASE_BRANCH=${defaultBranch})`}`,
     };
   } catch {
     return { name: "github", ok: false, detail: "GitHub API request failed" };
@@ -130,7 +132,8 @@ export async function runPreflight(options: PreflightOptions): Promise<Preflight
     const token = (env.SONAR_TOKEN ?? "").trim();
     checks.push(await checkSonarProject("sonar target gate", hostUrl, token, (env.SONAR_TARGET_PROJECT_KEY ?? "").trim(), http));
     checks.push(await checkSonarProject("sonar own project", hostUrl, token, (env.SONAR_PROJECT_KEY ?? "").trim(), http));
-    checks.push(await checkGitHubToken((env.GITHUB_TOKEN ?? "").trim(), options.targetDir, http));
+    const baseBranch = (env.RATCHET_BASE_BRANCH ?? "").trim() || "main";
+    checks.push(await checkGitHubToken((env.GITHUB_TOKEN ?? "").trim(), options.targetDir, baseBranch, http));
     checks.push({
       name: "owner / repo token",
       ok: token !== "" && (env.GITHUB_TOKEN ?? "") !== "",
