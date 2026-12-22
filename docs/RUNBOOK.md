@@ -5,11 +5,11 @@ Deadline: **Wed 23 Dec, 23:59 IST**. Plan A: run the night of **Mon 21 → Tue 2
 ## 0. One-time setup (≈30 min)
 
 1. **GitHub repos**
-   - Create a public, empty repo `ketarora/ratchet` (no README, no .gitignore).
+   - Create a public, empty repo `ketarora/Ratchet` (no README, no .gitignore).
    - Fork `nestjs/swagger` into `ketarora/swagger` (public fork).
 2. **Push Ratchet** (from this workspace `ratchet/`, or from the copy Ketan clones):
    ```bash
-   git remote add origin https://github.com/ketarora/ratchet.git
+   git remote add origin https://github.com/ketarora/Ratchet.git
    git push -u origin main
    ```
 3. **Target fork on the laptop**

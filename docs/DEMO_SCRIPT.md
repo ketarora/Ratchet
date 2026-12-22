@@ -35,7 +35,7 @@ npm run verify:fixture
 
 - Footage of the real run in `tmux` on the target fork: `npm run run -- --target ../swagger`, `tail -f runs/night.log` showing `resumed` if the real kill test was recorded, `morning-report.md` open in a browser.
 - Read the actual numbers from the report: stage errors X → Y, accepted / flagged / need you, cheat log entries.
-- Show the GitHub staging → main PR and the SonarQube Cloud PR gate on the target project. Show the `ketarora/ratchet` Sonar dashboard and the passing CI check.
+- Show the GitHub staging → main PR and the SonarQube Cloud PR gate on the target project. Show the `ketarora/Ratchet` Sonar dashboard and the passing CI check.
 - Show `npm run audit` → `AUDIT PASS`.
 
 ## 2:35–3:00 — Honest limits and close

@@ -8,11 +8,11 @@
 |---|---|
 | `sonar-project.properties`, `sonar.javascript.lcov.reportPaths=coverage/lcov.info`, `sonar.qualitygate.wait=true` | In repo. |
 | `vitest` coverage (v8 → text + lcov), thresholds lines 80 / functions 80 / branches 70 / statements 80 | Passing locally (95.2% lines, 81.4% branches, 47 tests). |
-| CI workflow `.github/workflows/ci.yml` (checkout v7, setup-node v7 Node 22.18, `npm ci`, typecheck, `npm test`, `sonarqube-scan-action` v9 with `SONAR_TOKEN` secret) | In repo. **Not yet executed**: `ketarora/ratchet` did not exist when this was written. |
+| CI workflow `.github/workflows/ci.yml` (checkout v7, setup-node v7 Node 22.18, `npm ci`, typecheck, `npm test`, `sonarqube-scan-action` v9 with `SONAR_TOKEN` secret) | In repo. **Not yet executed**: `ketarora/Ratchet` did not exist when this was written. |
 | SonarQube Cloud projects | `ketarora_Ratchet` (own project, CI-based analysis) and `ketarora_swagger` (target fork, Automatic Analysis) — to be imported by Ketan, see RUNBOOK §0.4. |
 | `docs/SONAR_LOG.md` | Empty until the first real CI scan; real findings and fixes are added from actual reports only. |
 
-## Own project (`ketarora/ratchet`)
+## Own project (`ketarora/Ratchet`)
 
 1. Push `main` → CI runs tests with coverage, then the Sonar scanner with `sonar.qualitygate.wait=true`. The job fails if the Sonar way gate fails.
 2. Add a GitHub branch protection rule on `main` requiring the `test-and-scan` check once the first run succeeds.

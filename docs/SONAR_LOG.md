@@ -1,10 +1,10 @@
 # SONAR LOG
 
-Real findings from SonarQube Cloud scans of `ketarora/ratchet`, with the rule and the fix commit. Entries are added only after an actual scan.
+Real findings from SonarQube Cloud scans of `ketarora/Ratchet`, with the rule and the fix commit. Entries are added only after an actual scan.
 
 ## Status
 
-No scan has run yet: the GitHub repository `ketarora/ratchet` did not exist when this was written, so the CI workflow (`.github/workflows/ci.yml`) has not executed and no SonarQube Cloud token has been applied here. Nothing is listed below until a real scan produces real findings.
+No scan has run yet: the GitHub repository `ketarora/Ratchet` did not exist when this was written, so the CI workflow (`.github/workflows/ci.yml`) has not executed and no SonarQube Cloud token has been applied here. Nothing is listed below until a real scan produces real findings.
 
 ## How entries are added
 
