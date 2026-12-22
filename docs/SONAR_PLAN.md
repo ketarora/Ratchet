@@ -8,9 +8,9 @@
 |---|---|
 | `sonar-project.properties`, `sonar.javascript.lcov.reportPaths=coverage/lcov.info`, `sonar.qualitygate.wait=true` | In repo. |
 | `vitest` coverage (v8 → text + lcov), thresholds lines 80 / functions 80 / branches 70 / statements 80 | Passing locally (95.2% lines, 81.4% branches, 47 tests). |
-| CI workflow `.github/workflows/ci.yml` (checkout v7, setup-node v7 Node 22.18, `npm ci`, typecheck, `npm test`, `sonarqube-scan-action` v9 with `SONAR_TOKEN` secret) | In repo. **Not yet executed**: `ketarora/Ratchet` did not exist when this was written. |
-| SonarQube Cloud projects | `ketarora_Ratchet` (own project, CI-based analysis) and `ketarora_swagger` (target fork, Automatic Analysis) — to be imported by Ketan, see RUNBOOK §0.4. |
-| `docs/SONAR_LOG.md` | Empty until the first real CI scan; real findings and fixes are added from actual reports only. |
+| CI workflow `.github/workflows/ci.yml` (checkout v7, setup-node v7 Node 22.18, `npm ci --ignore-scripts`, typecheck, `npm test`, `sonarqube-scan-action` pinned to v9.0.0 commit `df8fcbf`, `SONAR_REGION=us`, `SONAR_TOKEN` secret) | **Executed and green.** Run `51137367715` on `99a15ae`: install, typecheck, 47 tests, SonarQube Cloud (US) scan all pass; quality gate **OK**; 0 open issues. |
+| SonarQube Cloud projects | `ketarora_Ratchet` (own project, US region, CI-based analysis; Automatic Analysis off) and `ketarora_swagger` (target fork, Automatic Analysis on; base branch `master`). |
+| `docs/SONAR_LOG.md` | Populated from the real scans: 15 first-scan findings, all fixed in `99a15ae`; second scan clean. |
 
 ## Own project (`ketarora/Ratchet`)
 
@@ -21,8 +21,8 @@
 
 ## Target fork (`ketarora/swagger`)
 
-1. Import the fork into SonarQube Cloud; set project key `ketarora_swagger`; keep Automatic Analysis on.
-2. Free plan: pull-request analysis works only for PRs whose base is `main` — Ratchet's staging PR is `night-shift/staging → main`, so PR analysis applies.
+1. Import the fork into SonarQube Cloud (US region, `https://sonarqube.us`); set project key `ketarora_swagger`; keep Automatic Analysis on.
+2. Free plan: pull-request analysis works only for PRs whose base is the default branch. `ketarora/swagger` uses `master`, so set `RATCHET_BASE_BRANCH=master`; Ratchet's staging PR is `night-shift/staging → master`, so PR analysis applies.
 3. Runtime uses by the crew:
    - **Gate:** after each Court-accepted change is pushed to staging, Ratchet creates/updates the PR and polls `GET /api/qualitygates/project_status?projectKey=ketarora_swagger&pullRequest=<n>` until `OK`, `ERROR/WARN`, or timeout.
    - **Feedback:** on `ERROR/WARN`, up to 8 PR issues from `GET /api/issues/search` plus failed condition lines are appended to the rejection reasons given to the Typist on the next attempt (max `RATCHET_MAX_ATTEMPTS`, default 3).
