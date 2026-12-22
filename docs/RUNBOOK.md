@@ -19,6 +19,7 @@ Deadline: **Wed 23 Dec, 23:59 IST**. Plan A: run the night of **Mon 21 → Tue 2
    ```
    Leave `../swagger` clean on `master` — the fork's default branch (Ratchet creates `night-shift/staging` itself). Ratchet's default base branch is `main`, so set `RATCHET_BASE_BRANCH=master` in `.env`; preflight fails if base branch and GitHub default branch differ.
 4. **SonarQube Cloud** (sign in with GitHub; Free plan):
+   - **Region matters.** This account is in the **US region**: the UI and web API are at `https://sonarqube.us` (not `sonarcloud.io`, which is EU). Scanners must get `SONAR_REGION=us` / `sonar.region=us`, and Ratchet needs `SONAR_HOST_URL=https://sonarqube.us`. A token used against the wrong region fails with HTTP 403.
    - Import `ketarora/Ratchet` → project key `ketarora_Ratchet` (matches `sonar-project.properties`; the repo name has a capital R), org `ketarora`.
      In the GitHub repo add secret **`SONAR_TOKEN`** = a SonarQube Cloud user token (My Account → Security). CI (`.github/workflows/ci.yml`) runs tests + coverage + scanner with `sonar.qualitygate.wait=true` on every push/PR to `main`.
    - Import the fork as a second project. Set its **project key to `ketarora_swagger`** (Project settings → Update key) and keep **Automatic Analysis ON** for it. On the Free plan pull-request analysis works only for PRs whose base is the default branch — that is exactly how Ratchet uses it (`night-shift/staging` → `master`).
@@ -37,6 +38,7 @@ Deadline: **Wed 23 Dec, 23:59 IST**. Plan A: run the night of **Mon 21 → Tue 2
    Fill `.env`:
    - `RATCHET_TARGET=/absolute/path/to/swagger`, `RATCHET_BASE_BRANCH=master` (fork default branch)
    - `RATCHET_TEST_CMD=npm test --silent`
+   - `SONAR_HOST_URL=https://sonarqube.us` (US region account; EU would be `https://sonarcloud.io`)
    - `SONAR_TOKEN=<SonarQube Cloud user token>`
    - `SONAR_TARGET_PROJECT_KEY=ketarora_swagger`, `SONAR_PROJECT_KEY=ketarora_Ratchet`
    - `GITHUB_TOKEN=<fine-grained PAT limited to ketarora/swagger: Contents + Pull requests read/write>`

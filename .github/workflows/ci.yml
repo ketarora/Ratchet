@@ -24,27 +24,10 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      - name: Diagnose SONAR_TOKEN (temporary)
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: |
-          echo "token_len=${#SONAR_TOKEN}"
-          case "$SONAR_TOKEN" in
-            *[[:space:]]*) echo "token_has_whitespace=yes";;
-            *) echo "token_has_whitespace=no";;
-          esac
-          case "$SONAR_TOKEN" in
-            squ_*) echo "token_prefix=squ_";;
-            sqa_*) echo "token_prefix=sqa_";;
-            *) echo "token_prefix=other";;
-          esac
-          printf 'jres_eu='; curl -s -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer $SONAR_TOKEN" 'https://api.sonarcloud.io/analysis/jres?os=linux&arch=x86_64'
-          printf 'jres_us='; curl -s -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer $SONAR_TOKEN" 'https://api.sonarqube.us/analysis/jres?os=linux&arch=x86_64'
-          printf 'validate_eu='; curl -s -o /dev/null -w '%{http_code}\n' -u "$SONAR_TOKEN:" 'https://sonarcloud.io/api/authentication/validate'
-          printf 'validate_us='; curl -s -o /dev/null -w '%{http_code}\n' -u "$SONAR_TOKEN:" 'https://sonarqube.us/api/authentication/validate'
       - name: SonarQube Cloud scan (tests + lcov + quality gate)
         uses: SonarSource/sonarqube-scan-action@v9
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_REGION: us
         with:
           args: -Dsonar.qualitygate.wait=true
