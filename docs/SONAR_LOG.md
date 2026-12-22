@@ -8,7 +8,7 @@ No scan has run yet: the GitHub repository `ketarora/ratchet` did not exist when
 
 ## How entries are added
 
-After the first CI run, open the SonarQube Cloud project `ketarora_ratchet` and log each real finding here:
+After the first CI run, open the SonarQube Cloud project `ketarora_Ratchet` and log each real finding here:
 
 | Date | File:line | Rule | Finding | Fix commit |
 |---|---|---|---|---|

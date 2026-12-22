@@ -19,7 +19,7 @@ Deadline: **Wed 23 Dec, 23:59 IST**. Plan A: run the night of **Mon 21 → Tue 2
    ```
    Leave `../swagger` clean on `main` (Ratchet creates `night-shift/staging` itself).
 4. **SonarQube Cloud** (sign in with GitHub; Free plan):
-   - Import `ketarora/ratchet` → project key `ketarora_ratchet` (matches `sonar-project.properties`), org `ketarora`.
+   - Import `ketarora/Ratchet` → project key `ketarora_Ratchet` (matches `sonar-project.properties`; the repo name has a capital R), org `ketarora`.
      In the GitHub repo add secret **`SONAR_TOKEN`** = a SonarQube Cloud user token (My Account → Security). CI (`.github/workflows/ci.yml`) runs tests + coverage + scanner with `sonar.qualitygate.wait=true` on every push/PR to `main`.
    - Import the fork as a second project. Set its **project key to `ketarora_swagger`** (Project settings → Update key) and keep **Automatic Analysis ON** for it. On the Free plan pull-request analysis works only for PRs whose base is the main branch — that is exactly how Ratchet uses it (`night-shift/staging` → `main`).
    - Keep the default **Sonar way** quality gate (Free plan has no custom gates). New-code conditions: ratings A, 100% hotspots reviewed, ≥80% coverage on new code (skipped when no coverage is imported, and for PRs with <20 changed lines), ≤3% duplication. `NOSONAR` is rejected by the Court, never added.
@@ -38,7 +38,7 @@ Deadline: **Wed 23 Dec, 23:59 IST**. Plan A: run the night of **Mon 21 → Tue 2
    - `RATCHET_TARGET=/absolute/path/to/swagger`
    - `RATCHET_TEST_CMD=npm test --silent`
    - `SONAR_TOKEN=<SonarQube Cloud user token>`
-   - `SONAR_TARGET_PROJECT_KEY=ketarora_swagger`, `SONAR_PROJECT_KEY=ketarora_ratchet`
+   - `SONAR_TARGET_PROJECT_KEY=ketarora_swagger`, `SONAR_PROJECT_KEY=ketarora_Ratchet`
    - `GITHUB_TOKEN=<fine-grained PAT limited to ketarora/swagger: Contents + Pull requests read/write>`
    - Optional live Analyst: `OMEGA_LIVE_MODEL=...` (leave empty for the labelled `scripted-analyst (rules-based)`, which needs no key).
    - Budgets: `RATCHET_MAX_MINUTES=600`, `RATCHET_MAX_TIRION_CALLS=120` (raise the call cap to ~180 if you start early; 46 files × up to 3 attempts in scope).
@@ -92,7 +92,7 @@ Do not touch it. Heartbeat every 60 s. Read-only peek: `tail -f runs/night.log`.
 
 1. `npm run audit` → must print `AUDIT PASS (A1-A7)`.
 2. `npm run report` → re-render `runs/morning-report.md` / `.html`.
-3. Look at the staging PR (`https://github.com/ketarora/swagger/pulls`), the SonarQube Cloud dashboards for `ketarora_ratchet` and `ketarora_swagger`, and the CI scan result on `ketarora/ratchet`.
+3. Look at the staging PR (`https://github.com/ketarora/swagger/pulls`), the SonarQube Cloud dashboards for `ketarora_Ratchet` and `ketarora_swagger`, and the CI scan result on `ketarora/Ratchet`.
 4. Update `README.md` ("What is real right now" and "The real overnight run") and `runs/README.md` with the actual numbers from the report; add real CI findings to `docs/SONAR_LOG.md`. Do not edit `night.log`, `ledger.jsonl`, receipts or patches.
 5. Commit `runs/` (it contains no secrets) as Ketan Arora; push.
 6. Record the 3-minute video from [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
