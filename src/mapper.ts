@@ -38,7 +38,7 @@ export function listProjectFiles(targetDir: string, tsconfig = "tsconfig.json"):
     if (/(?:^|\/)(?:node_modules|dist|coverage|\.git)\//.test(rel)) continue;
     files.push(rel);
   }
-  return files.sort();
+  return files.sort((a, b) => a.localeCompare(b));
 }
 
 function resolveRelativeImport(fromFile: string, specifier: string, fileSet: Set<string>): string | null {
@@ -76,7 +76,7 @@ export function fileImports(targetDir: string, file: string, fileSet: Set<string
     const resolved = resolveRelativeImport(file, imported.fileName, fileSet);
     if (resolved !== null && resolved !== file) imports.add(resolved);
   }
-  return [...imports].sort();
+  return [...imports].sort((a, b) => a.localeCompare(b));
 }
 
 export interface MapperResult {

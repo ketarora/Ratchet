@@ -21,11 +21,11 @@ jobs:
         with:
           node-version: "22.18"
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run typecheck
       - run: npm test
       - name: SonarQube Cloud scan (tests + lcov + quality gate)
-        uses: SonarSource/sonarqube-scan-action@v9
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_REGION: us

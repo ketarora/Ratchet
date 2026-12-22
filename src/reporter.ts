@@ -42,7 +42,9 @@ export function readReceipts(runDir: string): Receipt[] {
   const dir = join(runDir, "receipts");
   if (!existsSync(dir)) return [];
   const receipts: Receipt[] = [];
-  for (const name of readdirSync(dir).filter((file) => file.endsWith(".json")).sort()) {
+  for (const name of readdirSync(dir)
+    .filter((file) => file.endsWith(".json"))
+    .sort((a, b) => a.localeCompare(b))) {
     const receipt = readJson<Receipt>(join(dir, name));
     if (receipt !== null) receipts.push(receipt);
   }

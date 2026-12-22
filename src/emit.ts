@@ -2,15 +2,28 @@ import { join } from "node:path";
 import ts from "typescript";
 import { sha256 } from "./util";
 
+function trimLineEnd(line: string): string {
+  let end = line.length;
+  while (end > 0) {
+    const ch = line.charAt(end - 1);
+    if (ch !== " " && ch !== "\t") break;
+    end--;
+  }
+  return line.slice(0, end);
+}
+
 /** Trim trailing whitespace per line and outer blank lines, so formatting-only edits compare equal. */
 export function normalizeEmitted(text: string): string {
-  return text
+  const normalized = text
     .replace(/\r\n/g, "\n")
     .split("\n")
-    .map((line) => line.replace(/[ \t]+$/g, ""))
-    .join("\n")
-    .replace(/^\n+/, "")
-    .replace(/\n+$/, "");
+    .map(trimLineEnd)
+    .join("\n");
+  let start = 0;
+  while (start < normalized.length && normalized.charAt(start) === "\n") start++;
+  let end = normalized.length;
+  while (end > start && normalized.charAt(end - 1) === "\n") end--;
+  return normalized.slice(start, end);
 }
 
 /** Like loadCompilerOptions, but falls back to empty options instead of throwing. */

@@ -52,12 +52,19 @@ export function appendLine(path: string, line: string): void {
 }
 
 export function slug(text: string): string {
-  const out = text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 80);
-  return out === "" ? "item" : out;
+  let out = "";
+  let pendingDash = false;
+  for (const ch of text.toLowerCase()) {
+    if ((ch >= "a" && ch <= "z") || (ch >= "0" && ch <= "9")) {
+      if (pendingDash && out !== "") out += "-";
+      pendingDash = false;
+      out += ch;
+    } else {
+      pendingDash = true;
+    }
+  }
+  const trimmed = out.slice(0, 80);
+  return trimmed === "" ? "item" : trimmed;
 }
 
 export function truncate(text: string, max: number): string {

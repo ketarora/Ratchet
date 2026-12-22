@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { fetchJson } from "./sonar";
 import type { HttpJson } from "./sonar";
 
@@ -8,9 +9,35 @@ export interface GitResult {
   stderr: string;
 }
 
+/** Fixed install locations for git, so the binary is never resolved through a mutable PATH. */
+const GIT_CANDIDATES = [
+  "/usr/bin/git",
+  "/usr/local/bin/git",
+  "/bin/git",
+  "/opt/homebrew/bin/git",
+  "/opt/local/bin/git",
+  "/snap/bin/git",
+  "C:\\Program Files\\Git\\cmd\\git.exe",
+  "C:\\Program Files\\Git\\bin\\git.exe",
+  "C:\\Program Files (x86)\\Git\\cmd\\git.exe",
+];
+
+let cachedGitBinary: string | null = null;
+
+export function gitBinary(): string {
+  if (cachedGitBinary !== null) return cachedGitBinary;
+  for (const candidate of GIT_CANDIDATES) {
+    if (existsSync(candidate)) {
+      cachedGitBinary = candidate;
+      return candidate;
+    }
+  }
+  throw new Error("git was not found in a standard install location; install git into one of the standard paths");
+}
+
 /** Run git with an argv array (never through a shell). Throws on failure unless allowFail. */
 export function git(cwd: string, args: string[], options: { allowFail?: boolean } = {}): GitResult {
-  const result = spawnSync("git", args, { cwd, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
+  const result = spawnSync(gitBinary(), args, { cwd, encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
   const output: GitResult = {
     status: result.status ?? 1,
     stdout: result.stdout ?? "",
@@ -167,7 +194,7 @@ export function changedFilesVs(cwd: string, ref: string): string[] {
     const path = line.trim();
     if (path !== "") files.add(path.replace(/\\/g, "/"));
   }
-  return [...files].sort();
+  return [...files].sort((a, b) => a.localeCompare(b));
 }
 
 export function logRange(cwd: string, range: string): string {

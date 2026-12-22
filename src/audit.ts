@@ -20,10 +20,13 @@ export interface AuditOptions {
 
 function trailerItems(text: string): string[] {
   const items: string[] = [];
+  const prefix = "Ratchet-Item:";
   for (const body of text.split("\u0000")) {
     for (const line of body.split("\n")) {
-      const match = /^Ratchet-Item:\s*(.+)$/.exec(line.trim());
-      if (match !== null) items.push((match[1] as string).trim());
+      const trimmed = line.trim();
+      if (!trimmed.startsWith(prefix)) continue;
+      const item = trimmed.slice(prefix.length).trim();
+      if (item !== "") items.push(item);
     }
   }
   return items;
