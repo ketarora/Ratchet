@@ -40,3 +40,19 @@ After each CI scan, open `https://sonarqube.us/dashboard?id=ketarora_Ratchet&bra
 
 - `npm test` enforces coverage thresholds (lines 80, functions 80, branches 70, statements 80; v8 provider, lcov written).
 - `sonar-project.properties` uploads `coverage/lcov.info`, excludes `dist/**`, `coverage/**`, `runs/**`, `fixtures/**`, `.ratchet-demo/**`, sets `sonar.region=us`, and sets `sonar.qualitygate.wait=true`.
+
+## Scan log — 23 Dec 2026 (the real night-shift run)
+
+| CI run | Commit on `main` | Quality gate | Open issues | Coverage | Duplication | Notes |
+|---|---|---|---|---|---|---|
+| 51387781465 | `6f858fe` | **OK** | 0 (0 bugs, 0 vulnerabilities, 0 code smells) | 85.6% (2,097 lines to cover, 5,637 ncloc) | 0.8% | Includes the code fixes found live during the run (PR-bound gate revision check, resume budget, A5 run-level resume coverage, PR body) |
+| 51342566581 | `bf4b457` | **OK** | 0 | 85.8% | 0.8% | Scan before the night-run fixes |
+| 51043798640 | `ff3a9d8` | OK | 0 | — | — | Second scan after the 15 findings recorded above |
+
+Values come from the public API `https://sonarqube.us/api/measures/component?component=ketarora_Ratchet&metricKeys=coverage,alert_status,bugs,vulnerabilities,code_smells,duplicated_lines_density,lines_to_cover,ncloc&branch=main` and the GitHub Actions run list.
+
+### SonarQube Cloud note — the target pull-request gate (`ketarora/swagger`)
+
+- PR analysis for the fork only ran after the **SonarQube Cloud US** GitHub App (`https://github.com/apps/sonarqube-cloud-us/installations/new`) was installed with access to `ketarora/swagger`. A probe PR (#5) analyzed and passed, then was closed. Automatic analysis is ON and bound to `ketarora/swagger`.
+- `/api/project_analyses/search?pullRequest=N` returns the **main-branch analysis** on SonarQube Cloud and ignores the `pullRequest` filter. The gate therefore could not tell a fresh PR analysis from a stale one.
+- Fix in `src/sonar.ts`: the gate lists `/api/project_pull_requests/list?project=<key>` and finds the PR by `key`; the gate passes only when that PR's analyzed revision equals the pushed staging HEAD (`expectedRevision`). No gate condition was relaxed. PR #6 shows "Quality Gate passed" and every accepted commit on `night-shift/staging` (8/8) has Sonar PR gate `OK` in its receipt.

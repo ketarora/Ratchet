@@ -9,7 +9,7 @@
 [![CI](https://img.shields.io/badge/CI-passing-22c55e?style=flat-square)](https://github.com/ketarora/Ratchet/actions)
 [![Tests](https://img.shields.io/badge/Tests-49%2F49_passing-22c55e?style=flat-square)](test/)
 [![SonarQube Gate](https://img.shields.io/badge/SonarQube_Gate-OK_·_0_issues-4E9BCD?style=flat-square)](https://sonarqube.us/dashboard?id=ketarora_Ratchet)
-[![Coverage](https://img.shields.io/badge/SonarQube_Coverage-85.8%25-10b981?style=flat-square)](https://sonarqube.us/dashboard?id=ketarora_Ratchet)
+[![Coverage](https://img.shields.io/badge/SonarQube_Coverage-85.6%25-10b981?style=flat-square)](https://sonarqube.us/dashboard?id=ketarora_Ratchet)
 [![Target PR](https://img.shields.io/badge/swagger_PR_%236-Sonar_gate_PASSED-22c55e?style=flat-square)](https://github.com/ketarora/swagger/pull/6)
 
 **Turning on `noImplicitAny` in a legacy TypeScript repo is a chore every team postpones. Letting an autonomous agent do it overnight is terrifying.**
@@ -133,7 +133,7 @@ Full setup, pull-the-plug test and Sonar/GitHub wiring: [docs/RUNBOOK.md](docs/R
 | Component | Status | Evidence |
 |---|---|---|
 | **Ratchet test suite** | **49 / 49 passing** in 3 files (unit, flow, live-analyst); CI enforces coverage thresholds and uploads `lcov` to SonarQube Cloud | [test/](test/) · [.github/workflows/ci.yml](.github/workflows/ci.yml) |
-| **Own repo SonarQube Cloud** | Project `ketarora_Ratchet` (US region): quality gate **OK**, **0 open issues**, **85.8% coverage** (last CI scan) | [dashboard](https://sonarqube.us/dashboard?id=ketarora_Ratchet) · [docs/SONAR_LOG.md](docs/SONAR_LOG.md) |
+| **Own repo SonarQube Cloud** | Project `ketarora_Ratchet` (US region): quality gate **OK**, **0 open issues**, **85.6% coverage** (last CI scan) | [dashboard](https://sonarqube.us/dashboard?id=ketarora_Ratchet) · [docs/SONAR_LOG.md](docs/SONAR_LOG.md) |
 | **Real overnight run** | **8 accepted** from 46 queued; stage errors **225 → 194**; PR **[#6](https://github.com/ketarora/swagger/pull/6)** Sonar gate **PASSED**; audit **A1–A7 PASS** | [runs/morning-report.md](runs/morning-report.md) · [runs/README.md](runs/README.md) |
 | **Crash recovery** | `npm run verify:fixture` kills the process mid-Typist, resumes `from=typist`, Analyst runs once, audit passes; the real run also resumed (`from=gate`) after a live stop | [scripts/verify-fixture-kill.ts](scripts/verify-fixture-kill.ts) · [runs/night.log](runs/night.log) |
 | **Saved fixture dossier** | `runs/fixture-demo/`: 5 files → 2 accepted (`ACCEPT_TYPE_ONLY`), 1 runtime-flagged (`src/runtime-shift.ts`), 2 need a human (`src/cheat.ts` ×3 blocked, `src/risky.ts` `eval()`), 10 → 3 stage errors, 5 Omega Memory records, 28 spans | [runs/fixture-demo/](runs/fixture-demo/) |

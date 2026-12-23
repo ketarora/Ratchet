@@ -13,7 +13,7 @@ Deadline: **Wed 23 Dec 2026, 23:59 IST**. Every number below comes from the real
 | Video — Ketan's voice | record from `CAMERA_SCRIPT.md`, merge with `merge-voice.ps1` → `ratchet-final-submission.mp4` |
 | Captions file | `ratchet-demo.srt` |
 | Camera script / teleprompter | [`CAMERA_SCRIPT.md`](CAMERA_SCRIPT.md) · also `docs/DEMO_SCRIPT.md` in the repo |
-| SonarQube Cloud (own repo) | https://sonarqube.us/dashboard?id=ketarora_Ratchet — gate OK, 0 open issues, 85.8% coverage |
+| SonarQube Cloud (own repo) | https://sonarqube.us/dashboard?id=ketarora_Ratchet — gate OK, 0 open issues, 85.6% coverage |
 | SonarQube Cloud (target PR) | https://github.com/ketarora/swagger/pull/6 — "Quality Gate passed" from `sonarqube-cloud-us` |
 
 ## 2. Before posting (must be true)
