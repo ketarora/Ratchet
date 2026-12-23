@@ -9,7 +9,7 @@ Deadline: **Wed 23 Dec 2026, 23:59 IST**. Every number below comes from the real
 | Repository (public) | https://github.com/ketarora/Ratchet |
 | Real run dossier | `runs/morning-report.md` · `runs/morning-report.html` |
 | Target pull request (human merges; bot never merges) | https://github.com/ketarora/swagger/pull/6 (#6, `night-shift/staging → master`, SonarQube Cloud PR gate: PASSED) |
-| Video — draft with AI voice | `ratchet-demo-track.mp4` (1080p, 3:02, captions burned in) |
+| Video — draft with AI voice | `ratchet-demo-track.mp4` (1080p, 3:03, captions burned in) |
 | Video — Ketan's voice | record from `CAMERA_SCRIPT.md`, merge with `merge-voice.ps1` → `ratchet-final-submission.mp4` |
 | Captions file | `ratchet-demo.srt` |
 | Camera script / teleprompter | [`CAMERA_SCRIPT.md`](CAMERA_SCRIPT.md) · also `docs/DEMO_SCRIPT.md` in the repo |
@@ -27,7 +27,7 @@ Deadline: **Wed 23 Dec 2026, 23:59 IST**. Every number below comes from the real
 ## 3. The 3-minute video
 
 1. Open `ratchet-demo-track.mp4` once to see the flow (it has a draft AI voice).
-2. Record your voice reading `CAMERA_SCRIPT.md` (bold lines, time windows). Quiet room, phone/earphone mic 15–20 cm from your mouth. Target length 3:02.
+2. Record your voice reading `CAMERA_SCRIPT.md` (bold lines, time windows). Quiet room, phone/earphone mic 15–20 cm from your mouth. Target length 3:03.
 3. From `D:\Download\HACK NIGHTS\HACK NIGHTS\` merge your audio over the video:
 
    ```powershell
