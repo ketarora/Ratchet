@@ -175,3 +175,12 @@ Documentation: [ARCHITECTURE](docs/ARCHITECTURE.md) · [COURT_SPEC](docs/COURT_S
 - **Omega** — `@future-agi/omega-core` (durable workflows, checkpoints, agentStep), `@future-agi/omega-memory` (semantic + episodic memory), `@future-agi/omega-sdk` (spans).
 - **SonarQube Cloud** — PR quality gate for `ketarora/swagger` and CI scan for this repository.
 - **Team Technosapies** — Ketan Arora. Concept, Court proofs, audit invariants, Sonar integration, dossier and this run.
+
+## AI tools used besides Tirion
+
+- **Tirion (Sonar's coding agent, run in headless build mode)** — edits the target repository in the real run (`runs/tirion/` logs show model `gemini-3.5-flash-lite`). It also helped during development of this repo.
+- **Freebuff coding agent** — AI coding assistant used during the hackathon to help write this repository (code, tests, docs and the demo film). Ketan Arora reviewed and committed every change; commits are authored by Ketan Arora only.
+- **Omega (Future AGI)** — durable workflow, checkpoints, memory and tracing. In this release the Analyst step is rules-based (`scripted-analyst`), and the Court has **no LLM calls**.
+- **edge-tts** (Microsoft neural voice `en-US-BrianMultilingualNeural`) — draft voiceover in `ratchet-demo-track.mp4`. The final submission video uses Ketan's own voice.
+- **Playwright (Edge headless) + ffmpeg** — rendering and recording the 3-minute demo film.
+- No other AI tools were used.
