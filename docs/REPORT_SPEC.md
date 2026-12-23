@@ -10,8 +10,8 @@ Facts are computed from `ledger.jsonl`, `receipts/`, `baseline.json`, `state.jso
 4. **Cheat Log** — every blocked shortcut: pattern, file:line, attempt, deadpan one-liner (`CHEAT_COMMENTS`), and the retry reasons sent to the Typist.
 5. **What went wrong** — rejected attempts with reasons, workflow errors, budget stops, and heartbeat gaps with whether a recorded resume covered them.
 6. **Needs you** — runtime-flagged patches with paths, `NEEDS_HUMAN` items with reasons, `HELD_SONAR` items, and the staging pull request to review/merge.
-7. **Cost & time** — wall clock, Tirion calls used vs cap, heartbeats, attempts, target test runs, analyst model label (`scripted-analyst (rules-based)` or the live model id). No USD figure is invented; Tirion usage is not reported per call.
-8. **Graph** — HTML import-graph heat-map built from `queue.json` imports: grey untouched, green accepted, amber runtime-flagged, red needs-human, blue held by Sonar, leaf → root columns; inline CSS/JS, light and dark.
+7. **Cost & time** — wall clock, Tirion calls used vs cap, heartbeats, attempts, target test runs, analyst model label (`scripted-analyst (rules-based)` or the live model id), Omega Memory record count (`semantic` + `episodic`), and Omega SDK trace span count. No USD figure is invented; Tirion usage is not reported per call.
+8. **Night Court Dossier (Interactive HTML)** — dependency-depth DAG heat map built from `queue.json` (`Depth 0` leaves → parent depths) with click-to-inspect proof receipts (`receiptId`, `emitHashBefore`/`emitHashAfter`, complexity, explicit `any`, Sonar gate, saved patch), a 4-panel deterministic Night Shift comic recap, and a one-click browser Web Speech API Morning Voice Briefing generated strictly from computed facts; inline CSS/JS, light and dark, zero external requests.
 
 ## Delivery
 

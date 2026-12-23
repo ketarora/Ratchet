@@ -109,7 +109,7 @@ export interface Receipt {
   complexity: { before: number; after: number };
   cheat: CheatFinding[];
   tests: { baselinePassed: boolean; ran: boolean; passed: boolean; total: number; durationMs: number };
-  sonar: { gate: SonarStatus; newIssues: number; pr?: number; url?: string; note?: string };
+  sonar: { gate: SonarStatus; newIssues: number; pr?: number; url?: string; analysisKey?: string; note?: string };
   typist: {
     provider: string;
     exitCode: number | null;

@@ -1,4 +1,6 @@
 import { spawn } from "node:child_process";
+import { existsSync } from "node:fs";
+import { delimiter, join } from "node:path";
 
 export interface CommandResult {
   exitCode: number | null;
@@ -29,9 +31,69 @@ export function splitCommand(command: string): string[] {
   return parts;
 }
 
-function executableFor(token: string): string {
-  if (process.platform === "win32" && (token === "npm" || token === "npx")) return `${token}.cmd`;
-  return token;
+function cmdBinary(): string {
+  const root = process.env.SystemRoot ?? "C:\\Windows";
+  const candidate = join(root, "System32", "cmd.exe");
+  return existsSync(candidate) ? candidate : "C:\\Windows\\System32\\cmd.exe";
+}
+
+function hasWinExt(lower: string, exts: readonly string[]): boolean {
+  return exts.some((ext) => lower.endsWith(ext));
+}
+
+function resolveWin32PathCommand(token: string, env: NodeJS.ProcessEnv): string {
+  const lower = token.toLowerCase();
+  if (hasWinExt(lower, [".exe", ".cmd", ".bat", ".mjs", ".js", ".cjs"])) {
+    return token;
+  }
+  if (token.includes("\\") || token.includes("/")) {
+    for (const ext of [".exe", ".cmd", ".bat"]) {
+      if (existsSync(`${token}${ext}`)) return `${token}${ext}`;
+    }
+    return token;
+  }
+  const pathVar = env.PATH ?? env.Path ?? "";
+  for (const dir of pathVar.split(delimiter)) {
+    if (dir === "") continue;
+    for (const ext of [".exe", ".cmd", ".bat"]) {
+      const full = join(dir, `${token}${ext}`);
+      if (existsSync(full)) return full;
+    }
+  }
+  return token === "npm" || token === "npx" ? `${token}.cmd` : token;
+}
+
+function needsCmdQuoting(value: string): boolean {
+  for (const ch of value) {
+    if (ch <= " " || '"&|<>^()'.includes(ch)) return true;
+  }
+  return false;
+}
+
+function quoteWinCmdArg(value: string): string {
+  if (value === "") return '""';
+  if (!needsCmdQuoting(value)) return value;
+  return `"${value.split('"').join('\\"')}"`;
+}
+
+function buildSpawnSpec(
+  command: string,
+  args: string[],
+  env: NodeJS.ProcessEnv,
+): { file: string; argv: string[]; windowsVerbatimArguments?: boolean } {
+  if (process.platform !== "win32") {
+    return { file: command, argv: args };
+  }
+  const resolved = resolveWin32PathCommand(command, env);
+  const lower = resolved.toLowerCase();
+  if (hasWinExt(lower, [".mjs", ".js", ".cjs"])) {
+    return { file: process.execPath, argv: [resolved, ...args] };
+  }
+  if (hasWinExt(lower, [".cmd", ".bat"])) {
+    const inner = [quoteWinCmdArg(resolved), ...args.map(quoteWinCmdArg)].join(" ");
+    return { file: cmdBinary(), argv: ["/d", "/s", "/c", `"${inner}"`], windowsVerbatimArguments: true };
+  }
+  return { file: resolved, argv: args };
 }
 
 function appendCapped(current: string, chunk: string): string {
@@ -61,13 +123,16 @@ export function runProcess(command: string, args: string[], options: CommandOpti
         ...(error !== undefined ? { error } : {}),
       });
     };
+    const env = options.env ?? process.env;
+    const spec = buildSpawnSpec(command, args, env);
     let child: ReturnType<typeof spawn>;
     try {
-      child = spawn(executableFor(command), args, {
+      child = spawn(spec.file, spec.argv, {
         cwd: options.cwd,
-        env: options.env ?? process.env,
+        env,
         stdio: ["ignore", "pipe", "pipe"],
         windowsHide: true,
+        ...(spec.windowsVerbatimArguments === true ? { windowsVerbatimArguments: true } : {}),
       });
     } catch (error) {
       finish(null, error instanceof Error ? error.message : String(error));
@@ -85,7 +150,12 @@ export function runProcess(command: string, args: string[], options: CommandOpti
     if (timeoutMs > 0) {
       timer = setTimeout(() => {
         timedOut = true;
-        child.kill("SIGKILL");
+        if (process.platform === "win32" && child.pid !== undefined) {
+          const taskkill = join(process.env.SystemRoot ?? "C:\\Windows", "System32", "taskkill.exe");
+          spawn(taskkill, ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore", windowsHide: true });
+        } else {
+          child.kill("SIGKILL");
+        }
       }, timeoutMs);
     }
   });

@@ -146,7 +146,10 @@ export function buildQueue(targetDir: string, tscSummary: TscSummary, tsconfig =
   }
   items.sort(
     (left, right) =>
-      left.depth - right.depth || right.stageErrors - left.stageErrors || left.file.localeCompare(right.file),
+      Number(left.isTestFile) - Number(right.isTestFile) ||
+      left.depth - right.depth ||
+      right.stageErrors - left.stageErrors ||
+      left.file.localeCompare(right.file),
   );
   return { files, items, explicitAnyInScope, suppressionsInScope };
 }

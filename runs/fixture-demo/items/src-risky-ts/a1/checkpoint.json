@@ -1,10 +1,10 @@
 {
-  "workflowRunId": "workflow_run_9a696530-6459-4dbf-bffa-dfec4ddd1032",
+  "workflowRunId": "workflow_run_1268789a-9f1b-4ee3-a314-a890c49858a0",
   "checkpoint": {
-    "id": "workflow_checkpoint_625f5d64-607e-4393-8c10-89438a8536ce",
+    "id": "workflow_checkpoint_2fcbcbc9-f412-454f-b827-be7a126b711a",
     "phase": "finished",
     "superstep": 5,
-    "createdAt": "2026-12-21T10:13:15.948Z",
+    "createdAt": "2026-12-23T11:14:06.414Z",
     "completedNodeIds": [
       "input",
       "analyst",
@@ -33,28 +33,28 @@
       "input": {
         "itemId": "src/risky.ts",
         "attempt": 1,
-        "baseSha": "36f0e38df7471675a7aa1c4f8144be983f9b9b95",
-        "analystPrompt": "ITEM: src/risky.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: eval()\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'code' implicitly has an 'any' type.\nFILE CONTENT (first 4 of 4 lines; line numbers on the left):\n   1| export function runSnippet(code) {\n   2|   return eval(code);\n   3| }\n   4| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+        "baseSha": "7824c33e207f317636a573dd08dbdb98eacc0ac6",
+        "analystPrompt": "ITEM: src/risky.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: eval()\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'code' implicitly has an 'any' type.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] src/money.ts (4->0 errors): export function addMoney(a: number, b: number): number | export function formatPaise(paise: number, symbol: string): string\n- [episodic] src/cheat.ts [REJECT]: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)\nFILE CONTENT (first 4 of 4 lines; line numbers on the left):\n   1| export function runSnippet(code) {\n   2|   return eval(code);\n   3| }\n   4| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
       },
       "nodes": {
         "input": {
           "itemId": "src/risky.ts",
           "attempt": 1,
-          "baseSha": "36f0e38df7471675a7aa1c4f8144be983f9b9b95",
-          "analystPrompt": "ITEM: src/risky.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: eval()\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'code' implicitly has an 'any' type.\nFILE CONTENT (first 4 of 4 lines; line numbers on the left):\n   1| export function runSnippet(code) {\n   2|   return eval(code);\n   3| }\n   4| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          "baseSha": "7824c33e207f317636a573dd08dbdb98eacc0ac6",
+          "analystPrompt": "ITEM: src/risky.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: eval()\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'code' implicitly has an 'any' type.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] src/money.ts (4->0 errors): export function addMoney(a: number, b: number): number | export function formatPaise(paise: number, symbol: string): string\n- [episodic] src/cheat.ts [REJECT]: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)\nFILE CONTENT (first 4 of 4 lines; line numbers on the left):\n   1| export function runSnippet(code) {\n   2|   return eval(code);\n   3| }\n   4| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
         },
         "analyst": {
-          "id": "run_0fa0c555-c062-469e-a230-2fa75f4e27fa",
+          "id": "run_efdadbd0-fb21-4bfc-aea2-247ffa6dada2",
           "agentId": "ratchet-analyst",
-          "sessionId": "session_97d8d594-07df-490b-ab6a-95c06bbd6137",
-          "traceId": "trace_42022ffb-1a68-4bb1-b61d-5004a331aeeb",
+          "sessionId": "session_d1d80427-890c-4b83-a9ee-3d4abe402f00",
+          "traceId": "trace_d706c16f-b2d4-49b5-bcb2-734f11501833",
           "content": "{\"plan\":\"Do not edit automatically.\",\"risk\":\"HIGH\",\"verdict\":\"NEEDS_HUMAN\",\"reasons\":[\"risk signal: eval()\"],\"source\":\"scripted\"}",
           "toolResults": [],
           "learningItems": 0,
           "memoriesWritten": 0
         },
         "typist": {
-          "id": "tool_call_cf62c019-22d6-4ab6-a3a8-a780494243e2",
+          "id": "tool_call_7e62acfd-0e9d-47ae-9a08-19144189dbef",
           "name": "typist",
           "ok": true,
           "content": {
@@ -64,11 +64,11 @@
             "note": "analyst needs human"
           },
           "metadata": {
-            "durationMs": 1
+            "durationMs": 13
           }
         },
         "court": {
-          "id": "tool_call_c7456a80-e4fe-4af0-93d6-75a622933cae",
+          "id": "tool_call_bcd38508-3145-4a08-b33f-d6d4be433807",
           "name": "court",
           "ok": true,
           "content": {
@@ -77,14 +77,14 @@
               "risk signal: eval()"
             ],
             "cheat": [],
-            "receiptId": "a21b2ec383871d39"
+            "receiptId": "16c34d707588d4bc"
           },
           "metadata": {
-            "durationMs": 32
+            "durationMs": 103
           }
         },
         "gate": {
-          "id": "tool_call_184a7227-656f-48ba-b1ff-e4f97cd7cfd9",
+          "id": "tool_call_4046ca14-d17a-459c-b1af-1924caf3ccbf",
           "name": "gate",
           "ok": true,
           "content": {
@@ -92,14 +92,14 @@
             "reasons": [
               "risk signal: eval()"
             ],
-            "receiptId": "a21b2ec383871d39"
+            "receiptId": "16c34d707588d4bc"
           },
           "metadata": {
-            "durationMs": 0
+            "durationMs": 16
           }
         },
         "final": {
-          "id": "tool_call_184a7227-656f-48ba-b1ff-e4f97cd7cfd9",
+          "id": "tool_call_4046ca14-d17a-459c-b1af-1924caf3ccbf",
           "name": "gate",
           "ok": true,
           "content": {
@@ -107,10 +107,10 @@
             "reasons": [
               "risk signal: eval()"
             ],
-            "receiptId": "a21b2ec383871d39"
+            "receiptId": "16c34d707588d4bc"
           },
           "metadata": {
-            "durationMs": 0
+            "durationMs": 16
           }
         }
       },
@@ -120,19 +120,19 @@
           "kind": "input",
           "status": "succeeded",
           "superstep": 0,
-          "startedAt": "2026-12-21T10:13:15.907Z",
-          "endedAt": "2026-12-21T10:13:15.907Z",
+          "startedAt": "2026-12-23T11:14:06.254Z",
+          "endedAt": "2026-12-23T11:14:06.255Z",
           "input": {
             "itemId": "src/risky.ts",
             "attempt": 1,
-            "baseSha": "36f0e38df7471675a7aa1c4f8144be983f9b9b95",
-            "analystPrompt": "ITEM: src/risky.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: eval()\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'code' implicitly has an 'any' type.\nFILE CONTENT (first 4 of 4 lines; line numbers on the left):\n   1| export function runSnippet(code) {\n   2|   return eval(code);\n   3| }\n   4| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+            "baseSha": "7824c33e207f317636a573dd08dbdb98eacc0ac6",
+            "analystPrompt": "ITEM: src/risky.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: eval()\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'code' implicitly has an 'any' type.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] src/money.ts (4->0 errors): export function addMoney(a: number, b: number): number | export function formatPaise(paise: number, symbol: string): string\n- [episodic] src/cheat.ts [REJECT]: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)\nFILE CONTENT (first 4 of 4 lines; line numbers on the left):\n   1| export function runSnippet(code) {\n   2|   return eval(code);\n   3| }\n   4| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
           },
           "output": {
             "itemId": "src/risky.ts",
             "attempt": 1,
-            "baseSha": "36f0e38df7471675a7aa1c4f8144be983f9b9b95",
-            "analystPrompt": "ITEM: src/risky.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: eval()\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'code' implicitly has an 'any' type.\nFILE CONTENT (first 4 of 4 lines; line numbers on the left):\n   1| export function runSnippet(code) {\n   2|   return eval(code);\n   3| }\n   4| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+            "baseSha": "7824c33e207f317636a573dd08dbdb98eacc0ac6",
+            "analystPrompt": "ITEM: src/risky.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: eval()\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'code' implicitly has an 'any' type.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] src/money.ts (4->0 errors): export function addMoney(a: number, b: number): number | export function formatPaise(paise: number, symbol: string): string\n- [episodic] src/cheat.ts [REJECT]: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)\nFILE CONTENT (first 4 of 4 lines; line numbers on the left):\n   1| export function runSnippet(code) {\n   2|   return eval(code);\n   3| }\n   4| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
           }
         },
         {
@@ -140,41 +140,41 @@
           "kind": "agent",
           "status": "succeeded",
           "superstep": 1,
-          "startedAt": "2026-12-21T10:13:15.908Z",
-          "endedAt": "2026-12-21T10:13:15.910Z",
-          "input": "ITEM: src/risky.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: eval()\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'code' implicitly has an 'any' type.\nFILE CONTENT (first 4 of 4 lines; line numbers on the left):\n   1| export function runSnippet(code) {\n   2|   return eval(code);\n   3| }\n   4| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
+          "startedAt": "2026-12-23T11:14:06.257Z",
+          "endedAt": "2026-12-23T11:14:06.262Z",
+          "input": "ITEM: src/risky.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: eval()\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'code' implicitly has an 'any' type.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] src/money.ts (4->0 errors): export function addMoney(a: number, b: number): number | export function formatPaise(paise: number, symbol: string): string\n- [episodic] src/cheat.ts [REJECT]: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)\nFILE CONTENT (first 4 of 4 lines; line numbers on the left):\n   1| export function runSnippet(code) {\n   2|   return eval(code);\n   3| }\n   4| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
           "output": {
-            "id": "run_0fa0c555-c062-469e-a230-2fa75f4e27fa",
+            "id": "run_efdadbd0-fb21-4bfc-aea2-247ffa6dada2",
             "agentId": "ratchet-analyst",
-            "sessionId": "session_97d8d594-07df-490b-ab6a-95c06bbd6137",
-            "traceId": "trace_42022ffb-1a68-4bb1-b61d-5004a331aeeb",
+            "sessionId": "session_d1d80427-890c-4b83-a9ee-3d4abe402f00",
+            "traceId": "trace_d706c16f-b2d4-49b5-bcb2-734f11501833",
             "content": "{\"plan\":\"Do not edit automatically.\",\"risk\":\"HIGH\",\"verdict\":\"NEEDS_HUMAN\",\"reasons\":[\"risk signal: eval()\"],\"source\":\"scripted\"}",
             "toolResults": [],
             "learningItems": 0,
             "memoriesWritten": 0
           },
-          "runtimeRunId": "run_0fa0c555-c062-469e-a230-2fa75f4e27fa",
-          "runtimeTraceId": "trace_42022ffb-1a68-4bb1-b61d-5004a331aeeb"
+          "runtimeRunId": "run_efdadbd0-fb21-4bfc-aea2-247ffa6dada2",
+          "runtimeTraceId": "trace_d706c16f-b2d4-49b5-bcb2-734f11501833"
         },
         {
           "nodeId": "typist",
           "kind": "tool",
           "status": "succeeded",
           "superstep": 2,
-          "startedAt": "2026-12-21T10:13:15.911Z",
-          "endedAt": "2026-12-21T10:13:15.912Z",
+          "startedAt": "2026-12-23T11:14:06.265Z",
+          "endedAt": "2026-12-23T11:14:06.279Z",
           "input": {
-            "id": "run_0fa0c555-c062-469e-a230-2fa75f4e27fa",
+            "id": "run_efdadbd0-fb21-4bfc-aea2-247ffa6dada2",
             "agentId": "ratchet-analyst",
-            "sessionId": "session_97d8d594-07df-490b-ab6a-95c06bbd6137",
-            "traceId": "trace_42022ffb-1a68-4bb1-b61d-5004a331aeeb",
+            "sessionId": "session_d1d80427-890c-4b83-a9ee-3d4abe402f00",
+            "traceId": "trace_d706c16f-b2d4-49b5-bcb2-734f11501833",
             "content": "{\"plan\":\"Do not edit automatically.\",\"risk\":\"HIGH\",\"verdict\":\"NEEDS_HUMAN\",\"reasons\":[\"risk signal: eval()\"],\"source\":\"scripted\"}",
             "toolResults": [],
             "learningItems": 0,
             "memoriesWritten": 0
           },
           "output": {
-            "id": "tool_call_cf62c019-22d6-4ab6-a3a8-a780494243e2",
+            "id": "tool_call_7e62acfd-0e9d-47ae-9a08-19144189dbef",
             "name": "typist",
             "ok": true,
             "content": {
@@ -184,11 +184,11 @@
               "note": "analyst needs human"
             },
             "metadata": {
-              "durationMs": 1
+              "durationMs": 13
             }
           },
           "toolResult": {
-            "id": "tool_call_cf62c019-22d6-4ab6-a3a8-a780494243e2",
+            "id": "tool_call_7e62acfd-0e9d-47ae-9a08-19144189dbef",
             "name": "typist",
             "ok": true,
             "content": {
@@ -198,7 +198,7 @@
               "note": "analyst needs human"
             },
             "metadata": {
-              "durationMs": 1
+              "durationMs": 13
             }
           }
         },
@@ -207,10 +207,10 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 3,
-          "startedAt": "2026-12-21T10:13:15.913Z",
-          "endedAt": "2026-12-21T10:13:15.945Z",
+          "startedAt": "2026-12-23T11:14:06.285Z",
+          "endedAt": "2026-12-23T11:14:06.389Z",
           "input": {
-            "id": "tool_call_cf62c019-22d6-4ab6-a3a8-a780494243e2",
+            "id": "tool_call_7e62acfd-0e9d-47ae-9a08-19144189dbef",
             "name": "typist",
             "ok": true,
             "content": {
@@ -220,11 +220,11 @@
               "note": "analyst needs human"
             },
             "metadata": {
-              "durationMs": 1
+              "durationMs": 13
             }
           },
           "output": {
-            "id": "tool_call_c7456a80-e4fe-4af0-93d6-75a622933cae",
+            "id": "tool_call_bcd38508-3145-4a08-b33f-d6d4be433807",
             "name": "court",
             "ok": true,
             "content": {
@@ -233,14 +233,14 @@
                 "risk signal: eval()"
               ],
               "cheat": [],
-              "receiptId": "a21b2ec383871d39"
+              "receiptId": "16c34d707588d4bc"
             },
             "metadata": {
-              "durationMs": 32
+              "durationMs": 103
             }
           },
           "toolResult": {
-            "id": "tool_call_c7456a80-e4fe-4af0-93d6-75a622933cae",
+            "id": "tool_call_bcd38508-3145-4a08-b33f-d6d4be433807",
             "name": "court",
             "ok": true,
             "content": {
@@ -249,10 +249,10 @@
                 "risk signal: eval()"
               ],
               "cheat": [],
-              "receiptId": "a21b2ec383871d39"
+              "receiptId": "16c34d707588d4bc"
             },
             "metadata": {
-              "durationMs": 32
+              "durationMs": 103
             }
           }
         },
@@ -261,10 +261,10 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 4,
-          "startedAt": "2026-12-21T10:13:15.945Z",
-          "endedAt": "2026-12-21T10:13:15.946Z",
+          "startedAt": "2026-12-23T11:14:06.391Z",
+          "endedAt": "2026-12-23T11:14:06.408Z",
           "input": {
-            "id": "tool_call_c7456a80-e4fe-4af0-93d6-75a622933cae",
+            "id": "tool_call_bcd38508-3145-4a08-b33f-d6d4be433807",
             "name": "court",
             "ok": true,
             "content": {
@@ -273,14 +273,14 @@
                 "risk signal: eval()"
               ],
               "cheat": [],
-              "receiptId": "a21b2ec383871d39"
+              "receiptId": "16c34d707588d4bc"
             },
             "metadata": {
-              "durationMs": 32
+              "durationMs": 103
             }
           },
           "output": {
-            "id": "tool_call_184a7227-656f-48ba-b1ff-e4f97cd7cfd9",
+            "id": "tool_call_4046ca14-d17a-459c-b1af-1924caf3ccbf",
             "name": "gate",
             "ok": true,
             "content": {
@@ -288,14 +288,14 @@
               "reasons": [
                 "risk signal: eval()"
               ],
-              "receiptId": "a21b2ec383871d39"
+              "receiptId": "16c34d707588d4bc"
             },
             "metadata": {
-              "durationMs": 0
+              "durationMs": 16
             }
           },
           "toolResult": {
-            "id": "tool_call_184a7227-656f-48ba-b1ff-e4f97cd7cfd9",
+            "id": "tool_call_4046ca14-d17a-459c-b1af-1924caf3ccbf",
             "name": "gate",
             "ok": true,
             "content": {
@@ -303,10 +303,10 @@
               "reasons": [
                 "risk signal: eval()"
               ],
-              "receiptId": "a21b2ec383871d39"
+              "receiptId": "16c34d707588d4bc"
             },
             "metadata": {
-              "durationMs": 0
+              "durationMs": 16
             }
           }
         },
@@ -315,10 +315,10 @@
           "kind": "output",
           "status": "succeeded",
           "superstep": 5,
-          "startedAt": "2026-12-21T10:13:15.947Z",
-          "endedAt": "2026-12-21T10:13:15.947Z",
+          "startedAt": "2026-12-23T11:14:06.411Z",
+          "endedAt": "2026-12-23T11:14:06.412Z",
           "input": {
-            "id": "tool_call_184a7227-656f-48ba-b1ff-e4f97cd7cfd9",
+            "id": "tool_call_4046ca14-d17a-459c-b1af-1924caf3ccbf",
             "name": "gate",
             "ok": true,
             "content": {
@@ -326,14 +326,14 @@
               "reasons": [
                 "risk signal: eval()"
               ],
-              "receiptId": "a21b2ec383871d39"
+              "receiptId": "16c34d707588d4bc"
             },
             "metadata": {
-              "durationMs": 0
+              "durationMs": 16
             }
           },
           "output": {
-            "id": "tool_call_184a7227-656f-48ba-b1ff-e4f97cd7cfd9",
+            "id": "tool_call_4046ca14-d17a-459c-b1af-1924caf3ccbf",
             "name": "gate",
             "ok": true,
             "content": {
@@ -341,10 +341,10 @@
               "reasons": [
                 "risk signal: eval()"
               ],
-              "receiptId": "a21b2ec383871d39"
+              "receiptId": "16c34d707588d4bc"
             },
             "metadata": {
-              "durationMs": 0
+              "durationMs": 16
             }
           }
         }

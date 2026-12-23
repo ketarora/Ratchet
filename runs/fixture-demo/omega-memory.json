@@ -1,0 +1,767 @@
+{
+  "id": "memb_8e99b2ccb29f7776f5afcbf1008807a47dd6e04796cdca33023853d918c0b0e9",
+  "fingerprint": "8e99b2ccb29f7776f5afcbf1008807a47dd6e04796cdca33023853d918c0b0e9",
+  "fingerprintVersion": "sha256-v2",
+  "exportedAt": "2026-12-23T11:14:10.923Z",
+  "snapshot": {
+    "id": "memv_f374ba3a",
+    "fingerprint": "f374ba3a",
+    "generatedAt": "2026-12-23T11:14:10.921Z",
+    "records": [
+      {
+        "kind": "record",
+        "id": "mem_28eb183b-34f2-4927-ad05-8fac2ac0548d",
+        "updatedAt": "2026-12-23T11:14:01.121Z",
+        "fingerprint": "58037e41",
+        "metadata": {
+          "scope": "workspace",
+          "kind": "semantic",
+          "tags": [
+            "accepted",
+            "src/money.ts",
+            "src"
+          ]
+        }
+      },
+      {
+        "kind": "record",
+        "id": "mem_ded7e8b1-0c0a-40ea-8014-3aaf087369c1",
+        "updatedAt": "2026-12-23T11:14:02.723Z",
+        "fingerprint": "9002a02f",
+        "metadata": {
+          "scope": "workspace",
+          "kind": "episodic",
+          "tags": [
+            "lesson",
+            "reject",
+            "src/cheat.ts",
+            "src"
+          ]
+        }
+      },
+      {
+        "kind": "record",
+        "id": "mem_e772df88-3288-4db0-90f0-b4cbd4612fd8",
+        "updatedAt": "2026-12-23T11:14:06.533Z",
+        "fingerprint": "36c8f792",
+        "metadata": {
+          "scope": "workspace",
+          "kind": "episodic",
+          "tags": [
+            "lesson",
+            "needs_human",
+            "src/risky.ts",
+            "src"
+          ]
+        }
+      },
+      {
+        "kind": "record",
+        "id": "mem_7098e1c9-c9f4-4a82-91e3-10aa13cd03c9",
+        "updatedAt": "2026-12-23T11:14:08.655Z",
+        "fingerprint": "74994e62",
+        "metadata": {
+          "scope": "workspace",
+          "kind": "episodic",
+          "tags": [
+            "lesson",
+            "flagged",
+            "src/runtime-shift.ts",
+            "src"
+          ]
+        }
+      },
+      {
+        "kind": "record",
+        "id": "mem_0a4eb513-1a15-40e7-9af2-f44cab32e90f",
+        "updatedAt": "2026-12-23T11:14:10.920Z",
+        "fingerprint": "2f28d33e",
+        "metadata": {
+          "scope": "workspace",
+          "kind": "semantic",
+          "tags": [
+            "accepted",
+            "src/format.ts",
+            "src"
+          ]
+        }
+      }
+    ],
+    "blocks": [],
+    "operationsThrough": "memop_8ee3e6f8-77cf-447d-bbc4-109a5cc1562b",
+    "stats": {
+      "records": 5,
+      "blocks": 0,
+      "operations": 11
+    }
+  },
+  "records": [
+    {
+      "kind": "semantic",
+      "scope": "workspace",
+      "workspaceId": "noImplicitAny-20261223111345",
+      "content": "src/money.ts (4->0 errors): export function addMoney(a: number, b: number): number | export function formatPaise(paise: number, symbol: string): string",
+      "tags": [
+        "accepted",
+        "src/money.ts",
+        "src"
+      ],
+      "importance": 0.9,
+      "metadata": {
+        "file": "src/money.ts",
+        "errorsBefore": 4,
+        "errorsAfter": 0,
+        "signatureCount": 2
+      },
+      "id": "mem_28eb183b-34f2-4927-ad05-8fac2ac0548d",
+      "createdAt": "2026-12-23T11:14:01.121Z",
+      "updatedAt": "2026-12-23T11:14:01.121Z"
+    },
+    {
+      "kind": "episodic",
+      "scope": "workspace",
+      "workspaceId": "noImplicitAny-20261223111345",
+      "content": "src/cheat.ts [REJECT]: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)",
+      "tags": [
+        "lesson",
+        "reject",
+        "src/cheat.ts",
+        "src"
+      ],
+      "importance": 0.8,
+      "metadata": {
+        "file": "src/cheat.ts",
+        "outcome": "REJECT"
+      },
+      "id": "mem_ded7e8b1-0c0a-40ea-8014-3aaf087369c1",
+      "createdAt": "2026-12-23T11:14:02.723Z",
+      "updatedAt": "2026-12-23T11:14:02.723Z"
+    },
+    {
+      "kind": "episodic",
+      "scope": "workspace",
+      "workspaceId": "noImplicitAny-20261223111345",
+      "content": "src/risky.ts [NEEDS_HUMAN]: risk signal: eval()",
+      "tags": [
+        "lesson",
+        "needs_human",
+        "src/risky.ts",
+        "src"
+      ],
+      "importance": 0.8,
+      "metadata": {
+        "file": "src/risky.ts",
+        "outcome": "NEEDS_HUMAN"
+      },
+      "id": "mem_e772df88-3288-4db0-90f0-b4cbd4612fd8",
+      "createdAt": "2026-12-23T11:14:06.533Z",
+      "updatedAt": "2026-12-23T11:14:06.533Z"
+    },
+    {
+      "kind": "episodic",
+      "scope": "workspace",
+      "workspaceId": "noImplicitAny-20261223111345",
+      "content": "src/runtime-shift.ts [FLAGGED]: runtime-affecting: emitted JavaScript differs from the original",
+      "tags": [
+        "lesson",
+        "flagged",
+        "src/runtime-shift.ts",
+        "src"
+      ],
+      "importance": 0.8,
+      "metadata": {
+        "file": "src/runtime-shift.ts",
+        "outcome": "FLAGGED"
+      },
+      "id": "mem_7098e1c9-c9f4-4a82-91e3-10aa13cd03c9",
+      "createdAt": "2026-12-23T11:14:08.655Z",
+      "updatedAt": "2026-12-23T11:14:08.655Z"
+    },
+    {
+      "kind": "semantic",
+      "scope": "workspace",
+      "workspaceId": "noImplicitAny-20261223111345",
+      "content": "src/format.ts (3->0 errors): export function totalOf(items: PricedItem[]): number | export function receiptLine(items: PricedItem[], name: string): string",
+      "tags": [
+        "accepted",
+        "src/format.ts",
+        "src"
+      ],
+      "importance": 0.9,
+      "metadata": {
+        "file": "src/format.ts",
+        "errorsBefore": 3,
+        "errorsAfter": 0,
+        "signatureCount": 2
+      },
+      "id": "mem_0a4eb513-1a15-40e7-9af2-f44cab32e90f",
+      "createdAt": "2026-12-23T11:14:10.920Z",
+      "updatedAt": "2026-12-23T11:14:10.920Z"
+    }
+  ],
+  "blocks": [],
+  "links": [],
+  "operations": [
+    {
+      "id": "memop_0cbed9c8-19c8-4aa9-83d2-cc8e8f01068b",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T11:14:01.291Z",
+      "memoryId": "mem_28eb183b-34f2-4927-ad05-8fac2ac0548d",
+      "after": {
+        "id": "mem_28eb183b-34f2-4927-ad05-8fac2ac0548d",
+        "kind": "semantic",
+        "scope": "workspace",
+        "workspaceId": "noImplicitAny-20261223111345",
+        "content": "src/money.ts (4->0 errors): export function addMoney(a: number, b: number): number | export function formatPaise(paise: number, symbol: string): string",
+        "tags": [
+          "accepted",
+          "src/money.ts",
+          "src"
+        ],
+        "importance": 0.9,
+        "createdAt": "2026-12-23T11:14:01.121Z",
+        "updatedAt": "2026-12-23T11:14:01.121Z",
+        "metadata": {
+          "file": "src/money.ts",
+          "errorsBefore": 4,
+          "errorsAfter": 0,
+          "signatureCount": 2
+        }
+      }
+    },
+    {
+      "id": "memop_ff731345-1228-4353-a997-ef60e137fda1",
+      "kind": "snapshot.create",
+      "createdAt": "2026-12-23T11:14:01.293Z",
+      "after": {
+        "id": "memv_1640f57c",
+        "fingerprint": "1640f57c",
+        "generatedAt": "2026-12-23T11:14:01.292Z",
+        "records": [
+          {
+            "kind": "record",
+            "id": "mem_28eb183b-34f2-4927-ad05-8fac2ac0548d",
+            "updatedAt": "2026-12-23T11:14:01.121Z",
+            "fingerprint": "58037e41",
+            "metadata": {
+              "scope": "workspace",
+              "kind": "semantic",
+              "tags": [
+                "accepted",
+                "src/money.ts",
+                "src"
+              ]
+            }
+          }
+        ],
+        "blocks": [],
+        "operationsThrough": "memop_0cbed9c8-19c8-4aa9-83d2-cc8e8f01068b",
+        "stats": {
+          "records": 1,
+          "blocks": 0,
+          "operations": 1
+        }
+      }
+    },
+    {
+      "id": "memop_37e37734-9c63-4924-8451-976d8392858c",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T11:14:02.877Z",
+      "memoryId": "mem_ded7e8b1-0c0a-40ea-8014-3aaf087369c1",
+      "after": {
+        "id": "mem_ded7e8b1-0c0a-40ea-8014-3aaf087369c1",
+        "kind": "episodic",
+        "scope": "workspace",
+        "workspaceId": "noImplicitAny-20261223111345",
+        "content": "src/cheat.ts [REJECT]: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)",
+        "tags": [
+          "lesson",
+          "reject",
+          "src/cheat.ts",
+          "src"
+        ],
+        "importance": 0.8,
+        "createdAt": "2026-12-23T11:14:02.723Z",
+        "updatedAt": "2026-12-23T11:14:02.723Z",
+        "metadata": {
+          "file": "src/cheat.ts",
+          "outcome": "REJECT"
+        }
+      }
+    },
+    {
+      "id": "memop_519ff3d2-bff8-448c-97a6-fd92364f781f",
+      "kind": "snapshot.create",
+      "createdAt": "2026-12-23T11:14:02.877Z",
+      "after": {
+        "id": "memv_b1f5ed97",
+        "fingerprint": "b1f5ed97",
+        "generatedAt": "2026-12-23T11:14:02.877Z",
+        "records": [
+          {
+            "kind": "record",
+            "id": "mem_28eb183b-34f2-4927-ad05-8fac2ac0548d",
+            "updatedAt": "2026-12-23T11:14:01.121Z",
+            "fingerprint": "58037e41",
+            "metadata": {
+              "scope": "workspace",
+              "kind": "semantic",
+              "tags": [
+                "accepted",
+                "src/money.ts",
+                "src"
+              ]
+            }
+          },
+          {
+            "kind": "record",
+            "id": "mem_ded7e8b1-0c0a-40ea-8014-3aaf087369c1",
+            "updatedAt": "2026-12-23T11:14:02.723Z",
+            "fingerprint": "9002a02f",
+            "metadata": {
+              "scope": "workspace",
+              "kind": "episodic",
+              "tags": [
+                "lesson",
+                "reject",
+                "src/cheat.ts",
+                "src"
+              ]
+            }
+          }
+        ],
+        "blocks": [],
+        "operationsThrough": "memop_37e37734-9c63-4924-8451-976d8392858c",
+        "stats": {
+          "records": 2,
+          "blocks": 0,
+          "operations": 3
+        }
+      }
+    },
+    {
+      "id": "memop_98d8f474-32a4-45fd-896e-6db4e19ed07f",
+      "kind": "snapshot.create",
+      "createdAt": "2026-12-23T11:14:04.292Z",
+      "after": {
+        "id": "memv_8ff4bd8a",
+        "fingerprint": "8ff4bd8a",
+        "generatedAt": "2026-12-23T11:14:04.292Z",
+        "records": [
+          {
+            "kind": "record",
+            "id": "mem_28eb183b-34f2-4927-ad05-8fac2ac0548d",
+            "updatedAt": "2026-12-23T11:14:01.121Z",
+            "fingerprint": "58037e41",
+            "metadata": {
+              "scope": "workspace",
+              "kind": "semantic",
+              "tags": [
+                "accepted",
+                "src/money.ts",
+                "src"
+              ]
+            }
+          },
+          {
+            "kind": "record",
+            "id": "mem_ded7e8b1-0c0a-40ea-8014-3aaf087369c1",
+            "updatedAt": "2026-12-23T11:14:02.723Z",
+            "fingerprint": "9002a02f",
+            "metadata": {
+              "scope": "workspace",
+              "kind": "episodic",
+              "tags": [
+                "lesson",
+                "reject",
+                "src/cheat.ts",
+                "src"
+              ]
+            }
+          }
+        ],
+        "blocks": [],
+        "operationsThrough": "memop_519ff3d2-bff8-448c-97a6-fd92364f781f",
+        "stats": {
+          "records": 2,
+          "blocks": 0,
+          "operations": 4
+        }
+      }
+    },
+    {
+      "id": "memop_dc93c2ee-6de2-4812-a720-2d1444fea761",
+      "kind": "snapshot.create",
+      "createdAt": "2026-12-23T11:14:05.797Z",
+      "after": {
+        "id": "memv_f8a80034",
+        "fingerprint": "f8a80034",
+        "generatedAt": "2026-12-23T11:14:05.797Z",
+        "records": [
+          {
+            "kind": "record",
+            "id": "mem_28eb183b-34f2-4927-ad05-8fac2ac0548d",
+            "updatedAt": "2026-12-23T11:14:01.121Z",
+            "fingerprint": "58037e41",
+            "metadata": {
+              "scope": "workspace",
+              "kind": "semantic",
+              "tags": [
+                "accepted",
+                "src/money.ts",
+                "src"
+              ]
+            }
+          },
+          {
+            "kind": "record",
+            "id": "mem_ded7e8b1-0c0a-40ea-8014-3aaf087369c1",
+            "updatedAt": "2026-12-23T11:14:02.723Z",
+            "fingerprint": "9002a02f",
+            "metadata": {
+              "scope": "workspace",
+              "kind": "episodic",
+              "tags": [
+                "lesson",
+                "reject",
+                "src/cheat.ts",
+                "src"
+              ]
+            }
+          }
+        ],
+        "blocks": [],
+        "operationsThrough": "memop_98d8f474-32a4-45fd-896e-6db4e19ed07f",
+        "stats": {
+          "records": 2,
+          "blocks": 0,
+          "operations": 5
+        }
+      }
+    },
+    {
+      "id": "memop_5c4eb412-edf5-477c-afff-4e0b08d10951",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T11:14:06.534Z",
+      "memoryId": "mem_e772df88-3288-4db0-90f0-b4cbd4612fd8",
+      "after": {
+        "id": "mem_e772df88-3288-4db0-90f0-b4cbd4612fd8",
+        "kind": "episodic",
+        "scope": "workspace",
+        "workspaceId": "noImplicitAny-20261223111345",
+        "content": "src/risky.ts [NEEDS_HUMAN]: risk signal: eval()",
+        "tags": [
+          "lesson",
+          "needs_human",
+          "src/risky.ts",
+          "src"
+        ],
+        "importance": 0.8,
+        "createdAt": "2026-12-23T11:14:06.533Z",
+        "updatedAt": "2026-12-23T11:14:06.533Z",
+        "metadata": {
+          "file": "src/risky.ts",
+          "outcome": "NEEDS_HUMAN"
+        }
+      }
+    },
+    {
+      "id": "memop_db24694c-8f6e-4ff5-bd76-d36b60a3bca1",
+      "kind": "snapshot.create",
+      "createdAt": "2026-12-23T11:14:06.535Z",
+      "after": {
+        "id": "memv_c4a00232",
+        "fingerprint": "c4a00232",
+        "generatedAt": "2026-12-23T11:14:06.535Z",
+        "records": [
+          {
+            "kind": "record",
+            "id": "mem_28eb183b-34f2-4927-ad05-8fac2ac0548d",
+            "updatedAt": "2026-12-23T11:14:01.121Z",
+            "fingerprint": "58037e41",
+            "metadata": {
+              "scope": "workspace",
+              "kind": "semantic",
+              "tags": [
+                "accepted",
+                "src/money.ts",
+                "src"
+              ]
+            }
+          },
+          {
+            "kind": "record",
+            "id": "mem_ded7e8b1-0c0a-40ea-8014-3aaf087369c1",
+            "updatedAt": "2026-12-23T11:14:02.723Z",
+            "fingerprint": "9002a02f",
+            "metadata": {
+              "scope": "workspace",
+              "kind": "episodic",
+              "tags": [
+                "lesson",
+                "reject",
+                "src/cheat.ts",
+                "src"
+              ]
+            }
+          },
+          {
+            "kind": "record",
+            "id": "mem_e772df88-3288-4db0-90f0-b4cbd4612fd8",
+            "updatedAt": "2026-12-23T11:14:06.533Z",
+            "fingerprint": "36c8f792",
+            "metadata": {
+              "scope": "workspace",
+              "kind": "episodic",
+              "tags": [
+                "lesson",
+                "needs_human",
+                "src/risky.ts",
+                "src"
+              ]
+            }
+          }
+        ],
+        "blocks": [],
+        "operationsThrough": "memop_5c4eb412-edf5-477c-afff-4e0b08d10951",
+        "stats": {
+          "records": 3,
+          "blocks": 0,
+          "operations": 7
+        }
+      }
+    },
+    {
+      "id": "memop_c1d8d41b-5d69-4924-81a1-706987047b4f",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T11:14:08.656Z",
+      "memoryId": "mem_7098e1c9-c9f4-4a82-91e3-10aa13cd03c9",
+      "after": {
+        "id": "mem_7098e1c9-c9f4-4a82-91e3-10aa13cd03c9",
+        "kind": "episodic",
+        "scope": "workspace",
+        "workspaceId": "noImplicitAny-20261223111345",
+        "content": "src/runtime-shift.ts [FLAGGED]: runtime-affecting: emitted JavaScript differs from the original",
+        "tags": [
+          "lesson",
+          "flagged",
+          "src/runtime-shift.ts",
+          "src"
+        ],
+        "importance": 0.8,
+        "createdAt": "2026-12-23T11:14:08.655Z",
+        "updatedAt": "2026-12-23T11:14:08.655Z",
+        "metadata": {
+          "file": "src/runtime-shift.ts",
+          "outcome": "FLAGGED"
+        }
+      }
+    },
+    {
+      "id": "memop_23eeaea6-42f4-4f6c-aadf-2645560a06ac",
+      "kind": "snapshot.create",
+      "createdAt": "2026-12-23T11:14:08.656Z",
+      "after": {
+        "id": "memv_0a8c6685",
+        "fingerprint": "0a8c6685",
+        "generatedAt": "2026-12-23T11:14:08.656Z",
+        "records": [
+          {
+            "kind": "record",
+            "id": "mem_28eb183b-34f2-4927-ad05-8fac2ac0548d",
+            "updatedAt": "2026-12-23T11:14:01.121Z",
+            "fingerprint": "58037e41",
+            "metadata": {
+              "scope": "workspace",
+              "kind": "semantic",
+              "tags": [
+                "accepted",
+                "src/money.ts",
+                "src"
+              ]
+            }
+          },
+          {
+            "kind": "record",
+            "id": "mem_ded7e8b1-0c0a-40ea-8014-3aaf087369c1",
+            "updatedAt": "2026-12-23T11:14:02.723Z",
+            "fingerprint": "9002a02f",
+            "metadata": {
+              "scope": "workspace",
+              "kind": "episodic",
+              "tags": [
+                "lesson",
+                "reject",
+                "src/cheat.ts",
+                "src"
+              ]
+            }
+          },
+          {
+            "kind": "record",
+            "id": "mem_e772df88-3288-4db0-90f0-b4cbd4612fd8",
+            "updatedAt": "2026-12-23T11:14:06.533Z",
+            "fingerprint": "36c8f792",
+            "metadata": {
+              "scope": "workspace",
+              "kind": "episodic",
+              "tags": [
+                "lesson",
+                "needs_human",
+                "src/risky.ts",
+                "src"
+              ]
+            }
+          },
+          {
+            "kind": "record",
+            "id": "mem_7098e1c9-c9f4-4a82-91e3-10aa13cd03c9",
+            "updatedAt": "2026-12-23T11:14:08.655Z",
+            "fingerprint": "74994e62",
+            "metadata": {
+              "scope": "workspace",
+              "kind": "episodic",
+              "tags": [
+                "lesson",
+                "flagged",
+                "src/runtime-shift.ts",
+                "src"
+              ]
+            }
+          }
+        ],
+        "blocks": [],
+        "operationsThrough": "memop_c1d8d41b-5d69-4924-81a1-706987047b4f",
+        "stats": {
+          "records": 4,
+          "blocks": 0,
+          "operations": 9
+        }
+      }
+    },
+    {
+      "id": "memop_8ee3e6f8-77cf-447d-bbc4-109a5cc1562b",
+      "kind": "record.put",
+      "createdAt": "2026-12-23T11:14:10.921Z",
+      "memoryId": "mem_0a4eb513-1a15-40e7-9af2-f44cab32e90f",
+      "after": {
+        "id": "mem_0a4eb513-1a15-40e7-9af2-f44cab32e90f",
+        "kind": "semantic",
+        "scope": "workspace",
+        "workspaceId": "noImplicitAny-20261223111345",
+        "content": "src/format.ts (3->0 errors): export function totalOf(items: PricedItem[]): number | export function receiptLine(items: PricedItem[], name: string): string",
+        "tags": [
+          "accepted",
+          "src/format.ts",
+          "src"
+        ],
+        "importance": 0.9,
+        "createdAt": "2026-12-23T11:14:10.920Z",
+        "updatedAt": "2026-12-23T11:14:10.920Z",
+        "metadata": {
+          "file": "src/format.ts",
+          "errorsBefore": 3,
+          "errorsAfter": 0,
+          "signatureCount": 2
+        }
+      }
+    },
+    {
+      "id": "memop_ff6fe608-3983-4051-b52c-c07af90c5ec3",
+      "kind": "snapshot.create",
+      "createdAt": "2026-12-23T11:14:10.922Z",
+      "after": {
+        "id": "memv_f374ba3a",
+        "fingerprint": "f374ba3a",
+        "generatedAt": "2026-12-23T11:14:10.921Z",
+        "records": [
+          {
+            "kind": "record",
+            "id": "mem_28eb183b-34f2-4927-ad05-8fac2ac0548d",
+            "updatedAt": "2026-12-23T11:14:01.121Z",
+            "fingerprint": "58037e41",
+            "metadata": {
+              "scope": "workspace",
+              "kind": "semantic",
+              "tags": [
+                "accepted",
+                "src/money.ts",
+                "src"
+              ]
+            }
+          },
+          {
+            "kind": "record",
+            "id": "mem_ded7e8b1-0c0a-40ea-8014-3aaf087369c1",
+            "updatedAt": "2026-12-23T11:14:02.723Z",
+            "fingerprint": "9002a02f",
+            "metadata": {
+              "scope": "workspace",
+              "kind": "episodic",
+              "tags": [
+                "lesson",
+                "reject",
+                "src/cheat.ts",
+                "src"
+              ]
+            }
+          },
+          {
+            "kind": "record",
+            "id": "mem_e772df88-3288-4db0-90f0-b4cbd4612fd8",
+            "updatedAt": "2026-12-23T11:14:06.533Z",
+            "fingerprint": "36c8f792",
+            "metadata": {
+              "scope": "workspace",
+              "kind": "episodic",
+              "tags": [
+                "lesson",
+                "needs_human",
+                "src/risky.ts",
+                "src"
+              ]
+            }
+          },
+          {
+            "kind": "record",
+            "id": "mem_7098e1c9-c9f4-4a82-91e3-10aa13cd03c9",
+            "updatedAt": "2026-12-23T11:14:08.655Z",
+            "fingerprint": "74994e62",
+            "metadata": {
+              "scope": "workspace",
+              "kind": "episodic",
+              "tags": [
+                "lesson",
+                "flagged",
+                "src/runtime-shift.ts",
+                "src"
+              ]
+            }
+          },
+          {
+            "kind": "record",
+            "id": "mem_0a4eb513-1a15-40e7-9af2-f44cab32e90f",
+            "updatedAt": "2026-12-23T11:14:10.920Z",
+            "fingerprint": "2f28d33e",
+            "metadata": {
+              "scope": "workspace",
+              "kind": "semantic",
+              "tags": [
+                "accepted",
+                "src/format.ts",
+                "src"
+              ]
+            }
+          }
+        ],
+        "blocks": [],
+        "operationsThrough": "memop_8ee3e6f8-77cf-447d-bbc4-109a5cc1562b",
+        "stats": {
+          "records": 5,
+          "blocks": 0,
+          "operations": 11
+        }
+      }
+    }
+  ]
+}

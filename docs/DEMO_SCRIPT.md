@@ -2,10 +2,11 @@
 
 Every clip below runs with no cuts that hide status labels. Say "FIXTURE / DEMO" whenever the fixture is on screen, and "real run" only for the target fork footage.
 
-## 0:00–0:25 — The problem and the promise
+## 0:00–0:25 — The problem, Tirion build & the promise
 
 - "TypeScript repositories turn on `noImplicitAny` one file at a time, by hand. An overnight agent could do it — but who proves the edits are safe?"
-- "Ratchet: built with Tirion, run on Omega, checked by SonarQube. Runs while you sleep, never touches `main`, and every accepted change carries Court proofs."
+- Show `tirion` running inside `Ratchet` (e.g. an edit or review pass via `tirion` + `ketarora_Ratchet` SonarQube quality gate **OK**, 0 issues).
+- "Ratchet: built with Tirion, run on Omega (workflow + checkpoints + Omega Memory + SDK tracing), checked by SonarQube. Never touches `main`, and every accepted change carries Court proofs."
 
 ## 0:25–1:10 — Fixture demo (keyless)
 

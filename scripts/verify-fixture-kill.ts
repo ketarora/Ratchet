@@ -1,4 +1,4 @@
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,12 +21,26 @@ function fail(message: string): never {
   process.exit(1);
 }
 
+function killTree(pid: number, child: ReturnType<typeof spawn>): void {
+  if (process.platform === "win32") {
+    const taskkill = join(process.env.SystemRoot ?? "C:\\Windows", "System32", "taskkill.exe");
+    spawnSync(taskkill, ["/PID", String(pid), "/T", "/F"], { stdio: "ignore", windowsHide: true });
+    return;
+  }
+  try {
+    process.kill(-pid, "SIGKILL");
+  } catch {
+    child.kill("SIGKILL");
+  }
+}
+
 function runCli(args: string[], killAfterStart: boolean): Promise<number> {
   return new Promise((resolveExit) => {
     const child = spawn(process.execPath, [TSX, CLI, ...args], {
       cwd: ROOT,
       stdio: "ignore",
-      detached: true,
+      detached: process.platform !== "win32",
+      windowsHide: true,
     });
     child.once("exit", (code) => resolveExit(code ?? 1));
     if (!killAfterStart) return;
@@ -37,12 +51,7 @@ function runCli(args: string[], killAfterStart: boolean): Promise<number> {
       if (text.includes("item_start src/money.ts attempt=1")) {
         clearInterval(timer);
         setTimeout(() => {
-          // tsx runs the script in a child process; kill the whole group to simulate a crash.
-          try {
-            process.kill(-(child.pid as number), "SIGKILL");
-          } catch {
-            child.kill("SIGKILL");
-          }
+          killTree(child.pid as number, child);
         }, 700);
       } else if (Date.now() - startedAt > 30_000) {
         clearInterval(timer);

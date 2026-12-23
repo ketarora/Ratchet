@@ -14,11 +14,11 @@ Deadline: **Wed 23 Dec 2026, 23:59 IST**. Fill every `{{...}}` from `runs/mornin
 
 | Time | Show | Say |
 | --- | --- | --- |
-| 0:00–0:20 | `README.md` status table | "Ratchet is an overnight strictness ratchet for TypeScript. Every accepted change carries proof." |
-| 0:20–0:50 | `npm run demo:fixture` summary + `runs/fixture-demo/` tree | "This is the labelled FIXTURE/DEMO: 10 stage errors down to 3, 2 accepted, 1 flagged, 2 need a human." |
-| 0:50–1:15 | `npm run verify:fixture` output | "I kill the process mid-Typist, resume, and the Analyst does not run twice. Audit passes." |
-| 1:15–1:50 | Real `runs/morning-report.md` + `ledger.jsonl` | "This is the real overnight run on the nestjs/swagger fork: {{accepted}} accepted, {{needsHuman}} need a human, {{tirionCalls}} Tirion calls, {{wallClock}} wall clock." |
-| 1:50–2:20 | Staging PR on `ketarora/swagger` + Sonar PR gate | "The crew never touches master. Staging PR only, and SonarQube Cloud's gate decides what stays." |
+| 0:00–0:25 | `tirion` session in `Ratchet` + `README.md` status table | "Ratchet is an overnight strictness ratchet for TypeScript, built and verified with Tirion + SonarQube." |
+| 0:25–0:50 | `npm run demo:fixture` summary + `runs/fixture-demo/` tree | "Labelled FIXTURE/DEMO: 10 stage errors down to 3, 2 accepted, 1 flagged, 2 need a human." |
+| 0:50–1:15 | `npm run verify:fixture` output | "I kill the process mid-Typist, resume from the Omega checkpoint, and the Analyst does not run twice. Audit passes." |
+| 1:15–1:55 | Real `runs/morning-report.html` (DAG inspector + 4-panel comic + Voice Briefing) + `ledger.jsonl` | "This is the real overnight run on nestjs/swagger: {{accepted}} accepted, {{needsHuman}} need a human, {{tirionCalls}} Tirion calls, {{wallClock}} wall clock, plus Omega Memory carrying learned signatures across the DAG." |
+| 1:55–2:20 | Staging PR on `ketarora/swagger` + Sonar PR gate | "The crew never touches master. Staging PR only, and SonarQube Cloud's analysis-synced gate decides what stays." |
 | 2:20–2:45 | SonarQube Cloud `ketarora_Ratchet` dashboard + GitHub Actions run | "Ratchet is checked by SonarQube Cloud too; CI uploads tests, coverage and the scan." |
 | 2:45–3:00 | `docs/ARCHITECTURE.md` or Court spec | "Court proofs: type-only diff, ratchet never goes down, anti-cheat, audit invariants A1–A7." |
 
@@ -26,13 +26,11 @@ Deadline: **Wed 23 Dec 2026, 23:59 IST**. Fill every `{{...}}` from `runs/mornin
 
 > I built Ratchet for the @WeMakeDevs Night Shift hackathon: an overnight strictness ratchet for TypeScript.
 >
-> On a fork of nestjs/swagger, a crew of AI agents proposes type-only fixes, a Court + SonarQube Cloud gate accepts only the safe ones, and every accepted change carries a proof receipt. Crew never touches master. Kill -9 mid-run and it resumes from the checkpoint.
+> On a fork of nestjs/swagger, an @FutureAGI_ Omega crew + @SonarSource Tirion proposes type-only fixes, a deterministic Court + SonarQube Cloud gate accepts only provably safe diffs, and every commit carries a receipt. Kill mid-run and it resumes from checkpoint.
 >
-> Built on @SonarQube + Future AGI Omega (workflow, checkpoints, live/scripted model), edited by Tirion.
+> Real overnight run: {{accepted}} accepted, {{needsHuman}} need a human, stage errors {{startErrors}} -> {{endErrors}}. Repo: https://github.com/ketarora/Ratchet
 >
-> Real overnight run: {{accepted}} accepted, {{needsHuman}} need a human, stage errors down from {{startErrors}} to {{endErrors}}. Repo: https://github.com/ketarora/Ratchet
->
-> #WeMakeDevs #Sonar #FutureAGI
+> @SonarSource @FutureAGI_ @WeMakeDevs #NightShift #TypeScript #SonarQube #FutureAGI
 
 ## 4. LinkedIn post draft
 

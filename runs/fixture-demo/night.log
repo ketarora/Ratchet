@@ -1,23 +1,23 @@
-2026-12-21T10:13:02.326Z run_started run=noImplicitAny-20261221101302 mode=fixture target=mini-ts (fixture) stage=noImplicitAny sonar_gate=false
-2026-12-21T10:13:02.409Z baseline_tsc baseline
-2026-12-21T10:13:03.572Z baseline_tsc stage
-2026-12-21T10:13:04.754Z baseline_done files=6 queued=5 stage_errors=10 baseline_errors=0 tests_passed=true
-2026-12-21T10:13:04.806Z item_start src/money.ts attempt=1 base=0b93f765 stage_errors=4 depth=0
-2026-12-21T10:13:10.826Z run_resumed run=noImplicitAny-20261221101302 mode=fixture target=mini-ts (fixture) stage=noImplicitAny sonar_gate=false
-2026-12-21T10:13:10.863Z resumed src/money.ts attempt=1 from=typist superstep=1 kept=input,analyst
-2026-12-21T10:13:12.408Z item_done src/money.ts attempt=1 errors=4->0 emit=identical gate=SKIPPED_FIXTURE
-2026-12-21T10:13:12.465Z item_start src/cheat.ts attempt=1 base=36f0e38d stage_errors=1 depth=0
-2026-12-21T10:13:13.658Z attempt_rejected src/cheat.ts attempt=1: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)
-2026-12-21T10:13:13.723Z item_start src/cheat.ts attempt=2 base=36f0e38d stage_errors=1 depth=0
-2026-12-21T10:13:14.743Z attempt_rejected src/cheat.ts attempt=2: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)
-2026-12-21T10:13:14.801Z item_start src/cheat.ts attempt=3 base=36f0e38d stage_errors=1 depth=0
-2026-12-21T10:13:15.812Z attempt_rejected src/cheat.ts attempt=3: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)
-2026-12-21T10:13:15.812Z item_needs_human src/cheat.ts attempts=3
-2026-12-21T10:13:15.878Z item_start src/risky.ts attempt=1 base=36f0e38d stage_errors=1 depth=0
-2026-12-21T10:13:15.970Z item_needs_human src/risky.ts attempt=1: risk signal: eval()
-2026-12-21T10:13:16.032Z item_start src/runtime-shift.ts attempt=1 base=36f0e38d stage_errors=1 depth=0
-2026-12-21T10:13:17.245Z item_flagged src/runtime-shift.ts attempt=1: runtime-affecting: emitted JavaScript differs from the original
-2026-12-21T10:13:17.296Z item_start src/format.ts attempt=1 base=36f0e38d stage_errors=3 depth=1
-2026-12-21T10:13:18.910Z item_done src/format.ts attempt=1 errors=3->0 emit=identical gate=SKIPPED_FIXTURE
-2026-12-21T10:13:19.814Z run_finished run=noImplicitAny-20261221101302 stop=queue_exhausted accepted=2 flagged=1 needs_human=2 held_sonar=0 pending=0 stage_errors=10->3
-2026-12-21T10:13:19.825Z report_written md=/workspace/chats/14c1ac44b75b96129ca5c15f/ratchet/.ratchet-demo/run/morning-report.md html=/workspace/chats/14c1ac44b75b96129ca5c15f/ratchet/.ratchet-demo/run/morning-report.html webhook=false
+2026-12-23T11:13:45.094Z run_started run=noImplicitAny-20261223111345 mode=fixture target=mini-ts (fixture) stage=noImplicitAny sonar_gate=false
+2026-12-23T11:13:45.329Z baseline_tsc baseline
+2026-12-23T11:13:46.263Z baseline_tsc stage
+2026-12-23T11:13:47.325Z baseline_done files=6 queued=5 stage_errors=10 baseline_errors=0 tests_passed=true
+2026-12-23T11:13:47.617Z item_start src/money.ts attempt=1 base=b135bec0 stage_errors=4 depth=0
+2026-12-23T11:13:59.031Z run_resumed run=noImplicitAny-20261223111345 mode=fixture target=mini-ts (fixture) stage=noImplicitAny sonar_gate=false
+2026-12-23T11:13:59.148Z resumed src/money.ts attempt=1 from=typist superstep=1 kept=input,analyst
+2026-12-23T11:14:01.297Z item_done src/money.ts attempt=1 errors=4->0 emit=identical gate=SKIPPED_FIXTURE
+2026-12-23T11:14:01.495Z item_start src/cheat.ts attempt=1 base=7824c33e stage_errors=1 depth=0
+2026-12-23T11:14:02.880Z attempt_rejected src/cheat.ts attempt=1: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)
+2026-12-23T11:14:03.094Z item_start src/cheat.ts attempt=2 base=7824c33e stage_errors=1 depth=0
+2026-12-23T11:14:04.296Z attempt_rejected src/cheat.ts attempt=2: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)
+2026-12-23T11:14:04.509Z item_start src/cheat.ts attempt=3 base=7824c33e stage_errors=1 depth=0
+2026-12-23T11:14:05.800Z attempt_rejected src/cheat.ts attempt=3: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)
+2026-12-23T11:14:05.801Z item_needs_human src/cheat.ts attempts=3
+2026-12-23T11:14:06.173Z item_start src/risky.ts attempt=1 base=7824c33e stage_errors=1 depth=0
+2026-12-23T11:14:06.539Z item_needs_human src/risky.ts attempt=1: risk signal: eval()
+2026-12-23T11:14:06.815Z item_start src/runtime-shift.ts attempt=1 base=7824c33e stage_errors=1 depth=0
+2026-12-23T11:14:08.660Z item_flagged src/runtime-shift.ts attempt=1: runtime-affecting: emitted JavaScript differs from the original
+2026-12-23T11:14:09.007Z item_start src/format.ts attempt=1 base=7824c33e stage_errors=3 depth=1
+2026-12-23T11:14:10.926Z item_done src/format.ts attempt=1 errors=3->0 emit=identical gate=SKIPPED_FIXTURE
+2026-12-23T11:14:11.748Z run_finished run=noImplicitAny-20261223111345 stop=queue_exhausted accepted=2 flagged=1 needs_human=2 held_sonar=0 pending=0 stage_errors=10->3
+2026-12-23T11:14:11.778Z report_written md=D:\Download\HACK NIGHTS\HACK NIGHTS\Ratchet\.ratchet-demo\run\morning-report.md html=D:\Download\HACK NIGHTS\HACK NIGHTS\Ratchet\.ratchet-demo\run\morning-report.html webhook=false

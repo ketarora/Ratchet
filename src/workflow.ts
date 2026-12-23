@@ -32,7 +32,8 @@ import {
   workingDiff,
 } from "./git";
 import { appendEvent, hasDone, idemKey, readEvents } from "./ledger";
-import { describeFailedConditions, sonarPullRequestIssues, waitForPullRequestGate } from "./sonar";
+import { describeFailedConditions, sonarLatestPrAnalysis, sonarPullRequestIssues, waitForPullRequestGate } from "./sonar";
+import { traced } from "./memory";
 import { runTargetTsc } from "./tsc";
 import type {
   AnalystResult,
@@ -73,6 +74,8 @@ export interface AttemptContext {
   githubToken: string;
   fixture?: { expectedDir: string; slowMs: number };
   modelSource: "scripted" | "live";
+  memoryHints?: string[];
+  sonarHints?: string[];
   buildPrBody: () => string;
   log: (line: string) => void;
 }
@@ -176,62 +179,67 @@ export function createAttemptPipeline(ctx: AttemptContext): {
     name: "typist",
     description: "Run Tirion headlessly on the one target file (or the scripted fixture stand-in in demo mode).",
     inputSchema: { itemId: "string", attempt: "number", analysis: "string" },
-    execute: async (raw: Record<string, unknown>) => {
-      const analysisText = String(raw.analysis ?? "");
-      const fallback = scriptedAnalyst(item, ctx.retryReasons);
-      const analysis = parseAnalystReply(analysisText, fallback, ctx.modelSource);
-      writeJson(analysisPath, analysis);
-      record("analyst", "done", `${analysis.source}:${analysis.verdict}:${analysis.risk}`);
-      if (analysis.verdict === "NEEDS_HUMAN") {
-        const skipped: TypistResult = {
-          provider: ctx.fixture !== undefined ? "fixture" : "tirion",
-          exitCode: null,
-          durationMs: 0,
-          changed: false,
-          timedOut: false,
-          note: "analyst needs human",
-        };
-        writeJson(typistPath, skipped);
-        record("typist", "skipped", "analyst needs human");
-        return { ok: true, skipped: true, changed: false, note: "analyst needs human" } as never;
-      }
-      const prompt = buildTypistPrompt({
-        item,
-        worktree: target,
-        analysis,
-        attempt,
-        retryReasons: ctx.retryReasons,
-      });
-      const result =
-        ctx.fixture !== undefined
-          ? await runFixtureTypist({
-              worktree: target,
-              file: item.file,
-              expectedDir: ctx.fixture.expectedDir,
-              slowMs: ctx.fixture.slowMs,
-            })
-          : await runTirionTypist({
-              worktree: target,
-              file: item.file,
-              prompt,
-              runDir,
-              attempt,
-              timeoutMs: ctx.tirion.timeoutMs,
-              tirionBin: ctx.tirion.bin,
-              extraArgs: ctx.tirion.extraArgs,
-            });
-      writeJson(typistPath, result);
-      const typistOk = result.changed && result.note === undefined;
-      record("typist", typistOk ? "done" : "failed", result.note ?? (result.changed ? "file changed" : "no change"));
-      return {
-        ok: true,
-        skipped: false,
-        changed: result.changed,
-        provider: result.provider,
-        durationMs: result.durationMs,
-        note: result.note ?? null,
-      } as never;
-    },
+    execute: traced(
+      async (raw: Record<string, unknown>) => {
+        const analysisText = String(raw.analysis ?? "");
+        const fallback = scriptedAnalyst(item, ctx.retryReasons);
+        const analysis = parseAnalystReply(analysisText, fallback, ctx.modelSource);
+        writeJson(analysisPath, analysis);
+        record("analyst", "done", `${analysis.source}:${analysis.verdict}:${analysis.risk}`);
+        if (analysis.verdict === "NEEDS_HUMAN") {
+          const skipped: TypistResult = {
+            provider: ctx.fixture !== undefined ? "fixture" : "tirion",
+            exitCode: null,
+            durationMs: 0,
+            changed: false,
+            timedOut: false,
+            note: "analyst needs human",
+          };
+          writeJson(typistPath, skipped);
+          record("typist", "skipped", "analyst needs human");
+          return { ok: true, skipped: true, changed: false, note: "analyst needs human" } as never;
+        }
+        const prompt = buildTypistPrompt({
+          item,
+          worktree: target,
+          analysis,
+          attempt,
+          retryReasons: ctx.retryReasons,
+          ...(ctx.memoryHints !== undefined ? { memoryHints: ctx.memoryHints } : {}),
+          ...(ctx.sonarHints !== undefined ? { sonarHints: ctx.sonarHints } : {}),
+        });
+        const result =
+          ctx.fixture !== undefined
+            ? await runFixtureTypist({
+                worktree: target,
+                file: item.file,
+                expectedDir: ctx.fixture.expectedDir,
+                slowMs: ctx.fixture.slowMs,
+              })
+            : await runTirionTypist({
+                worktree: target,
+                file: item.file,
+                prompt,
+                runDir,
+                attempt,
+                timeoutMs: ctx.tirion.timeoutMs,
+                tirionBin: ctx.tirion.bin,
+                extraArgs: ctx.tirion.extraArgs,
+              });
+        writeJson(typistPath, result);
+        const typistOk = result.changed && result.note === undefined;
+        record("typist", typistOk ? "done" : "failed", result.note ?? (result.changed ? "file changed" : "no change"));
+        return {
+          ok: true,
+          skipped: false,
+          changed: result.changed,
+          provider: result.provider,
+          durationMs: result.durationMs,
+          note: result.note ?? null,
+        } as never;
+      },
+      { name: "ratchet.typist", kind: "tool", metadata: { file: item.file, attempt } },
+    ),
   });
 
   const runCourt = async (): Promise<CourtResult> => {
@@ -385,7 +393,10 @@ export function createAttemptPipeline(ctx: AttemptContext): {
     name: "court",
     description: "Deterministic Court proofs: ratchet, emit-equivalence, tests, anti-cheat, complexity, scope.",
     inputSchema: { itemId: "string", attempt: "number" },
-    execute: async (): Promise<never> => (await runCourt()) as never,
+    execute: traced(
+      async (): Promise<never> => (await runCourt()) as never,
+      { name: "ratchet.court", kind: "tool", metadata: { file: item.file, attempt } },
+    ),
   });
 
   const updateReceiptSonar = (sonar: Receipt["sonar"]): Receipt | null => {
@@ -494,6 +505,19 @@ export function createAttemptPipeline(ctx: AttemptContext): {
         receiptId: court.receiptId,
       });
     }
+    const priorPr = [...readEvents(runDir)]
+      .reverse()
+      .map((event) => (event.data as { pr?: unknown } | undefined)?.pr)
+      .find((value): value is number => typeof value === "number");
+    const priorAnalysis =
+      priorPr !== undefined
+        ? await sonarLatestPrAnalysis({
+            hostUrl: ctx.sonar.hostUrl,
+            token: ctx.sonar.token,
+            projectKey: ctx.sonar.projectKey,
+            pullRequest: priorPr,
+          })
+        : { available: false };
     const pushed = pushStaging(true);
     if (!pushed) {
       rollback();
@@ -530,9 +554,16 @@ export function createAttemptPipeline(ctx: AttemptContext): {
       pullRequest: pr.number,
       timeoutMs: ctx.sonar.timeoutMs,
       pollMs: ctx.sonar.pollMs,
+      ...(priorPr === pr.number && priorAnalysis.key !== undefined ? { previousAnalysisKey: priorAnalysis.key } : {}),
     });
     if (gate.status === "OK") {
-      updateReceiptSonar({ gate: "OK", newIssues: 0, pr: pr.number, url: pr.htmlUrl });
+      updateReceiptSonar({
+        gate: "OK",
+        newIssues: 0,
+        pr: pr.number,
+        url: pr.htmlUrl,
+        ...(gate.analysisKey !== undefined ? { analysisKey: gate.analysisKey } : {}),
+      });
       try {
         await ensurePullRequest({ ...prArgs, body: ctx.buildPrBody() });
       } catch {
@@ -598,7 +629,10 @@ export function createAttemptPipeline(ctx: AttemptContext): {
     name: "gate",
     description: "Stage an accepted change, wait for the SonarQube pull-request gate, and record the item outcome.",
     inputSchema: { itemId: "string", attempt: "number" },
-    execute: async (): Promise<never> => (await runGate()) as never,
+    execute: traced(
+      async (): Promise<never> => (await runGate()) as never,
+      { name: "ratchet.gate", kind: "tool", metadata: { file: item.file, attempt } },
+    ),
   });
 
   const model = createAnalystModel();

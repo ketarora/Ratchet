@@ -11,6 +11,8 @@ export interface TypistPromptInput {
   analysis: AnalystResult;
   attempt: number;
   retryReasons: string[];
+  memoryHints?: string[];
+  sonarHints?: string[];
 }
 
 /** The instructions handed to Tirion. It may edit exactly one file. */
@@ -40,6 +42,16 @@ export function buildTypistPrompt(input: TypistPromptInput): string {
     ...item.errorLines.slice(0, 60).map((line) => `- ${line}`),
     "",
   ];
+  if ((input.memoryHints?.length ?? 0) > 0) {
+    lines.push("Project context from Omega Memory (earlier accepted files and lessons):");
+    lines.push(...(input.memoryHints ?? []).map((hint) => `- ${hint}`));
+    lines.push("");
+  }
+  if ((input.sonarHints?.length ?? 0) > 0) {
+    lines.push("Existing SonarQube issues on this file (keep these clean, do not introduce new ones):");
+    lines.push(...(input.sonarHints ?? []).map((hint) => `- ${hint}`));
+    lines.push("");
+  }
   if (input.retryReasons.length > 0) {
     lines.push("Your previous attempt was REJECTED by the Court. Fix these reasons in this attempt:");
     lines.push(...input.retryReasons.map((reason) => `- ${reason}`));

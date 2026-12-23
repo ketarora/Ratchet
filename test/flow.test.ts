@@ -1,5 +1,5 @@
-import { spawn } from "node:child_process";
-import { chmodSync, cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { spawn, spawnSync } from "node:child_process";
+import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
@@ -78,9 +78,10 @@ describe("fixture night shift end to end", () => {
     expect(log).toContain("Ratchet-Item: src/money.ts");
     expect(log).toContain("Ratchet-Item: src/format.ts");
     expect(log).not.toContain("Ratchet-Item: src/cheat.ts");
-    expect(readFileSync(join(work, "src", "money.ts"), "utf8")).toBe(readFileSync(join(EXPECTED, "src", "money.ts"), "utf8"));
-    expect(readFileSync(join(work, "src", "runtime-shift.ts"), "utf8")).toBe(readFileSync(join(SOURCE, "src", "runtime-shift.ts"), "utf8"));
-    expect(readFileSync(join(work, "src", "cheat.ts"), "utf8")).toBe(readFileSync(join(SOURCE, "src", "cheat.ts"), "utf8"));
+    const norm = (value: string): string => value.replace(/\r\n/g, "\n");
+    expect(norm(readFileSync(join(work, "src", "money.ts"), "utf8"))).toBe(norm(readFileSync(join(EXPECTED, "src", "money.ts"), "utf8")));
+    expect(norm(readFileSync(join(work, "src", "runtime-shift.ts"), "utf8"))).toBe(norm(readFileSync(join(SOURCE, "src", "runtime-shift.ts"), "utf8")));
+    expect(norm(readFileSync(join(work, "src", "cheat.ts"), "utf8"))).toBe(norm(readFileSync(join(SOURCE, "src", "cheat.ts"), "utf8")));
 
     // Receipts and artefacts exist for every attempt.
     const receipts = readReceipts(runDir);
@@ -111,8 +112,17 @@ describe("fixture night shift end to end", () => {
     expect(md).toContain("src/runtime-shift.ts");
     expect(md).toContain("SKIPPED_FIXTURE");
     expect(md).toContain("cheat");
+    expect(md).toContain("## Morning Briefing");
+    expect(md).toContain("## Omega Memory & Traces");
+    expect(md.match(/src\/cheat\.ts needs a human/g)).toHaveLength(1);
     expect(html).toContain("<!doctype html>");
     expect(html).toContain("FIXTURE");
+    expect(html).toContain("Night Shift Chronicle");
+    expect(html).toContain("Dependency-Depth Heat Map");
+    expect(html).toContain("drawEdges");
+    expect(html).toContain("hero-kpis");
+    expect(existsSync(join(runDir, "omega-memory.json"))).toBe(true);
+    expect(existsSync(join(runDir, "omega-traces.jsonl"))).toBe(true);
     const data = collectReportData(runDir);
     expect(data.meta.mode).toBe("fixture");
 
@@ -188,11 +198,16 @@ describe("kill -9 and resume", () => {
     }
     await new Promise((resolveSleep) => setTimeout(resolveSleep, 700));
     const exited = new Promise<void>((resolveExit) => child.once("exit", () => resolveExit()));
-    // tsx runs the script in a child process, so kill the whole process group like a real crash.
-    try {
-      process.kill(-(child.pid as number), "SIGKILL");
-    } catch {
-      child.kill("SIGKILL");
+    // tsx runs the script in a child process, so kill the whole process tree like a real crash.
+    if (process.platform === "win32") {
+      const taskkill = join(process.env.SystemRoot ?? "C:\\Windows", "System32", "taskkill.exe");
+      spawnSync(taskkill, ["/PID", String(child.pid), "/T", "/F"], { stdio: "ignore", windowsHide: true });
+    } else {
+      try {
+        process.kill(-(child.pid as number), "SIGKILL");
+      } catch {
+        child.kill("SIGKILL");
+      }
     }
     await exited;
     await new Promise((resolveSleep) => setTimeout(resolveSleep, 300));
@@ -315,6 +330,78 @@ describe("real-mode Sonar gate with mocked GitHub/Sonar HTTP", () => {
       expect(readMeta(runDir)?.sonarGate).toBe(true);
       const audit = runAudit(runDir);
       expect(audit.violations).toEqual([]);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  }, 60_000);
+
+  it("waits for a fresh SonarQube analysis key on subsequent commits to the same PR", async () => {
+    const root = tempDir();
+    const work = join(root, "target");
+    const runDir = join(root, "run");
+    const bare = join(root, "remote.git");
+    const expected = join(root, "expected");
+    mkdirSync(join(work, "src"), { recursive: true });
+    mkdirSync(join(expected, "src"), { recursive: true });
+    writeFileSync(join(work, "package.json"), JSON.stringify({ name: "two-file", private: true }));
+    writeFileSync(join(work, "tsconfig.json"), JSON.stringify({ compilerOptions: { noEmit: true }, include: ["src/**/*.ts"] }));
+    writeFileSync(join(work, "src", "a.ts"), "export function alpha(x) { return x; }\n");
+    writeFileSync(join(work, "src", "b.ts"), "import { alpha } from './a';\nexport function beta(y) { return alpha(y); }\n");
+    writeFileSync(join(expected, "src", "a.ts"), "export function alpha(x: number): number { return x; }\n");
+    writeFileSync(join(expected, "src", "b.ts"), "import { alpha } from './a';\nexport function beta(y: number): number { return alpha(y); }\n");
+    git(work, ["init", "-q", "-b", "main"]);
+    git(work, ["config", "core.autocrlf", "false"]);
+    git(work, ["config", "user.name", "T"]);
+    git(work, ["config", "user.email", "t@e.com"]);
+    git(work, ["add", "-A"]);
+    git(work, ["-c", "commit.gpgsign=false", "commit", "-q", "-m", "base"]);
+    git(root, ["init", "-q", "--bare", bare]);
+    git(work, ["remote", "add", "origin", "https://github.com/ketarora/swagger.git"]);
+    git(work, ["config", `url.${bare}.insteadOf`, "https://github.com/ketarora/swagger.git"]);
+
+    let prExists = false;
+    let betaAnalysisPolls = 0;
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
+      const url = String(input);
+      const method = init?.method ?? "GET";
+      const json = (data: unknown, status = 200): Response => new Response(JSON.stringify(data), { status });
+      if (url.includes("api.github.com/repos/ketarora/swagger/pulls")) {
+        if (method === "GET") return json(prExists ? [{ number: 5, html_url: "https://github.com/ketarora/swagger/pull/5", body: null }] : []);
+        if (method === "POST") {
+          prExists = true;
+          return json({ number: 5, html_url: "https://github.com/ketarora/swagger/pull/5" }, 201);
+        }
+        return json({});
+      }
+      if (url.includes("/api/project_analyses/search")) {
+        const stagedCount = Number(git(work, ["rev-list", "--count", "main..night-shift/staging"]).stdout.trim());
+        if (stagedCount <= 1) return json({ analyses: [{ key: "A1", date: "2026-12-22T00:00:00Z", revision: "r1" }] });
+        betaAnalysisPolls += 1;
+        const key = betaAnalysisPolls < 3 ? "A1" : "A2";
+        return json({ analyses: [{ key, date: "2026-12-22T00:01:00Z", revision: "r2" }] });
+      }
+      if (url.includes("/api/qualitygates/project_status")) {
+        return json({ projectStatus: { status: "OK", conditions: [] } });
+      }
+      return json({}, 404);
+    }) as typeof fetch;
+
+    try {
+      const summary = await runNightShift(
+        fixtureOptions(work, runDir, expected, {
+          mode: "real",
+          maxAttempts: 1,
+          testCommand: "node -e 0",
+          sonar: { enabled: true, hostUrl: "https://sonarcloud.io", token: "tok", projectKey: "ketarora_swagger", timeoutMs: 5000, pollMs: 1 },
+        }),
+      );
+      expect(summary.accepted).toBe(2);
+      expect(betaAnalysisPolls).toBeGreaterThanOrEqual(3);
+      const receipts = readReceipts(runDir);
+      expect(receipts.find((r) => r.file === "src/a.ts")?.sonar.analysisKey).toBe("A1");
+      expect(receipts.find((r) => r.file === "src/b.ts")?.sonar.analysisKey).toBe("A2");
+      expect(runAudit(runDir).violations).toEqual([]);
     } finally {
       globalThis.fetch = originalFetch;
     }
@@ -569,9 +656,13 @@ describe("preflight", () => {
     const { work } = freshFixture();
     git(work, ["remote", "add", "origin", "https://github.com/ketarora/swagger.git"]);
     const binDir = tempDir("ratchet-bin-");
-    const tirionBin = join(binDir, "fake-tirion.sh");
-    writeFileSync(tirionBin, "#!/bin/sh\necho 'tirion 0.5.0-test'\n");
-    chmodSync(tirionBin, 0o755);
+    const tirionBin = process.platform === "win32" ? join(binDir, "fake-tirion.cmd") : join(binDir, "fake-tirion.sh");
+    if (process.platform === "win32") {
+      writeFileSync(tirionBin, "@echo off\r\necho tirion 0.5.0-test\r\n");
+    } else {
+      writeFileSync(tirionBin, "#!/bin/sh\necho 'tirion 0.5.0-test'\n");
+      chmodSync(tirionBin, 0o755);
+    }
     const calls: string[] = [];
     const http: HttpJson = async (url) => {
       calls.push(url);

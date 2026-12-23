@@ -8,6 +8,7 @@ export function setupFixtureRepo(work: string, source: string, branch = "main"):
   mkdirSync(work, { recursive: true });
   cpSync(source, work, { recursive: true });
   git(work, ["init", "-q", "-b", branch]);
+  git(work, ["config", "core.autocrlf", "false"]);
   git(work, ["config", "user.name", "Ratchet Fixture"]);
   git(work, ["config", "user.email", "fixture@ratchet.local"]);
   git(work, ["add", "-A"]);
@@ -30,7 +31,7 @@ export function fixtureOptions(
     maxMinutes: 0,
     maxTirionCalls: 0,
     maxAttempts: 3,
-    heartbeatSeconds: 2,
+    heartbeatSeconds: 10,
     testCommand: "node test/run.ts",
     testTimeoutMs: 60_000,
     tirion: { bin: "fixture-scripted-editor", timeoutMs: 1, extraArgs: [] },

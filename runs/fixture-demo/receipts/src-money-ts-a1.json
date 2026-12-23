@@ -1,7 +1,7 @@
 {
-  "receiptId": "1912c7eb8c801bb0",
-  "ts": "2026-12-21T10:13:12.248Z",
-  "runId": "noImplicitAny-20261221101302",
+  "receiptId": "5b4d060fa08af87c",
+  "ts": "2026-12-23T11:14:00.493Z",
+  "runId": "noImplicitAny-20261223111345",
   "itemId": "src/money.ts",
   "file": "src/money.ts",
   "attempt": 1,
@@ -32,7 +32,7 @@
     "ran": true,
     "passed": true,
     "total": 0,
-    "durationMs": 231
+    "durationMs": 217
   },
   "sonar": {
     "gate": "SKIPPED_FIXTURE",
@@ -42,7 +42,7 @@
   "typist": {
     "provider": "fixture",
     "exitCode": 0,
-    "durationMs": 0,
+    "durationMs": 2,
     "changed": true
   },
   "analyst": {
@@ -51,5 +51,5 @@
     "risk": "LOW"
   },
   "model": "scripted-analyst (rules-based)",
-  "baseSha": "0b93f7657d4ede5c37fb3e55bcc0d85d82ab368f"
+  "baseSha": "b135bec0144cc53bec5f1405c487ec8c01d5b370"
 }

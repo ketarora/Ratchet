@@ -5,38 +5,514 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ratchet Morning Report — mini-ts (fixture)</title>
 <style>
-:root { color-scheme: light dark; --bg:#f6f3ea; --card:#fffdf7; --ink:#1c1b18; --muted:#5c5a54; --line:#ded8c8; --done:#1f7a4d; --flag:#a15c00; --human:#a3261f; --hold:#6a3fa0; --pend:#6b6a66; }
-@media (prefers-color-scheme: dark) { :root { --bg:#14130f; --card:#1d1b16; --ink:#f1ead9; --muted:#b1ab9c; --line:#38342a; --done:#5cc98f; --flag:#e0a040; --human:#ef7a70; --hold:#b594e8; --pend:#9a978f; } }
-* { box-sizing: border-box; } body { margin:0; padding:2rem 1rem; background:var(--bg); color:var(--ink); font:16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
-main { max-width: 880px; margin: 0 auto; } h1 { font-size: 1.9rem; margin: 0 0 .3rem; letter-spacing:-.02em; } h2 { font-size: 1.15rem; margin: 2rem 0 .6rem; border-bottom:1px solid var(--line); padding-bottom:.3rem; } .mode { display:inline-block; padding:.2rem .6rem; border:1px solid var(--line); border-radius:999px; font-size:.8rem; color:var(--muted); margin-bottom:1rem; }
-.card { background: var(--card); border:1px solid var(--line); border-radius:12px; padding:1rem 1.2rem; } ul { margin:.2rem 0; padding-left:1.2rem; } li { margin:.25rem 0; } code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.9em; }
-.board { display:flex; flex-wrap:wrap; gap:.4rem; } .chip { border:1px solid var(--line); border-radius:8px; padding:.25rem .5rem; font-size:.78rem; background:var(--card); } .chip b { font-weight:600; margin-left:.2rem; font-size:.7rem; }
-.chip.done { border-color: var(--done); } .chip.done b { color: var(--done); } .chip.flagged { border-color: var(--flag); } .chip.flagged b { color: var(--flag); } .chip.human { border-color: var(--human); } .chip.human b { color: var(--human); } .chip.held { border-color: var(--hold); } .chip.held b { color: var(--hold); } .chip.pending b { color: var(--pend); } .muted { color: var(--muted); }
-footer { margin-top:2rem; color:var(--muted); font-size:.82rem; }
+
+:root {
+  --bg:#07090e; --bg-elev:#0d1118; --card:rgba(16,21,30,0.88); --card-solid:#10151e;
+  --ink:#eef2f7; --muted:#94a3b8; --line:rgba(148,163,184,0.18);
+  --done:#22c55e; --flag:#f59e0b; --human:#f43f5e; --hold:#a855f7; --pend:#64748b; --accent:#38bdf8;
+}
+[data-theme="dawn"] {
+  --bg:#f6f4ef; --bg-elev:#ffffff; --card:rgba(255,255,255,0.92); --card-solid:#ffffff;
+  --ink:#111827; --muted:#4b5563; --line:rgba(17,24,39,0.13);
+  --done:#15803d; --flag:#b45309; --human:#be123c; --hold:#7e22ce; --pend:#6b7280; --accent:#0284c7;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; color:var(--ink);
+  font:15px/1.55 "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(1100px 420px at 14% -5%, rgba(56,189,248,0.13), transparent 60%),
+    radial-gradient(900px 380px at 88% -8%, rgba(168,85,247,0.11), transparent 60%),
+    radial-gradient(var(--line) 1px, transparent 1px);
+  background-size:auto, auto, 26px 26px;
+}
+code, pre { font-family:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.86em; }
+.topbar { position:sticky; top:0; z-index:40; backdrop-filter:blur(16px); background:color-mix(in srgb, var(--bg) 78%, transparent); border-bottom:1px solid var(--line); }
+.topbar-inner { max-width:1280px; margin:0 auto; padding:.65rem 1.25rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; }
+.brand { display:flex; align-items:center; gap:.55rem; flex-wrap:wrap; }
+.brand-name { font-weight:800; letter-spacing:.08em; font-size:.88rem; }
+.brand-target { color:var(--muted); font-size:.84rem; }
+.mode-badge { font-size:.7rem; font-weight:700; letter-spacing:.05em; padding:.18rem .55rem; border-radius:999px; border:1px solid var(--line); }
+.mode-real { color:var(--done); border-color:color-mix(in srgb, var(--done) 50%, transparent); background:color-mix(in srgb, var(--done) 12%, transparent); }
+.mode-fix { color:var(--flag); border-color:color-mix(in srgb, var(--flag) 50%, transparent); background:color-mix(in srgb, var(--flag) 12%, transparent); }
+.nav-links { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; }
+.nav-links a { color:var(--muted); text-decoration:none; font-size:.82rem; font-weight:600; }
+.nav-links a:hover { color:var(--ink); }
+.shell { max-width:1280px; margin:0 auto; padding:1.35rem 1.25rem 3rem; display:flex; flex-direction:column; gap:1.15rem; }
+.panel { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.15rem 1.25rem; box-shadow:inset 0 1px 0 rgba(255,255,255,0.05), 0 10px 30px rgba(0,0,0,0.16); }
+.panel-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem; margin-bottom:.75rem; }
+.panel-head h2 { margin:0; font-size:1.05rem; letter-spacing:-.01em; }
+.eyebrow { font-size:.72rem; font-weight:700; letter-spacing:.08em; color:var(--accent); }
+h1 { margin:.2rem 0 .35rem; font-size:1.75rem; letter-spacing:-.03em; line-height:1.18; }
+.sub { margin:0; color:var(--muted); font-size:.9rem; }
+.hero-grid { display:grid; grid-template-columns:1.25fr 1fr; gap:1rem; }
+.hero-main { display:flex; flex-direction:column; justify-content:space-between; gap:1rem; }
+.hero-title-row { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+.gauge-svg { flex-shrink:0; }
+.gauge-pct { fill:var(--ink); font-size:22px; font-weight:800; }
+.gauge-sub { fill:var(--muted); font-size:9px; font-weight:700; letter-spacing:.12em; }
+.outcome-bar { display:flex; height:9px; border-radius:999px; overflow:hidden; background:var(--line); gap:2px; }
+.seg { display:block; height:100%; }
+.seg-done { background:var(--done); } .seg-flag { background:var(--flag); } .seg-human { background:var(--human); } .seg-hold { background:var(--hold); } .seg-pend { background:var(--pend); }
+.voice-card { border:1px solid var(--line); border-radius:12px; padding:.85rem 1rem; background:color-mix(in srgb, var(--bg-elev) 70%, transparent); }
+.voice-controls { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+.voice-text { margin:.55rem 0 0; font-size:.88rem; color:var(--ink); }
+.eq { display:flex; align-items:flex-end; gap:3px; height:18px; padding:0 .25rem; }
+.eq span { width:3px; height:4px; border-radius:2px; background:var(--accent); transition:height .15s; }
+.eq.speaking span { animation:eqPulse .75s infinite ease-in-out alternate; }
+.eq.speaking span:nth-child(2) { animation-delay:.15s; } .eq.speaking span:nth-child(3) { animation-delay:.3s; } .eq.speaking span:nth-child(4) { animation-delay:.2s; } .eq.speaking span:nth-child(5) { animation-delay:.4s; }
+@keyframes eqPulse { from { height:4px; } to { height:17px; } }
+.btn { cursor:pointer; background:color-mix(in srgb, var(--ink) 8%, transparent); color:var(--ink); border:1px solid var(--line); border-radius:9px; padding:.42rem .78rem; font-weight:600; font-size:.8rem; }
+.btn:hover { border-color:var(--accent); }
+.btn-primary { background:linear-gradient(135deg, var(--accent), var(--done)); color:#061018; border:none; }
+.btn-sm { padding:.3rem .65rem; font-size:.76rem; }
+.hero-side { display:flex; flex-direction:column; gap:.85rem; }
+.hero-kpis { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+.kpi { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:.8rem .95rem; display:flex; flex-direction:column; gap:.15rem; }
+.kpi.kpi-ok { border-color:color-mix(in srgb, var(--done) 45%, var(--line)); }
+.kpi.kpi-warn { border-color:color-mix(in srgb, var(--flag) 45%, var(--line)); }
+.kpi.kpi-hold { border-color:color-mix(in srgb, var(--hold) 45%, var(--line)); }
+.kpi-lbl { font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.kpi-val { font-size:1.38rem; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+.kpi small { color:var(--muted); font-size:.74rem; }
+.compact-list { margin:0; padding-left:1.1rem; font-size:.84rem; }
+.compact-list li { margin:.25rem 0; }
+.pr-link { color:var(--accent); font-weight:600; text-decoration:none; }
+.pr-link:hover { text-decoration:underline; }
+.pill, .mini-pill { display:inline-flex; align-items:center; gap:.25rem; font-size:.72rem; font-weight:700; padding:.16rem .52rem; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+.pill-ok { color:var(--done); border-color:color-mix(in srgb, var(--done) 45%, transparent); }
+.pill-warn { color:var(--flag); border-color:color-mix(in srgb, var(--flag) 45%, transparent); }
+.pill-bad { color:var(--human); border-color:color-mix(in srgb, var(--human) 45%, transparent); }
+.pill-accent { color:var(--accent); border-color:color-mix(in srgb, var(--accent) 45%, transparent); }
+.dag-tools { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; }
+.search-in { background:var(--bg-elev); color:var(--ink); border:1px solid var(--line); border-radius:9px; padding:.32rem .65rem; font-size:.8rem; min-width:160px; }
+.filter-bar { display:flex; flex-wrap:wrap; gap:.35rem; }
+.fbtn { cursor:pointer; background:var(--bg-elev); color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:.22rem .62rem; font-size:.74rem; font-weight:600; }
+.fbtn.active { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+.dag-split { display:grid; grid-template-columns:1.35fr .95fr; gap:1rem; align-items:start; }
+.dag-stage { position:relative; overflow-x:auto; padding:.5rem .35rem; border:1px solid var(--line); border-radius:12px; background:color-mix(in srgb, var(--bg-elev) 60%, transparent); min-height:220px; }
+.dag-svg { position:absolute; top:0; left:0; pointer-events:none; overflow:visible; }
+.dag-wrap { position:relative; display:flex; gap:1.65rem; min-width:max-content; z-index:1; }
+.dag-col { min-width:170px; display:flex; flex-direction:column; gap:.5rem; }
+.dag-col-head { font-size:.7rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+.dag-node { text-align:left; cursor:pointer; border:1.5px solid var(--line); background:var(--card-solid); color:var(--ink); border-radius:11px; padding:.5rem .65rem; display:flex; flex-direction:column; gap:.18rem; transition:transform .12s, opacity .15s, border-color .15s; }
+.dag-node:hover { transform:translateY(-1px); border-color:var(--accent); }
+.dag-node.selected { outline:2px solid var(--accent); box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent); }
+.dag-node.dim { opacity:.25; }
+.dag-node.done { border-left:4px solid var(--done); }
+.dag-node.flagged { border-left:4px solid var(--flag); }
+.dag-node.human { border-left:4px solid var(--human); }
+.dag-node.held { border-left:4px solid var(--hold); }
+.dag-node-top { display:flex; justify-content:space-between; font-size:.66rem; font-weight:700; color:var(--muted); }
+.dag-name { font-weight:700; font-size:.82rem; word-break:break-word; }
+.dag-meta { font-size:.71rem; color:var(--muted); }
+.inspector { border:1px solid var(--line); border-radius:12px; padding:1rem; background:var(--card-solid); font-size:.85rem; position:sticky; top:66px; }
+.insp-head { display:flex; justify-content:space-between; align-items:flex-start; gap:.5rem; margin-bottom:.6rem; }
+.insp-grid { display:grid; grid-template-columns:1fr 1fr; gap:.45rem; margin:.65rem 0; }
+.insp-box { border:1px solid var(--line); border-radius:9px; padding:.45rem .6rem; }
+.insp-box small { display:block; color:var(--muted); font-size:.69rem; text-transform:uppercase; }
+.dep-chip { cursor:pointer; background:color-mix(in srgb, var(--accent) 12%, transparent); color:var(--accent); border:1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius:6px; padding:.1rem .4rem; font-size:.76rem; margin:.15rem .25rem .15rem 0; display:inline-block; }
+.comic-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:.8rem; }
+.comic-panel { background:var(--card-solid); border:1px solid var(--line); border-radius:13px; padding:.95rem; display:flex; flex-direction:column; gap:.35rem; }
+.comic-panel.tone-ok { border-top:3px solid var(--done); }
+.comic-panel.tone-warn { border-top:3px solid var(--flag); }
+.comic-panel.tone-accent { border-top:3px solid var(--hold); }
+.comic-panel.tone-neutral { border-top:3px solid var(--accent); }
+.comic-top { display:flex; justify-content:space-between; align-items:center; color:var(--muted); }
+.comic-badge { font-size:.68rem; font-weight:700; letter-spacing:.06em; }
+.comic-title { font-weight:700; font-size:1rem; }
+.comic-stat { font-size:1.45rem; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+.comic-cap { margin:0; font-size:.82rem; color:var(--muted); }
+.bento-2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.stack { display:flex; flex-direction:column; gap:1rem; }
+.cheat-list { display:flex; flex-direction:column; gap:.65rem; }
+.cheat-card { border:1px solid color-mix(in srgb, var(--human) 35%, var(--line)); border-radius:11px; padding:.75rem .85rem; background:color-mix(in srgb, var(--human) 5%, var(--card-solid)); }
+.cheat-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:.25rem; }
+.cheat-verdict { margin:.3rem 0; font-size:.84rem; }
+.cheat-code { margin:.35rem 0 0; padding:.45rem .6rem; border-radius:8px; background:var(--bg); border:1px solid var(--line); overflow-x:auto; color:var(--human); }
+.empty-seal { border:1px dashed color-mix(in srgb, var(--done) 45%, var(--line)); border-radius:12px; padding:1.1rem; text-align:center; display:flex; flex-direction:column; gap:.25rem; }
+.empty-seal span { font-weight:800; font-size:.85rem; color:var(--done); letter-spacing:.06em; }
+.mem-bar-wrap { margin-bottom:.65rem; }
+.mem-bar { display:flex; height:8px; border-radius:999px; overflow:hidden; background:var(--line); }
+.mem-sem { background:var(--accent); } .mem-epi { background:var(--hold); }
+.mem-counts { display:flex; flex-wrap:wrap; gap:.9rem; font-size:.78rem; color:var(--muted); margin-top:.35rem; }
+.span-pills { display:flex; flex-wrap:wrap; gap:.35rem; margin-bottom:.6rem; }
+.mem-list, .inc-list, .needs-list { margin:0; padding-left:1.1rem; font-size:.83rem; }
+.mem-list li, .inc-list li, .needs-list li { margin:.35rem 0; }
+.mem-tag { font-size:.68rem; font-weight:700; text-transform:uppercase; padding:.1rem .4rem; border-radius:5px; border:1px solid var(--line); }
+.mem-semantic { color:var(--accent); } .mem-episodic { color:var(--hold); }
+.hb-card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:.85rem 1.1rem; }
+.hb-head { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem; font-size:.82rem; font-weight:600; margin-bottom:.35rem; }
+.hb-legend { color:var(--muted); font-weight:400; display:flex; align-items:center; gap:.45rem; }
+.dot-ok, .dot-hold, .dot-bad { display:inline-block; width:8px; height:8px; border-radius:99px; }
+.dot-ok { background:var(--done); } .dot-hold { background:var(--hold); } .dot-bad { background:var(--human); }
+.hb-svg { width:100%; height:44px; display:block; }
+.hb-times { display:flex; justify-content:space-between; font-size:.72rem; color:var(--muted); }
+.table-wrap { overflow-x:auto; }
+.ledger-tbl { width:100%; border-collapse:collapse; font-size:.83rem; }
+.ledger-tbl th, .ledger-tbl td { text-align:left; padding:.48rem .55rem; border-bottom:1px solid var(--line); }
+.ledger-tbl th { font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+.row-jump { cursor:pointer; }
+.ledger-tbl tbody tr:hover { background:color-mix(in srgb, var(--accent) 8%, transparent); }
+.board { display:flex; flex-wrap:wrap; gap:.4rem; }
+.chip { cursor:pointer; border:1px solid var(--line); border-radius:8px; padding:.28rem .55rem; font-size:.76rem; background:var(--card-solid); color:var(--ink); }
+.chip b { font-weight:700; margin-left:.22rem; font-size:.69rem; }
+.chip.done b { color:var(--done); } .chip.flagged b { color:var(--flag); } .chip.human b { color:var(--human); } .chip.held b { color:var(--hold); } .chip.pending b { color:var(--pend); }
+.muted { color:var(--muted); }
+.foot { text-align:center; color:var(--muted); font-size:.78rem; padding-top:.5rem; }
+@media (max-width:960px) { .hero-grid, .dag-split, .bento-2 { grid-template-columns:1fr; } .inspector { position:static; } }
+
 </style>
 </head>
 <body>
-<main>
-<h1>Morning Report — mini-ts (fixture)</h1>
-<span class="mode">FIXTURE / DEMO MODE</span>
-<p>FIXTURE / DEMO MODE — deterministic stand-in editor on bundled fixture files; SonarQube gate NOT RUN.</p>
-<h2>Headline</h2>
-<div class="card"><ul><li>Shift window: 2026-12-21T10:13:02.325Z → 2026-12-21T10:13:19.812Z (17.5s)</li><li>Files: 2 accepted · 1 runtime-flagged · 2 need you · 0 held by Sonar · 0 not reached (of 5 queued)</li><li>Ratchet (noImplicitAny): 10 → 3 stage errors (7 closed)</li><li>Stop reason: queue_exhausted</li></ul></div>
-<h2>Gate</h2>
-<div class="card"><ul><li>SonarQube PR gate: NOT RUN (fixture/demo mode; receipts say SKIPPED_FIXTURE)</li><li>Staging pull request: not used in fixture mode</li><li>Ratchet&#39;s own repo: CI runs tests with coverage and the SonarQube Cloud scan on main and pull requests.</li></ul></div>
-<h2>Proofs</h2>
-<div class="card"><ul><li>src/format.ts: 3 → 0 errors · emit identical · receipt cfb1efe979633e22 · gate SKIPPED_FIXTURE</li><li>src/money.ts: 4 → 0 errors · emit identical · receipt 1912c7eb8c801bb0 · gate SKIPPED_FIXTURE</li></ul></div>
-<h2>Cheat Log</h2>
-<div class="card"><ul><li>type any at src/cheat.ts:1 (attempt 1) — Reached for `any`. The Court reached for the red card. export function lengthOf(value: any): number {</li><li>type any at src/cheat.ts:1 (attempt 2) — Reached for `any`. The Court reached for the red card. export function lengthOf(value: any): number {</li><li>type any at src/cheat.ts:1 (attempt 3) — Reached for `any`. The Court reached for the red card. export function lengthOf(value: any): number {</li></ul></div>
-<h2>What went wrong</h2>
-<div class="card"><ul><li>2026-12-21T10:13:10.862Z: resumed src/money.ts (attempt 1) from typist (superstep 1; kept input,analyst)</li><li>2026-12-21T10:13:13.658Z: attempt 1 on src/cheat.ts rejected — cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -&gt; 1)</li><li>2026-12-21T10:13:14.743Z: attempt 2 on src/cheat.ts rejected — cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -&gt; 1)</li><li>2026-12-21T10:13:15.811Z: attempt 3 on src/cheat.ts rejected — cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -&gt; 1)</li><li>Stop reason: queue_exhausted</li></ul></div>
-<h2>Needs you</h2>
-<div class="card"><ul><li>src/cheat.ts needs a human: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -&gt; 1)</li><li>src/cheat.ts needs a human: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -&gt; 1)</li><li>src/cheat.ts needs a human: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -&gt; 1)</li><li>src/risky.ts needs a human: risk signal: eval()</li><li>Runtime-flagged patch for src/runtime-shift.ts: /workspace/chats/14c1ac44b75b96129ca5c15f/ratchet/.ratchet-demo/run/patches/src-runtime-shift-ts-a1.patch — emitted JavaScript differs, so it was not staged.</li></ul></div>
-<h2>Cost &amp; time</h2>
-<div class="card"><ul><li>Wall clock: 17.5s</li><li>Tirion calls: 6 · attempts started: 7</li><li>Analyst model: scripted-analyst (rules-based) · Typist: fixture-scripted-editor (Tirion headless)</li><li>Receipts written: 7 · facts come from runs/ledger.jsonl and runs/receipts/</li></ul></div>
-<h2>File board</h2>
-<div class="board"><span class="chip done" title="src/money.ts">money.ts <b>DONE</b></span><span class="chip human" title="src/cheat.ts">cheat.ts <b>NEEDS_HUMAN</b></span><span class="chip human" title="src/risky.ts">risky.ts <b>NEEDS_HUMAN</b></span><span class="chip flagged" title="src/runtime-shift.ts">runtime-shift.ts <b>FLAGGED</b></span><span class="chip done" title="src/format.ts">format.ts <b>DONE</b></span></div>
-<footer>Generated by Ratchet. Numbers are computed from the ledger and receipts; no model wrote them.</footer>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="none" stroke="var(--accent)" stroke-width="2.2"/><path d="M14 8v6l4 2" fill="none" stroke="var(--done)" stroke-width="2.2" stroke-linecap="round"/><circle cx="14" cy="14" r="2.2" fill="var(--ink)"/></svg>
+      <span class="brand-name">RATCHET</span>
+      <span class="brand-target">mini-ts (fixture)</span>
+      <span class="mode-badge mode-fix">FIXTURE / DEMO MODE</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#dag">DAG &amp; Proofs</a>
+      <a href="#chronicle">Chronicle</a>
+      <a href="#court">Court &amp; Memory</a>
+      <a href="#timeline">Timeline</a>
+      <button type="button" class="btn btn-sm" id="theme-toggle">Dawn Theme</button>
+    </nav>
+  </div>
+</header>
+<main class="shell">
+  <section id="overview" class="hero-grid">
+    <div class="panel hero-main">
+      <div class="hero-title-row">
+        <div>
+          <span class="eyebrow">MORNING HANDOVER DOSSIER · NOIMPLICITANY</span>
+          <h1>Morning Report — mini-ts (fixture)</h1>
+          <p class="sub">FIXTURE / DEMO MODE — deterministic stand-in editor on bundled fixture files; SonarQube gate NOT RUN.</p>
+        </div>
+        <svg class="gauge-svg" viewBox="0 0 132 132" width="132" height="132" aria-label="70% errors closed">
+    <circle cx="66" cy="66" r="52" fill="none" stroke="var(--line)" stroke-width="11"/>
+    <circle cx="66" cy="66" r="52" fill="none" stroke="url(#ratchetGrad)" stroke-width="11" stroke-linecap="round"
+      stroke-dasharray="326.73" stroke-dashoffset="98.02" transform="rotate(-90 66 66)"/>
+    <defs><linearGradient id="ratchetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="var(--done)"/><stop offset="100%" stop-color="var(--accent)"/>
+    </linearGradient></defs>
+    <text x="66" y="64" text-anchor="middle" class="gauge-pct">70%</text>
+    <text x="66" y="82" text-anchor="middle" class="gauge-sub">CLOSED</text>
+  </svg>
+      </div>
+      <div class="outcome-bar" aria-label="Outcome breakdown"><span class="seg seg-done" style="width:40.00%" title="Accepted: 2"></span><span class="seg seg-flag" style="width:20.00%" title="Flagged: 1"></span><span class="seg seg-human" style="width:40.00%" title="Needs Human: 2"></span></div>
+      <div class="voice-card">
+        <div class="voice-controls">
+          <button type="button" class="btn btn-primary" id="play-briefing">Play Voice Briefing</button>
+          <button type="button" class="btn" id="stop-briefing">Stop</button>
+          <button type="button" class="btn" id="copy-briefing">Copy Summary</button>
+          <div class="eq" id="voice-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <span id="voice-status" class="muted">Offline browser speech (from computed facts)</span>
+        </div>
+        <p id="voice-script" class="voice-text">Fixture demo complete on mini-ts (fixture). In 26.6s, Ratchet processed 5 queued files: 2 accepted with proof by erasure, 1 runtime-flagged with patches saved, 2 routed to human review, and 0 held by Sonar. Stage noImplicitAny errors moved from 10 to 3. The crew survived 1 crash resume without repeating finished steps. Court blocked 3 shortcut attempts. Omega Memory recorded 2 type signatures and 3 lessons. No staging pull request was opened.</p>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="hero-kpis">
+        <div class="kpi kpi-ok"><span class="kpi-lbl">Accepted</span><span class="kpi-val">2 / 5</span><small>Emit-identical proofs</small></div>
+        <div class="kpi"><span class="kpi-lbl">Stage Errors</span><span class="kpi-val">10 → 3</span><small>7 closed overnight</small></div>
+        <div class="kpi kpi-warn"><span class="kpi-lbl">Cheats Blocked</span><span class="kpi-val">3</span><small>1 runtime-flagged</small></div>
+        <div class="kpi kpi-hold"><span class="kpi-lbl">Resumes / Wall</span><span class="kpi-val">1 · 26.6s</span><small>6 Tirion calls · 7 attempts</small></div>
+      </div>
+      <div class="panel gate-card">
+        <div class="panel-head"><h2>Gate &amp; Crew</h2><span class="pill pill-warn">SKIPPED_FIXTURE</span></div>
+        <ul class="compact-list">
+          <li>Shift: <code>2026-12-23T11:13:45.092Z</code> → <code>2026-12-23T11:14:11.731Z</code></li>
+          <li>Stop reason: <b>queue_exhausted</b> · Receipts: <b>7</b></li>
+          <li>Analyst: <code>scripted-analyst (rules-based)</code> · Typist: <code>fixture-scripted-editor</code></li>
+          <li>Staging PR: <span class="muted">not used in fixture mode</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="dag" class="panel">
+    <div class="panel-head">
+      <h2>Dependency-Depth Heat Map</h2>
+      <div class="dag-tools">
+        <input type="search" id="dag-search" class="search-in" placeholder="Filter files..." aria-label="Filter DAG files"/>
+        <div class="filter-bar" id="dag-filters">
+          <button type="button" class="fbtn active" data-filter="ALL">All (5)</button>
+          <button type="button" class="fbtn" data-filter="DONE">DONE (2)</button>
+          <button type="button" class="fbtn" data-filter="FLAGGED">FLAGGED (1)</button>
+          <button type="button" class="fbtn" data-filter="NEEDS_HUMAN">NEEDS_HUMAN (2)</button>
+          <button type="button" class="fbtn" data-filter="HELD_SONAR">HELD_SONAR (0)</button>
+        </div>
+      </div>
+    </div>
+    <div class="dag-split">
+      <div class="dag-stage" id="dag-stage">
+        <svg class="dag-svg" id="dag-svg"></svg>
+        <div class="dag-wrap" id="dag-board"><div class="dag-col"><div class="dag-col-head">Depth 0 (Leaves)</div><button type="button" class="dag-node done" data-file="src/money.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">4→0</span></div>
+            <span class="dag-name">money.ts</span>
+            <span class="dag-meta">DONE · emit===</span>
+          </button><button type="button" class="dag-node human" data-file="src/cheat.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">1→0</span></div>
+            <span class="dag-name">cheat.ts</span>
+            <span class="dag-meta">NEEDS_HUMAN · emit===</span>
+          </button><button type="button" class="dag-node human" data-file="src/risky.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">1→1</span></div>
+            <span class="dag-name">risky.ts</span>
+            <span class="dag-meta">NEEDS_HUMAN · emit===</span>
+          </button><button type="button" class="dag-node flagged" data-file="src/runtime-shift.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">1→0</span></div>
+            <span class="dag-name">runtime-shift.ts</span>
+            <span class="dag-meta">FLAGGED · runtimeΔ</span>
+          </button></div><div class="dag-col"><div class="dag-col-head">Depth 1</div><button type="button" class="dag-node done" data-file="src/format.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">3→0</span></div>
+            <span class="dag-name">format.ts</span>
+            <span class="dag-meta">DONE · emit===</span>
+          </button></div></div>
+      </div>
+      <aside class="inspector" id="receipt-inspector">Click a file node to inspect its Court receipt, emit hashes, imports, and Sonar gate.</aside>
+    </div>
+  </section>
+
+  <section id="chronicle" class="panel">
+    <div class="panel-head"><h2>Night Shift Chronicle</h2><span class="pill">4-Panel Recap</span></div>
+    <div class="comic-grid"><div class="comic-panel tone-neutral">
+    <div class="comic-top">
+      <span class="comic-badge">01 · CLOCKED IN</span>
+      <svg class="comic-ico" viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><circle cx="18" cy="18" r="10" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M18 12v6l4 2.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </div>
+    <div class="comic-title">Shift Started</div>
+    <div class="comic-stat">5 files</div>
+    <p class="comic-cap">mini-ts (fixture) queued leaf-first (10 stage errors). Model: scripted-analyst (rules-based).</p>
+  </div><div class="comic-panel tone-accent">
+    <div class="comic-top">
+      <span class="comic-badge">02 · CRASH SURVIVED</span>
+      <svg class="comic-ico" viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M18 5L7 10v7.5c0 6.8 4.6 11.4 11 13.5 6.4-2.1 11-6.7 11-13.5V10L18 5z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M13.5 18l3 3 6.5-6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </div>
+    <div class="comic-title">Pulled The Plug</div>
+    <div class="comic-stat">1 resume</div>
+    <p class="comic-cap">Picked up from the exact Omega checkpoint without repeating finished Analyst work.</p>
+  </div><div class="comic-panel tone-ok">
+    <div class="comic-top">
+      <span class="comic-badge">03 · PROOF &amp; GATE</span>
+      <svg class="comic-ico" viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><polygon points="18,6 29,12 29,24 18,30 7,24 7,12" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="18" cy="18" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>
+    </div>
+    <div class="comic-title">Erasure + Sonar</div>
+    <div class="comic-stat">2 sealed</div>
+    <p class="comic-cap">TypeScript emit matched byte-for-byte; Omega Memory stored 5 records across the DAG.</p>
+  </div><div class="comic-panel tone-warn">
+    <div class="comic-top">
+      <span class="comic-badge">04 · MORNING COFFEE</span>
+      <svg class="comic-ico" viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M8 17h15v5a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5v-5z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M23 18h2.5a2.5 2.5 0 0 1 0 5H23M12 10c0 1.5 1.5 2 1.5 3.5M17 9c0 1.5 1.5 2 1.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </div>
+    <div class="comic-title">Handover Ready</div>
+    <div class="comic-stat">10 → 3</div>
+    <p class="comic-cap">Main stayed untouched. Stop reason: queue_exhausted.</p>
+  </div></div>
+  </section>
+
+  <section id="court" class="bento-2">
+    <div class="panel">
+      <div class="panel-head"><h2>Night Court Cheat Log</h2><span class="pill pill-bad">3 blocked</span></div>
+      <div class="cheat-list"><div class="cheat-card">
+              <div class="cheat-top"><span class="pill pill-bad">type any</span><span class="muted">Case #01 · attempt 1</span></div>
+              <div class="cheat-loc"><code>src/cheat.ts:1</code></div>
+              <p class="cheat-verdict">Reached for `any`. The Court reached for the red card.</p>
+              <pre class="cheat-code">export function lengthOf(value: any): number {</pre>
+            </div><div class="cheat-card">
+              <div class="cheat-top"><span class="pill pill-bad">type any</span><span class="muted">Case #02 · attempt 2</span></div>
+              <div class="cheat-loc"><code>src/cheat.ts:1</code></div>
+              <p class="cheat-verdict">Reached for `any`. The Court reached for the red card.</p>
+              <pre class="cheat-code">export function lengthOf(value: any): number {</pre>
+            </div><div class="cheat-card">
+              <div class="cheat-top"><span class="pill pill-bad">type any</span><span class="muted">Case #03 · attempt 3</span></div>
+              <div class="cheat-loc"><code>src/cheat.ts:1</code></div>
+              <p class="cheat-verdict">Reached for `any`. The Court reached for the red card.</p>
+              <pre class="cheat-code">export function lengthOf(value: any): number {</pre>
+            </div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Omega Memory &amp; SDK Telemetry</h2><span class="pill pill-accent">5 records · 28 spans</span></div>
+      <div class="mem-bar-wrap">
+        <div class="mem-bar"><span class="mem-sem" style="width:40%"></span><span class="mem-epi" style="width:60%"></span></div>
+        <div class="mem-counts"><span>Semantic signatures: <b>2</b></span><span>Episodic lessons: <b>3</b></span><span>Errors: <b>0</b></span></div>
+      </div>
+      <div class="span-pills"><span class="mini-pill">span.custom: <b>28</b></span></div>
+      <ul class="mem-list"><li><span class="mem-tag mem-semantic">semantic</span> <span>src/money.ts (4-&gt;0 errors): export function addMoney(a: number, b: number): number | export function formatPaise(paise: number, symbol: string): string</span></li><li><span class="mem-tag mem-semantic">semantic</span> <span>src/format.ts (3-&gt;0 errors): export function totalOf(items: PricedItem[]): number | export function receiptLine(items: PricedItem[], name: string): string</span></li><li><span class="mem-tag mem-episodic">episodic</span> <span>src/cheat.ts [REJECT]: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -&gt; 1)</span></li><li><span class="mem-tag mem-episodic">episodic</span> <span>src/risky.ts [NEEDS_HUMAN]: risk signal: eval()</span></li><li><span class="mem-tag mem-episodic">episodic</span> <span>src/runtime-shift.ts [FLAGGED]: runtime-affecting: emitted JavaScript differs from the original</span></li></ul>
+    </div>
+  </section>
+  <section id="timeline" class="stack">
+    <div class="hb-card">
+    <div class="hb-head">
+      <span>Shift Continuity (10 heartbeats · 1 crash resumes · 0 uncovered gaps)</span>
+      <span class="hb-legend"><i class="dot-ok"></i>beat <i class="dot-hold"></i>resume <i class="dot-bad"></i>gap</span>
+    </div>
+    <svg class="hb-svg" viewBox="0 0 840 54" preserveAspectRatio="none">
+      <line x1="12" y1="28" x2="828" y2="28" stroke="var(--line)" stroke-width="2"/>
+      <line x1="80.6" y1="18" x2="80.6" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="439.1" y1="18" x2="439.1" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="508.4" y1="18" x2="508.4" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="557.0" y1="18" x2="557.0" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="600.3" y1="18" x2="600.3" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="646.4" y1="18" x2="646.4" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="669.0" y1="18" x2="669.0" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="717.8" y1="18" x2="717.8" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="733.9" y1="18" x2="733.9" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="803.4" y1="18" x2="803.4" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><g><line x1="442.5" y1="6" x2="442.5" y2="48" stroke="var(--hold)" stroke-width="2.4"/><circle cx="442.5" cy="8" r="4" fill="var(--hold)"/></g>
+    </svg>
+    <div class="hb-times"><span>2026-12-23T11:13:45.092Z</span><span>2026-12-23T11:14:11.731Z</span></div>
+  </div>
+    <div class="bento-2">
+      <div class="panel">
+        <div class="panel-head"><h2>What Went Wrong</h2><span class="pill">5 events</span></div>
+        <ul class="inc-list"><li>2026-12-23T11:13:59.147Z: resumed src/money.ts (attempt 1) from typist (superstep 1; kept input,analyst)</li><li>2026-12-23T11:14:02.880Z: attempt 1 on src/cheat.ts rejected — cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -&gt; 1)</li><li>2026-12-23T11:14:04.295Z: attempt 2 on src/cheat.ts rejected — cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -&gt; 1)</li><li>2026-12-23T11:14:05.799Z: attempt 3 on src/cheat.ts rejected — cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -&gt; 1)</li><li>Stop reason: queue_exhausted</li></ul>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Needs You</h2><span class="pill pill-warn">3 actions</span></div>
+        <ul class="needs-list"><li><span class="mini-pill">needs_human</span> src/cheat.ts needs a human: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -&gt; 1)</li><li><span class="mini-pill">needs_human</span> src/risky.ts needs a human: risk signal: eval()</li><li><span class="mini-pill">flagged</span> Runtime-flagged patch for src/runtime-shift.ts: D:\Download\HACK NIGHTS\HACK NIGHTS\Ratchet\.ratchet-demo\run\patches\src-runtime-shift-ts-a1.patch — emitted JavaScript differs, so it was not staged.</li></ul>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Accepted Proofs</h2><span class="pill pill-ok">2 verified</span></div>
+      <div class="table-wrap"><table class="ledger-tbl"><thead><tr><th>File</th><th>Errors</th><th>Emit</th><th>Receipt</th><th>Gate</th></tr></thead><tbody><tr class="row-jump" data-file="src/format.ts">
+              <td><code>src/format.ts</code></td>
+              <td>3 → 0</td>
+              <td><span class="pill pill-ok">identical</span></td>
+              <td><code>66ac8c8859d4b832</code></td>
+              <td>SKIPPED_FIXTURE</td>
+            </tr><tr class="row-jump" data-file="src/money.ts">
+              <td><code>src/money.ts</code></td>
+              <td>4 → 0</td>
+              <td><span class="pill pill-ok">identical</span></td>
+              <td><code>5b4d060fa08af87c</code></td>
+              <td>SKIPPED_FIXTURE</td>
+            </tr></tbody></table></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>File Board</h2><span class="pill">5 files</span></div>
+      <div class="board"><button type="button" class="chip done row-jump" data-file="src/money.ts" title="src/money.ts">money.ts <b>DONE</b></button><button type="button" class="chip human row-jump" data-file="src/cheat.ts" title="src/cheat.ts">cheat.ts <b>NEEDS_HUMAN</b></button><button type="button" class="chip human row-jump" data-file="src/risky.ts" title="src/risky.ts">risky.ts <b>NEEDS_HUMAN</b></button><button type="button" class="chip flagged row-jump" data-file="src/runtime-shift.ts" title="src/runtime-shift.ts">runtime-shift.ts <b>FLAGGED</b></button><button type="button" class="chip done row-jump" data-file="src/format.ts" title="src/format.ts">format.ts <b>DONE</b></button></div>
+    </div>
+  </section>
+
+  <footer class="foot">Generated deterministically by Ratchet from <code>runs/ledger.jsonl</code>, <code>runs/receipts/</code>, <code>omega-memory.json</code>, and <code>omega-traces.jsonl</code>. No numbers were model-generated.</footer>
 </main>
+<script id="ratchet-dossier-data" type="application/json">[{"file":"src/money.ts","shortName":"money.ts","depth":0,"isTestFile":false,"status":"DONE","errorsBefore":4,"errorsAfter":0,"imports":[],"receiptId":"5b4d060fa08af87c","emitIdentical":true,"emitBefore":"bb2ed2397029","emitAfter":"bb2ed2397029","sonarGate":"SKIPPED_FIXTURE","analysisKey":null,"complexity":"0 -> 0","anyCount":"0 -> 0","reasons":[],"patch":null},{"file":"src/cheat.ts","shortName":"cheat.ts","depth":0,"isTestFile":false,"status":"NEEDS_HUMAN","errorsBefore":1,"errorsAfter":0,"imports":[],"receiptId":"360945b871290d8e","emitIdentical":true,"emitBefore":"ab0212536e1a","emitAfter":"ab0212536e1a","sonarGate":"SKIPPED_FIXTURE","analysisKey":null,"complexity":"0 -> 0","anyCount":"0 -> 1","reasons":["cheat: type any at line 1","ratchet: explicit any count in the file increased (0 -> 1)"],"patch":null},{"file":"src/risky.ts","shortName":"risky.ts","depth":0,"isTestFile":false,"status":"NEEDS_HUMAN","errorsBefore":1,"errorsAfter":1,"imports":[],"receiptId":"16c34d707588d4bc","emitIdentical":true,"emitBefore":"afafe64a1463","emitAfter":"afafe64a1463","sonarGate":"SKIPPED_FIXTURE","analysisKey":null,"complexity":"0 -> 0","anyCount":"0 -> 0","reasons":["risk signal: eval()"],"patch":null},{"file":"src/runtime-shift.ts","shortName":"runtime-shift.ts","depth":0,"isTestFile":false,"status":"FLAGGED","errorsBefore":1,"errorsAfter":0,"imports":[],"receiptId":"dedbccdf2ac900ae","emitIdentical":false,"emitBefore":"bbc6552e0881","emitAfter":"d0627cfd3b13","sonarGate":"SKIPPED_FIXTURE","analysisKey":null,"complexity":"2 -> 2","anyCount":"0 -> 0","reasons":["runtime-affecting: emitted JavaScript differs from the original"],"patch":"D:\\Download\\HACK NIGHTS\\HACK NIGHTS\\Ratchet\\.ratchet-demo\\run\\patches\\src-runtime-shift-ts-a1.patch"},{"file":"src/format.ts","shortName":"format.ts","depth":1,"isTestFile":false,"status":"DONE","errorsBefore":3,"errorsAfter":0,"imports":["src/money.ts"],"receiptId":"66ac8c8859d4b832","emitIdentical":true,"emitBefore":"8e226b63067b","emitAfter":"8e226b63067b","sonarGate":"SKIPPED_FIXTURE","analysisKey":null,"complexity":"1 -> 1","anyCount":"0 -> 0","reasons":[],"patch":null}]</script>
+<script>
+(function(){
+  var themeBtn=document.getElementById("theme-toggle");
+  if(themeBtn){
+    themeBtn.onclick=function(){
+      var root=document.documentElement;
+      var next=root.getAttribute("data-theme")==="dawn"?"nocturne":"dawn";
+      if(next==="dawn"){root.setAttribute("data-theme","dawn");themeBtn.textContent="Nocturne Theme";}
+      else{root.removeAttribute("data-theme");themeBtn.textContent="Dawn Theme";}
+    };
+  }
+  var playBtn=document.getElementById("play-briefing"),stopBtn=document.getElementById("stop-briefing"),copyBtn=document.getElementById("copy-briefing"),statusEl=document.getElementById("voice-status"),scriptEl=document.getElementById("voice-script"),eqEl=document.getElementById("voice-eq");
+  if(playBtn&&stopBtn&&scriptEl){
+    playBtn.onclick=function(){
+      if(!("speechSynthesis" in window)){statusEl.textContent="SpeechSynthesis unavailable; read script below.";return;}
+      window.speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(scriptEl.textContent||"");
+      u.rate=1.03;
+      u.onstart=function(){statusEl.textContent="Speaking morning handover...";if(eqEl)eqEl.classList.add("speaking");};
+      u.onend=function(){statusEl.textContent="Briefing complete.";if(eqEl)eqEl.classList.remove("speaking");};
+      window.speechSynthesis.speak(u);
+    };
+    stopBtn.onclick=function(){
+      if("speechSynthesis" in window){window.speechSynthesis.cancel();statusEl.textContent="Stopped.";}
+      if(eqEl)eqEl.classList.remove("speaking");
+    };
+  }
+  if(copyBtn&&scriptEl&&navigator.clipboard){
+    copyBtn.onclick=function(){
+      navigator.clipboard.writeText(scriptEl.textContent||"").then(function(){if(statusEl)statusEl.textContent="Copied summary to clipboard.";});
+    };
+  }
+  var raw=document.getElementById("ratchet-dossier-data"),insp=document.getElementById("receipt-inspector"),stage=document.getElementById("dag-stage"),svg=document.getElementById("dag-svg"),searchIn=document.getElementById("dag-search");
+  if(!raw||!insp)return;
+  var nodes=JSON.parse(raw.textContent||"[]"),byFile={},btnByFile={},activeFilter="ALL",activeQuery="";
+  nodes.forEach(function(n){byFile[n.file]=n;});
+  document.querySelectorAll(".dag-node").forEach(function(b){btnByFile[b.getAttribute("data-file")]=b;});
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function applyFilters(){
+    nodes.forEach(function(n){
+      var b=btnByFile[n.file];
+      if(!b)return;
+      var okStatus=activeFilter==="ALL"||n.status===activeFilter;
+      var okQuery=activeQuery===""||n.file.toLowerCase().indexOf(activeQuery)>=0;
+      if(okStatus&&okQuery)b.classList.remove("dim");else b.classList.add("dim");
+    });
+  }
+  function drawEdges(activeFile){
+    if(!stage||!svg)return;
+    var sr=stage.getBoundingClientRect();
+    svg.setAttribute("width",String(stage.scrollWidth));
+    svg.setAttribute("height",String(stage.scrollHeight));
+    var out="";
+    nodes.forEach(function(n){
+      var fromBtn=btnByFile[n.file];
+      if(!fromBtn||!n.imports)return;
+      var fr=fromBtn.getBoundingClientRect();
+      n.imports.forEach(function(dep){
+        var toBtn=btnByFile[dep];
+        if(!toBtn)return;
+        var tr=toBtn.getBoundingClientRect();
+        var x1=tr.right-sr.left+stage.scrollLeft,y1=tr.top-sr.top+tr.height/2;
+        var x2=fr.left-sr.left+stage.scrollLeft,y2=fr.top-sr.top+fr.height/2;
+        var mx=(x1+x2)/2,hi=(activeFile===n.file||activeFile===dep);
+        out+='<path d="M'+x1+' '+y1+' C'+mx+' '+y1+' '+mx+' '+y2+' '+x2+' '+y2+'" fill="none" stroke="'+(hi?'var(--accent)':'var(--muted)')+'" stroke-width="'+(hi?'2.4':'1.1')+'" opacity="'+(hi?'0.95':'0.28')+'"/>';
+      });
+    });
+    svg.innerHTML=out;
+  }
+  function selectFile(file){
+    var n=byFile[file];
+    if(!n)return;
+    document.querySelectorAll(".dag-node").forEach(function(b){b.classList.remove("selected");});
+    if(btnByFile[file])btnByFile[file].classList.add("selected");
+    drawEdges(file);
+    var emitOk=n.emitIdentical===true;
+    var html='<div class="insp-head"><div><b>'+esc(n.file)+'</b><br><span class="muted">'+(n.isTestFile?"Test file":"Production source")+' · Depth '+n.depth+'</span></div><span class="pill '+(n.status==="DONE"?"pill-ok":n.status==="FLAGGED"?"pill-warn":"pill-bad")+'">'+esc(n.status)+'</span></div>';
+    html+='<div class="insp-grid"><div class="insp-box"><small>Stage Errors</small><b>'+n.errorsBefore+(n.errorsAfter!==null?" → "+n.errorsAfter:"")+'</b></div>';
+    html+='<div class="insp-box"><small>Sonar Gate</small><b>'+esc(n.sonarGate||"—")+'</b></div>';
+    html+='<div class="insp-box"><small>Complexity</small><code>'+esc(n.complexity||"—")+'</code></div>';
+    html+='<div class="insp-box"><small>Explicit any</small><code>'+esc(n.anyCount||"—")+'</code></div></div>';
+    if(n.receiptId){
+      html+='<div class="insp-box" style="margin-bottom:.5rem"><small>Cryptographic Proof Receipt · <code>'+esc(n.receiptId)+'</code></small><b>'+(emitOk?"BYTE-IDENTICAL JS EMIT":"EMIT DIFFERS (QUARANTINED)")+'</b><br><code>'+esc(n.emitBefore)+'</code> vs <code>'+esc(n.emitAfter)+'</code>'+(n.analysisKey?'<br><small>Sonar Analysis: <code>'+esc(n.analysisKey)+'</code></small>':'')+'</div>';
+    }
+    if(n.imports&&n.imports.length){
+      html+='<div style="margin-bottom:.45rem"><small class="muted">Imports in scope:</small><br>'+n.imports.map(function(i){return '<button type="button" class="dep-chip" data-jump="'+esc(i)+'">'+esc(i)+'</button>';}).join("")+'</div>';
+    }
+    if(n.patch){html+='<div style="margin-bottom:.45rem"><small class="muted">Quarantined patch:</small> <code>'+esc(n.patch)+'</code></div>';}
+    if(n.reasons&&n.reasons.length){html+='<div><small class="muted">Court / Sonar reasons:</small><ul>'+n.reasons.map(function(r){return '<li>'+esc(r)+'</li>';}).join("")+'</ul></div>';}
+    insp.innerHTML=html;
+    insp.querySelectorAll("[data-jump]").forEach(function(j){
+      j.onclick=function(){selectFile(j.getAttribute("data-jump"));};
+    });
+  }
+  document.querySelectorAll("#dag-filters .fbtn").forEach(function(fb){
+    fb.onclick=function(){
+      document.querySelectorAll("#dag-filters .fbtn").forEach(function(x){x.classList.remove("active");});
+      fb.classList.add("active");
+      activeFilter=fb.getAttribute("data-filter")||"ALL";
+      applyFilters();
+    };
+  });
+  if(searchIn){
+    searchIn.oninput=function(){activeQuery=(searchIn.value||"").trim().toLowerCase();applyFilters();};
+  }
+  document.querySelectorAll(".dag-node").forEach(function(btn){
+    btn.onclick=function(){selectFile(btn.getAttribute("data-file"));};
+  });
+  document.querySelectorAll(".row-jump").forEach(function(el){
+    el.onclick=function(){
+      var f=el.getAttribute("data-file");
+      if(f){selectFile(f);var dag=document.getElementById("dag");if(dag)dag.scrollIntoView({behavior:"smooth"});}
+    };
+  });
+  drawEdges(null);
+  var first=nodes.find(function(n){return n.status==="DONE";})||nodes[0];
+  if(first)selectFile(first.file);
+  window.addEventListener("resize",function(){var s=document.querySelector(".dag-node.selected");drawEdges(s?s.getAttribute("data-file"):null);});
+})();
+</script>
 </body>
 </html>

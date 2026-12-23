@@ -52,7 +52,7 @@ export function flagBool(flags: Record<string, string | boolean>, name: string):
 export function loadDotEnvFile(dir: string, env: NodeJS.ProcessEnv = process.env): void {
   const path = join(dir, ".env");
   if (!existsSync(path)) return;
-  const text = readFileSync(path, "utf8").replace(/\r\n/g, "\n");
+  const text = readFileSync(path, "utf8").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n");
   for (const rawLine of text.split("\n")) {
     const line = rawLine.trim();
     if (line === "" || line.startsWith("#")) continue;

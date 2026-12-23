@@ -1,7 +1,7 @@
 {
-  "receiptId": "042b13cfd485a00d",
-  "ts": "2026-12-21T10:13:15.777Z",
-  "runId": "noImplicitAny-20261221101302",
+  "receiptId": "360945b871290d8e",
+  "ts": "2026-12-23T11:14:05.668Z",
+  "runId": "noImplicitAny-20261223111345",
   "itemId": "src/cheat.ts",
   "file": "src/cheat.ts",
   "attempt": 3,
@@ -50,7 +50,7 @@
   "typist": {
     "provider": "fixture",
     "exitCode": 0,
-    "durationMs": 1,
+    "durationMs": 2,
     "changed": true
   },
   "analyst": {
@@ -59,5 +59,5 @@
     "risk": "LOW"
   },
   "model": "scripted-analyst (rules-based)",
-  "baseSha": "36f0e38df7471675a7aa1c4f8144be983f9b9b95"
+  "baseSha": "7824c33e207f317636a573dd08dbdb98eacc0ac6"
 }

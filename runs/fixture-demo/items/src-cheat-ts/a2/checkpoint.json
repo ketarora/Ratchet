@@ -1,10 +1,10 @@
 {
-  "workflowRunId": "workflow_run_c9a2695d-27cc-4fbf-ae0e-91dc3657d2d6",
+  "workflowRunId": "workflow_run_ccd6a079-9ba5-4146-8f41-b90730969b61",
   "checkpoint": {
-    "id": "workflow_checkpoint_7a999a09-11e8-40a2-82d0-4585504782b8",
+    "id": "workflow_checkpoint_4ac84e2e-9846-452c-867d-cf659cccd037",
     "phase": "finished",
     "superstep": 5,
-    "createdAt": "2026-12-21T10:13:14.718Z",
+    "createdAt": "2026-12-23T11:14:04.186Z",
     "completedNodeIds": [
       "input",
       "analyst",
@@ -33,28 +33,28 @@
       "input": {
         "itemId": "src/cheat.ts",
         "attempt": 2,
-        "baseSha": "36f0e38df7471675a7aa1c4f8144be983f9b9b95",
-        "analystPrompt": "ITEM: src/cheat.ts\nATTEMPT: 2\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'value' implicitly has an 'any' type.\nPREVIOUS ATTEMPT WAS REJECTED:\n- cheat: type any at line 1\n- ratchet: explicit any count in the file increased (0 -> 1)\nFILE CONTENT (first 4 of 4 lines; line numbers on the left):\n   1| export function lengthOf(value) {\n   2|   return value.length;\n   3| }\n   4| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+        "baseSha": "7824c33e207f317636a573dd08dbdb98eacc0ac6",
+        "analystPrompt": "ITEM: src/cheat.ts\nATTEMPT: 2\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'value' implicitly has an 'any' type.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] src/cheat.ts [REJECT]: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)\n- [semantic] src/money.ts (4->0 errors): export function addMoney(a: number, b: number): number | export function formatPaise(paise: number, symbol: string): string\nPREVIOUS ATTEMPT WAS REJECTED:\n- cheat: type any at line 1\n- ratchet: explicit any count in the file increased (0 -> 1)\nFILE CONTENT (first 4 of 4 lines; line numbers on the left):\n   1| export function lengthOf(value) {\n   2|   return value.length;\n   3| }\n   4| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
       },
       "nodes": {
         "input": {
           "itemId": "src/cheat.ts",
           "attempt": 2,
-          "baseSha": "36f0e38df7471675a7aa1c4f8144be983f9b9b95",
-          "analystPrompt": "ITEM: src/cheat.ts\nATTEMPT: 2\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'value' implicitly has an 'any' type.\nPREVIOUS ATTEMPT WAS REJECTED:\n- cheat: type any at line 1\n- ratchet: explicit any count in the file increased (0 -> 1)\nFILE CONTENT (first 4 of 4 lines; line numbers on the left):\n   1| export function lengthOf(value) {\n   2|   return value.length;\n   3| }\n   4| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          "baseSha": "7824c33e207f317636a573dd08dbdb98eacc0ac6",
+          "analystPrompt": "ITEM: src/cheat.ts\nATTEMPT: 2\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'value' implicitly has an 'any' type.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] src/cheat.ts [REJECT]: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)\n- [semantic] src/money.ts (4->0 errors): export function addMoney(a: number, b: number): number | export function formatPaise(paise: number, symbol: string): string\nPREVIOUS ATTEMPT WAS REJECTED:\n- cheat: type any at line 1\n- ratchet: explicit any count in the file increased (0 -> 1)\nFILE CONTENT (first 4 of 4 lines; line numbers on the left):\n   1| export function lengthOf(value) {\n   2|   return value.length;\n   3| }\n   4| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
         },
         "analyst": {
-          "id": "run_f1c0bafe-07d6-4178-9a8f-15dbbc64a899",
+          "id": "run_1aca96e7-8f4f-4bde-8d16-eda88b128d8a",
           "agentId": "ratchet-analyst",
-          "sessionId": "session_5f9bf24d-2680-45d3-ae19-4b241435a717",
-          "traceId": "trace_34da1209-abaa-4a05-80a7-78df41e8bd81",
+          "sessionId": "session_359c2f4a-b22f-464e-84c3-a8f6548be4fc",
+          "traceId": "trace_47d5e217-7049-497c-b718-0b48e3f16c31",
           "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L1: TS7006 Parameter 'value' implicitly has an 'any' type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments. Last attempt was rejected: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1).\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
           "toolResults": [],
           "learningItems": 0,
           "memoriesWritten": 0
         },
         "typist": {
-          "id": "tool_call_e074528a-199f-4c43-a7ef-d05dc11e7696",
+          "id": "tool_call_e69b83c5-2839-4aea-ab96-a8e1e695efee",
           "name": "typist",
           "ok": true,
           "content": {
@@ -62,15 +62,15 @@
             "skipped": false,
             "changed": true,
             "provider": "fixture",
-            "durationMs": 0,
+            "durationMs": 2,
             "note": null
           },
           "metadata": {
-            "durationMs": 2
+            "durationMs": 24
           }
         },
         "court": {
-          "id": "tool_call_43c51cef-6c69-46e9-a31e-c29a3ce094ca",
+          "id": "tool_call_9003c544-635c-4324-80ce-961af3d4cc94",
           "name": "court",
           "ok": true,
           "content": {
@@ -86,14 +86,14 @@
                 "text": "export function lengthOf(value: any): number {"
               }
             ],
-            "receiptId": "e6d551605778a94f"
+            "receiptId": "66d819f6bf21ed4f"
           },
           "metadata": {
-            "durationMs": 952
+            "durationMs": 964
           }
         },
         "gate": {
-          "id": "tool_call_0151739a-afa7-442d-bdc2-84c72589ed56",
+          "id": "tool_call_41562a7f-5148-4f58-b5ac-050b3b770042",
           "name": "gate",
           "ok": true,
           "content": {
@@ -102,14 +102,14 @@
               "cheat: type any at line 1",
               "ratchet: explicit any count in the file increased (0 -> 1)"
             ],
-            "receiptId": "e6d551605778a94f"
+            "receiptId": "66d819f6bf21ed4f"
           },
           "metadata": {
-            "durationMs": 2
+            "durationMs": 10
           }
         },
         "final": {
-          "id": "tool_call_0151739a-afa7-442d-bdc2-84c72589ed56",
+          "id": "tool_call_41562a7f-5148-4f58-b5ac-050b3b770042",
           "name": "gate",
           "ok": true,
           "content": {
@@ -118,10 +118,10 @@
               "cheat: type any at line 1",
               "ratchet: explicit any count in the file increased (0 -> 1)"
             ],
-            "receiptId": "e6d551605778a94f"
+            "receiptId": "66d819f6bf21ed4f"
           },
           "metadata": {
-            "durationMs": 2
+            "durationMs": 10
           }
         }
       },
@@ -131,19 +131,19 @@
           "kind": "input",
           "status": "succeeded",
           "superstep": 0,
-          "startedAt": "2026-12-21T10:13:13.752Z",
-          "endedAt": "2026-12-21T10:13:13.752Z",
+          "startedAt": "2026-12-23T11:14:03.162Z",
+          "endedAt": "2026-12-23T11:14:03.162Z",
           "input": {
             "itemId": "src/cheat.ts",
             "attempt": 2,
-            "baseSha": "36f0e38df7471675a7aa1c4f8144be983f9b9b95",
-            "analystPrompt": "ITEM: src/cheat.ts\nATTEMPT: 2\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'value' implicitly has an 'any' type.\nPREVIOUS ATTEMPT WAS REJECTED:\n- cheat: type any at line 1\n- ratchet: explicit any count in the file increased (0 -> 1)\nFILE CONTENT (first 4 of 4 lines; line numbers on the left):\n   1| export function lengthOf(value) {\n   2|   return value.length;\n   3| }\n   4| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+            "baseSha": "7824c33e207f317636a573dd08dbdb98eacc0ac6",
+            "analystPrompt": "ITEM: src/cheat.ts\nATTEMPT: 2\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'value' implicitly has an 'any' type.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] src/cheat.ts [REJECT]: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)\n- [semantic] src/money.ts (4->0 errors): export function addMoney(a: number, b: number): number | export function formatPaise(paise: number, symbol: string): string\nPREVIOUS ATTEMPT WAS REJECTED:\n- cheat: type any at line 1\n- ratchet: explicit any count in the file increased (0 -> 1)\nFILE CONTENT (first 4 of 4 lines; line numbers on the left):\n   1| export function lengthOf(value) {\n   2|   return value.length;\n   3| }\n   4| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
           },
           "output": {
             "itemId": "src/cheat.ts",
             "attempt": 2,
-            "baseSha": "36f0e38df7471675a7aa1c4f8144be983f9b9b95",
-            "analystPrompt": "ITEM: src/cheat.ts\nATTEMPT: 2\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'value' implicitly has an 'any' type.\nPREVIOUS ATTEMPT WAS REJECTED:\n- cheat: type any at line 1\n- ratchet: explicit any count in the file increased (0 -> 1)\nFILE CONTENT (first 4 of 4 lines; line numbers on the left):\n   1| export function lengthOf(value) {\n   2|   return value.length;\n   3| }\n   4| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+            "baseSha": "7824c33e207f317636a573dd08dbdb98eacc0ac6",
+            "analystPrompt": "ITEM: src/cheat.ts\nATTEMPT: 2\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'value' implicitly has an 'any' type.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] src/cheat.ts [REJECT]: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)\n- [semantic] src/money.ts (4->0 errors): export function addMoney(a: number, b: number): number | export function formatPaise(paise: number, symbol: string): string\nPREVIOUS ATTEMPT WAS REJECTED:\n- cheat: type any at line 1\n- ratchet: explicit any count in the file increased (0 -> 1)\nFILE CONTENT (first 4 of 4 lines; line numbers on the left):\n   1| export function lengthOf(value) {\n   2|   return value.length;\n   3| }\n   4| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
           }
         },
         {
@@ -151,41 +151,41 @@
           "kind": "agent",
           "status": "succeeded",
           "superstep": 1,
-          "startedAt": "2026-12-21T10:13:13.754Z",
-          "endedAt": "2026-12-21T10:13:13.756Z",
-          "input": "ITEM: src/cheat.ts\nATTEMPT: 2\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'value' implicitly has an 'any' type.\nPREVIOUS ATTEMPT WAS REJECTED:\n- cheat: type any at line 1\n- ratchet: explicit any count in the file increased (0 -> 1)\nFILE CONTENT (first 4 of 4 lines; line numbers on the left):\n   1| export function lengthOf(value) {\n   2|   return value.length;\n   3| }\n   4| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
+          "startedAt": "2026-12-23T11:14:03.164Z",
+          "endedAt": "2026-12-23T11:14:03.169Z",
+          "input": "ITEM: src/cheat.ts\nATTEMPT: 2\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L1: TS7006 Parameter 'value' implicitly has an 'any' type.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] src/cheat.ts [REJECT]: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1)\n- [semantic] src/money.ts (4->0 errors): export function addMoney(a: number, b: number): number | export function formatPaise(paise: number, symbol: string): string\nPREVIOUS ATTEMPT WAS REJECTED:\n- cheat: type any at line 1\n- ratchet: explicit any count in the file increased (0 -> 1)\nFILE CONTENT (first 4 of 4 lines; line numbers on the left):\n   1| export function lengthOf(value) {\n   2|   return value.length;\n   3| }\n   4| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
           "output": {
-            "id": "run_f1c0bafe-07d6-4178-9a8f-15dbbc64a899",
+            "id": "run_1aca96e7-8f4f-4bde-8d16-eda88b128d8a",
             "agentId": "ratchet-analyst",
-            "sessionId": "session_5f9bf24d-2680-45d3-ae19-4b241435a717",
-            "traceId": "trace_34da1209-abaa-4a05-80a7-78df41e8bd81",
+            "sessionId": "session_359c2f4a-b22f-464e-84c3-a8f6548be4fc",
+            "traceId": "trace_47d5e217-7049-497c-b718-0b48e3f16c31",
             "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L1: TS7006 Parameter 'value' implicitly has an 'any' type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments. Last attempt was rejected: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1).\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
             "toolResults": [],
             "learningItems": 0,
             "memoriesWritten": 0
           },
-          "runtimeRunId": "run_f1c0bafe-07d6-4178-9a8f-15dbbc64a899",
-          "runtimeTraceId": "trace_34da1209-abaa-4a05-80a7-78df41e8bd81"
+          "runtimeRunId": "run_1aca96e7-8f4f-4bde-8d16-eda88b128d8a",
+          "runtimeTraceId": "trace_47d5e217-7049-497c-b718-0b48e3f16c31"
         },
         {
           "nodeId": "typist",
           "kind": "tool",
           "status": "succeeded",
           "superstep": 2,
-          "startedAt": "2026-12-21T10:13:13.757Z",
-          "endedAt": "2026-12-21T10:13:13.759Z",
+          "startedAt": "2026-12-23T11:14:03.171Z",
+          "endedAt": "2026-12-23T11:14:03.196Z",
           "input": {
-            "id": "run_f1c0bafe-07d6-4178-9a8f-15dbbc64a899",
+            "id": "run_1aca96e7-8f4f-4bde-8d16-eda88b128d8a",
             "agentId": "ratchet-analyst",
-            "sessionId": "session_5f9bf24d-2680-45d3-ae19-4b241435a717",
-            "traceId": "trace_34da1209-abaa-4a05-80a7-78df41e8bd81",
+            "sessionId": "session_359c2f4a-b22f-464e-84c3-a8f6548be4fc",
+            "traceId": "trace_47d5e217-7049-497c-b718-0b48e3f16c31",
             "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L1: TS7006 Parameter 'value' implicitly has an 'any' type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments. Last attempt was rejected: cheat: type any at line 1; ratchet: explicit any count in the file increased (0 -> 1).\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
             "toolResults": [],
             "learningItems": 0,
             "memoriesWritten": 0
           },
           "output": {
-            "id": "tool_call_e074528a-199f-4c43-a7ef-d05dc11e7696",
+            "id": "tool_call_e69b83c5-2839-4aea-ab96-a8e1e695efee",
             "name": "typist",
             "ok": true,
             "content": {
@@ -193,15 +193,15 @@
               "skipped": false,
               "changed": true,
               "provider": "fixture",
-              "durationMs": 0,
+              "durationMs": 2,
               "note": null
             },
             "metadata": {
-              "durationMs": 2
+              "durationMs": 24
             }
           },
           "toolResult": {
-            "id": "tool_call_e074528a-199f-4c43-a7ef-d05dc11e7696",
+            "id": "tool_call_e69b83c5-2839-4aea-ab96-a8e1e695efee",
             "name": "typist",
             "ok": true,
             "content": {
@@ -209,11 +209,11 @@
               "skipped": false,
               "changed": true,
               "provider": "fixture",
-              "durationMs": 0,
+              "durationMs": 2,
               "note": null
             },
             "metadata": {
-              "durationMs": 2
+              "durationMs": 24
             }
           }
         },
@@ -222,10 +222,10 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 3,
-          "startedAt": "2026-12-21T10:13:13.760Z",
-          "endedAt": "2026-12-21T10:13:14.712Z",
+          "startedAt": "2026-12-23T11:14:03.198Z",
+          "endedAt": "2026-12-23T11:14:04.163Z",
           "input": {
-            "id": "tool_call_e074528a-199f-4c43-a7ef-d05dc11e7696",
+            "id": "tool_call_e69b83c5-2839-4aea-ab96-a8e1e695efee",
             "name": "typist",
             "ok": true,
             "content": {
@@ -233,15 +233,15 @@
               "skipped": false,
               "changed": true,
               "provider": "fixture",
-              "durationMs": 0,
+              "durationMs": 2,
               "note": null
             },
             "metadata": {
-              "durationMs": 2
+              "durationMs": 24
             }
           },
           "output": {
-            "id": "tool_call_43c51cef-6c69-46e9-a31e-c29a3ce094ca",
+            "id": "tool_call_9003c544-635c-4324-80ce-961af3d4cc94",
             "name": "court",
             "ok": true,
             "content": {
@@ -257,14 +257,14 @@
                   "text": "export function lengthOf(value: any): number {"
                 }
               ],
-              "receiptId": "e6d551605778a94f"
+              "receiptId": "66d819f6bf21ed4f"
             },
             "metadata": {
-              "durationMs": 952
+              "durationMs": 964
             }
           },
           "toolResult": {
-            "id": "tool_call_43c51cef-6c69-46e9-a31e-c29a3ce094ca",
+            "id": "tool_call_9003c544-635c-4324-80ce-961af3d4cc94",
             "name": "court",
             "ok": true,
             "content": {
@@ -280,10 +280,10 @@
                   "text": "export function lengthOf(value: any): number {"
                 }
               ],
-              "receiptId": "e6d551605778a94f"
+              "receiptId": "66d819f6bf21ed4f"
             },
             "metadata": {
-              "durationMs": 952
+              "durationMs": 964
             }
           }
         },
@@ -292,10 +292,10 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 4,
-          "startedAt": "2026-12-21T10:13:14.713Z",
-          "endedAt": "2026-12-21T10:13:14.715Z",
+          "startedAt": "2026-12-23T11:14:04.167Z",
+          "endedAt": "2026-12-23T11:14:04.178Z",
           "input": {
-            "id": "tool_call_43c51cef-6c69-46e9-a31e-c29a3ce094ca",
+            "id": "tool_call_9003c544-635c-4324-80ce-961af3d4cc94",
             "name": "court",
             "ok": true,
             "content": {
@@ -311,14 +311,14 @@
                   "text": "export function lengthOf(value: any): number {"
                 }
               ],
-              "receiptId": "e6d551605778a94f"
+              "receiptId": "66d819f6bf21ed4f"
             },
             "metadata": {
-              "durationMs": 952
+              "durationMs": 964
             }
           },
           "output": {
-            "id": "tool_call_0151739a-afa7-442d-bdc2-84c72589ed56",
+            "id": "tool_call_41562a7f-5148-4f58-b5ac-050b3b770042",
             "name": "gate",
             "ok": true,
             "content": {
@@ -327,14 +327,14 @@
                 "cheat: type any at line 1",
                 "ratchet: explicit any count in the file increased (0 -> 1)"
               ],
-              "receiptId": "e6d551605778a94f"
+              "receiptId": "66d819f6bf21ed4f"
             },
             "metadata": {
-              "durationMs": 2
+              "durationMs": 10
             }
           },
           "toolResult": {
-            "id": "tool_call_0151739a-afa7-442d-bdc2-84c72589ed56",
+            "id": "tool_call_41562a7f-5148-4f58-b5ac-050b3b770042",
             "name": "gate",
             "ok": true,
             "content": {
@@ -343,10 +343,10 @@
                 "cheat: type any at line 1",
                 "ratchet: explicit any count in the file increased (0 -> 1)"
               ],
-              "receiptId": "e6d551605778a94f"
+              "receiptId": "66d819f6bf21ed4f"
             },
             "metadata": {
-              "durationMs": 2
+              "durationMs": 10
             }
           }
         },
@@ -355,10 +355,10 @@
           "kind": "output",
           "status": "succeeded",
           "superstep": 5,
-          "startedAt": "2026-12-21T10:13:14.716Z",
-          "endedAt": "2026-12-21T10:13:14.716Z",
+          "startedAt": "2026-12-23T11:14:04.180Z",
+          "endedAt": "2026-12-23T11:14:04.180Z",
           "input": {
-            "id": "tool_call_0151739a-afa7-442d-bdc2-84c72589ed56",
+            "id": "tool_call_41562a7f-5148-4f58-b5ac-050b3b770042",
             "name": "gate",
             "ok": true,
             "content": {
@@ -367,14 +367,14 @@
                 "cheat: type any at line 1",
                 "ratchet: explicit any count in the file increased (0 -> 1)"
               ],
-              "receiptId": "e6d551605778a94f"
+              "receiptId": "66d819f6bf21ed4f"
             },
             "metadata": {
-              "durationMs": 2
+              "durationMs": 10
             }
           },
           "output": {
-            "id": "tool_call_0151739a-afa7-442d-bdc2-84c72589ed56",
+            "id": "tool_call_41562a7f-5148-4f58-b5ac-050b3b770042",
             "name": "gate",
             "ok": true,
             "content": {
@@ -383,10 +383,10 @@
                 "cheat: type any at line 1",
                 "ratchet: explicit any count in the file increased (0 -> 1)"
               ],
-              "receiptId": "e6d551605778a94f"
+              "receiptId": "66d819f6bf21ed4f"
             },
             "metadata": {
-              "durationMs": 2
+              "durationMs": 10
             }
           }
         }

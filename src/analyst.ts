@@ -15,11 +15,17 @@ const MAX_ERROR_LINES = 40;
 const MAX_SOURCE_LINES = 80;
 const MAX_SOURCE_LINE_LENGTH = 200;
 
+export interface AnalystPromptHints {
+  memory?: string[];
+  sonarIssues?: string[];
+}
+
 export function buildAnalystPrompt(
   item: QueueItem,
   attempt: number,
   retryReasons: string[],
   source = "",
+  hints: AnalystPromptHints = {},
 ): string {
   const lines = [
     `ITEM: ${item.file}`,
@@ -31,6 +37,14 @@ export function buildAnalystPrompt(
     ...item.errorLines.slice(0, MAX_ERROR_LINES).map((line) => `- ${line}`),
   ];
   if (item.stageErrors > MAX_ERROR_LINES) lines.push(`- ... ${item.stageErrors - MAX_ERROR_LINES} more`);
+  if ((hints.memory?.length ?? 0) > 0) {
+    lines.push("OMEGA MEMORY (from earlier files in this run):");
+    lines.push(...(hints.memory ?? []).map((entry) => `- ${entry}`));
+  }
+  if ((hints.sonarIssues?.length ?? 0) > 0) {
+    lines.push("OPEN SONARQUBE ISSUES ON THIS FILE:");
+    lines.push(...(hints.sonarIssues ?? []).map((issue) => `- ${issue}`));
+  }
   if (retryReasons.length > 0) {
     lines.push("PREVIOUS ATTEMPT WAS REJECTED:");
     lines.push(...retryReasons.map((reason) => `- ${reason}`));

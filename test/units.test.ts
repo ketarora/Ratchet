@@ -77,11 +77,30 @@ import { buildQueue, fileImports, isWithin, listProjectFiles, riskSignalsFor, ta
 import {
   describeFailedConditions,
   fetchJson,
+  sonarFileIssues,
+  sonarLatestPrAnalysis,
   sonarProjectStatus,
   sonarPullRequestIssues,
   waitForPullRequestGate,
   type HttpJson,
 } from "../src/sonar";
+import {
+  buildComicPanels,
+  buildDossierNodes,
+  buildVoiceScript,
+  renderInteractiveDossierSections,
+} from "../src/dossier";
+import {
+  createRunMemoryStore,
+  extractExportedSignatures,
+  installRunTraceSink,
+  readMemorySummary,
+  readTraceSummary,
+  recallContextHints,
+  rememberAcceptedChange,
+  rememberLesson,
+  traced,
+} from "../src/memory";
 import { isStageErrorCode, parseTscOutput, runTargetTsc, summarizeTsc } from "../src/tsc";
 import { buildTypistPrompt, runFixtureTypist, runTirionTypist, tirionArgs } from "../src/typist";
 import type { AttemptMetrics, QueueItem, RunMeta, RunState } from "../src/types";
@@ -405,6 +424,14 @@ describe("commands, heartbeat and config", () => {
     expect(missing.error).toBeDefined();
     const slow = await runProcess(process.execPath, ["-e", "setTimeout(() => {}, 5000)"], { cwd: ROOT, timeoutMs: 100 });
     expect(slow.timedOut).toBe(true);
+    if (process.platform === "win32") {
+      const binDir = tempDir("ratchet-cmd-");
+      const cmdPath = join(binDir, "echo-arg.cmd");
+      writeFileSync(cmdPath, "@echo off\r\necho %~1\r\n");
+      const cmdRes = await runProcess(cmdPath, ["hello world"], { cwd: ROOT });
+      expect(cmdRes.exitCode).toBe(0);
+      expect(cmdRes.stdout.trim()).toBe("hello world");
+    }
   });
 
   it("parses heartbeats and finds uncovered gaps", () => {
@@ -434,9 +461,10 @@ describe("commands, heartbeat and config", () => {
     expect(parseArgs([]).command).toBe("help");
 
     const dir = tempDir();
-    writeFileSync(join(dir, ".env"), '# comment\nRATCHET_TEST_X="hello"\nQUOTED=\'v\'\nEMPTY=\nIGNORED\n');
+    writeFileSync(join(dir, ".env"), '\uFEFF# comment\nRATCHET_BOM="ok"\nRATCHET_TEST_X="hello"\nQUOTED=\'v\'\nEMPTY=\nIGNORED\n');
     const env: NodeJS.ProcessEnv = { RATCHET_TEST_X: "keep" };
     loadDotEnvFile(dir, env);
+    expect(env.RATCHET_BOM).toBe("ok");
     expect(env.RATCHET_TEST_X).toBe("keep");
     expect(env.QUOTED).toBe("v");
     expect(env.EMPTY).toBeUndefined();
@@ -569,6 +597,16 @@ describe("mapper", () => {
     expect(isWithin(FIXTURE, "src/money.ts")).toBe(true);
     expect(isWithin(FIXTURE, "../escape.ts")).toBe(false);
     expect(() => listProjectFiles(FIXTURE, "missing-tsconfig.json")).toThrow("Cannot read");
+
+    const orderRepo = tempDir("ratchet-order-");
+    mkdirSync(join(orderRepo, "src"), { recursive: true });
+    mkdirSync(join(orderRepo, "test"), { recursive: true });
+    writeFileSync(join(orderRepo, "tsconfig.json"), JSON.stringify({ compilerOptions: { noEmit: true }, include: ["src/**/*.ts", "test/**/*.ts"] }));
+    writeFileSync(join(orderRepo, "src", "prod.ts"), "export function p(x) { return x; }\n");
+    writeFileSync(join(orderRepo, "test", "unit.spec.ts"), "export function t(a, b, c) { return [a, b, c]; }\n");
+    const orderSummary = runTargetTsc(orderRepo, { flag: true });
+    const ordered = buildQueue(orderRepo, orderSummary, "tsconfig.json");
+    expect(ordered.items.map((item) => item.file)).toEqual(["src/prod.ts", "test/unit.spec.ts"]);
   });
 });
 
@@ -585,7 +623,12 @@ describe("analyst", () => {
   };
 
   it("builds prompts and scripted decisions", () => {
-    const prompt = buildAnalystPrompt(item, 2, ["cheat: as any at line 4"], "export function f(x) {\n  return x;\n}\n");
+    const prompt = buildAnalystPrompt(item, 2, ["cheat: as any at line 4"], "export function f(x) {\n  return x;\n}\n", {
+      memory: ["[semantic] src/dep.ts: export interface Dep { id: string }"],
+      sonarIssues: ["typescript:S123 L2: Keep clean"],
+    });
+    expect(prompt).toContain("OMEGA MEMORY (from earlier files in this run):");
+    expect(prompt).toContain("OPEN SONARQUBE ISSUES ON THIS FILE:");
     expect(prompt).toContain("FILE CONTENT (first 4 of 4 lines");
     expect(prompt).toContain("   1| export function f(x) {");
     expect(buildAnalystPrompt(item, 1, [])).not.toContain("FILE CONTENT");
@@ -658,8 +701,18 @@ describe("typist", () => {
     expect(prompt).toContain("Add number types");
     expect(prompt).toContain("Forbidden in your change");
     expect(prompt).not.toContain("previous attempt was REJECTED");
-    const retry = buildTypistPrompt({ item, worktree: "/repo", analysis, attempt: 2, retryReasons: ["cheat: type any at line 1"] });
+    const retry = buildTypistPrompt({
+      item,
+      worktree: "/repo",
+      analysis,
+      attempt: 2,
+      retryReasons: ["cheat: type any at line 1"],
+      memoryHints: ["[semantic] src/dep.ts: export type Money = number"],
+      sonarHints: ["typescript:S4323 L1: Use a type alias"],
+    });
     expect(retry).toContain("previous attempt was REJECTED");
+    expect(retry).toContain("Project context from Omega Memory");
+    expect(retry).toContain("Existing SonarQube issues on this file");
     expect(tirionArgs("/w", "/p.md", ["--model", "x"])).toEqual([
       "--cd",
       "/w",
@@ -858,6 +911,44 @@ describe("sonar", () => {
       sleep: async () => {},
     });
     expect(unreachable.status).toBe("UNREACHABLE");
+
+    // Stale previousAnalysisKey guard: waits past old cached OK until a new analysis key arrives.
+    let stalePolls = 0;
+    let staleClock = 0;
+    const staleHttp: HttpJson = async (url) => {
+      if (url.includes("/api/project_analyses/search")) {
+        stalePolls += 1;
+        return {
+          status: 200,
+          data: { analyses: [{ key: stalePolls < 3 ? "A1" : "A2", date: "2026-12-22T00:00:00Z", revision: "sha2" }] },
+        };
+      }
+      if (url.includes("/api/qualitygates/project_status")) {
+        return { status: 200, data: { projectStatus: { status: "OK", conditions: [] } } };
+      }
+      return { status: 200, data: { issues: [{ rule: "ts:S1", message: "Note", component: "p:src/a.ts", line: 2, severity: "MINOR" }] } };
+    };
+    const stalePolled: string[] = [];
+    const freshGate = await waitForPullRequestGate({
+      hostUrl: "https://x",
+      token: "t",
+      projectKey: "p",
+      pullRequest: 5,
+      previousAnalysisKey: "A1",
+      timeoutMs: 1000,
+      pollMs: 50,
+      http: staleHttp,
+      sleep: async () => { staleClock += 50; },
+      now: () => staleClock,
+      onPoll: (s) => stalePolled.push(s),
+    });
+    expect(freshGate.status).toBe("OK");
+    expect(freshGate.analysisKey).toBe("A2");
+    expect(freshGate.polls).toBe(3);
+    expect(stalePolled).toEqual(["NONE", "NONE", "OK"]);
+    expect((await sonarLatestPrAnalysis({ hostUrl: "https://x", token: "t", projectKey: "p", pullRequest: 5 }, staleHttp)).key).toBe("A2");
+    expect(await sonarFileIssues({ hostUrl: "https://x", token: "t", projectKey: "p", file: "src/a.ts" }, staleHttp)).toHaveLength(1);
+    expect(await sonarFileIssues({ hostUrl: "https://x", token: "", projectKey: "p", file: "src/a.ts" }, staleHttp)).toEqual([]);
   });
 
   it("fetches JSON through fetch", async () => {
@@ -1008,3 +1099,121 @@ describe("git", () => {
 function completedCount(repo: string, ref: string): number {
   return Number(git(repo, ["rev-list", "--count", `${ref}..HEAD`]).stdout.trim());
 }
+
+describe("omega memory, sdk tracing and interactive dossier", () => {
+  it("extracts signatures, persists Omega Memory, records SDK traces and builds the dossier", async () => {
+    const dir = tempDir("ratchet-omega-mem-");
+    const sigs = extractExportedSignatures(
+      "export interface Config {\n  port: number;\n}\nexport function boot(c: Config): void {\n  console.log(c);\n}\nconst internal = 1;\n",
+      "src/boot.ts",
+    );
+    expect(sigs).toEqual(["export interface Config", "export function boot(c: Config): void"]);
+    expect(extractExportedSignatures("", "empty.ts")).toEqual([]);
+
+    const store = createRunMemoryStore(dir);
+    await rememberAcceptedChange(store, "run-1", "src/boot.ts", sigs, 4, 0);
+    await rememberLesson(store, "run-1", "src/bad.ts", "REJECT", ["cheat: as any at line 2"]);
+    const recalled = await recallContextHints(store, "run-1", {
+      id: "src/app.ts",
+      file: "src/app.ts",
+      stageErrors: 2,
+      depth: 1,
+      imports: ["src/boot.ts"],
+      errorLines: [],
+      riskSignals: [],
+      isTestFile: false,
+    });
+    expect(recalled.some((line) => line.includes("src/boot.ts"))).toBe(true);
+    const summary = await readMemorySummary(dir);
+    expect(summary.total).toBe(2);
+    expect(summary.semantic).toBe(1);
+    expect(summary.episodic).toBe(1);
+    expect(existsSync(join(dir, "omega-memory.json.key"))).toBe(false);
+
+    const stopSink = installRunTraceSink(dir);
+    try {
+      const val = await traced(async () => 7, { name: "demo.span", kind: "tool" })();
+      expect(val).toBe(7);
+    } finally {
+      stopSink();
+    }
+    const traces = readTraceSummary(dir);
+    expect(traces.spanCount).toBeGreaterThanOrEqual(1);
+
+    const view = {
+      real: true,
+      targetLabel: "swagger",
+      stage: "noImplicitAny",
+      startedAt: "2026-12-22T18:00:00Z",
+      durationMs: 21_600_000,
+      queued: 5,
+      accepted: 2,
+      flagged: 1,
+      needsHuman: 1,
+      heldSonar: 1,
+      pending: 0,
+      initialStageErrors: 223,
+      finalStageErrors: 180,
+      closedErrors: 43,
+      tirionCalls: 8,
+      attempts: 7,
+      resumes: 1,
+      cheatCount: 2,
+      topCheatComment: "Two lies stacked do not make a truth.",
+      prUrl: "https://github.com/ketarora/swagger/pull/1",
+      stopReason: "queue_exhausted",
+      analystModel: "openai:gpt-4o-mini",
+      receivedSonarOk: true,
+      tirionBin: "tirion",
+      receiptCount: 2,
+      cheats: [{ file: "src/bad.ts", attempt: 1, pattern: "as any", line: 2, text: "x as any", comment: "Two lies stacked do not make a truth." }],
+      incidents: ["resumed src/boot.ts"],
+      needsYou: [{ kind: "pr" as const, text: "Review PR #1" }],
+      acceptedProofs: [{ file: "src/boot.ts", before: 4, after: 0, emitIdentical: true, receiptId: "abc123", gate: "OK" }],
+      heartbeats: [{ ts: "2026-12-22T18:00:00Z", ms: Date.parse("2026-12-22T18:00:00Z"), text: "alive" }],
+      heartbeatGaps: [],
+      resumeTimesMs: [Date.parse("2026-12-22T20:00:00Z")],
+      byFile: [{ file: "src/boot.ts", status: "DONE", errorsBefore: 4, errorsAfter: 0 }],
+    };
+    const voice = buildVoiceScript(view, summary);
+    expect(voice).toContain("Real night shift complete");
+    expect(voice).toContain("1 crash resume");
+    expect(voice).toContain("Omega Memory recorded 1 type signatures");
+    const panels = buildComicPanels(view, summary);
+    expect(panels).toHaveLength(4);
+    expect(panels[1]?.badge).toContain("CRASH SURVIVED");
+    const cheatPanels = buildComicPanels({ ...view, resumes: 0 }, summary);
+    expect(cheatPanels[1]?.badge).toContain("NIGHT COURT");
+    const cleanPanels = buildComicPanels({ ...view, resumes: 0, cheatCount: 0 }, summary);
+    expect(cleanPanels[1]?.badge).toContain("NIGHT WATCH");
+
+    const statusByFile = new Map<string, string>([["src/boot.ts", "DONE"]]);
+    const nodes = buildDossierNodes(
+      [
+        {
+          id: "src/boot.ts",
+          file: "src/boot.ts",
+          stageErrors: 4,
+          depth: 0,
+          imports: [],
+          errorLines: [],
+          riskSignals: [],
+          isTestFile: false,
+        },
+      ],
+      statusByFile,
+      [],
+    );
+    const rendered = renderInteractiveDossierSections(view, nodes, summary, traces);
+    expect(rendered.body).toContain("Play Voice Briefing");
+    expect(rendered.body).toContain("Depth 0 (Leaves)");
+    expect(rendered.body).toContain("Night Shift Chronicle");
+    expect(rendered.body).toContain("theme-toggle");
+    expect(rendered.body).toContain("dag-search");
+    expect(rendered.body).toContain("gauge-svg");
+    expect(rendered.body).toContain("hb-svg");
+    expect(rendered.body).toContain("cheat-card");
+    expect(rendered.script).toContain("speechSynthesis");
+    expect(rendered.script).toContain("drawEdges");
+  });
+});

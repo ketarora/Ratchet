@@ -15,7 +15,6 @@ import { git } from "./git";
 import { readMeta } from "./ledger";
 import { formatPreflight, runPreflight } from "./preflight";
 import { writeReports } from "./reporter";
-import { runNightShift } from "./runner";
 
 const HELP = `Ratchet — an overnight strictness ratchet for TypeScript
 
@@ -38,6 +37,7 @@ function setupFixtureRepo(work: string, source: string, fresh: boolean): void {
   if (fresh && existsSync(work)) rmSync(work, { recursive: true, force: true });
   cpSync(source, work, { recursive: true });
   git(work, ["init", "-q", "-b", "main"]);
+  git(work, ["config", "core.autocrlf", "false"]);
   git(work, ["config", "user.name", "Ratchet Fixture"]);
   git(work, ["config", "user.email", "fixture@ratchet.local"]);
   git(work, ["add", "-A"]);
@@ -65,6 +65,7 @@ async function commandDemoFixture(flags: Record<string, string | boolean>): Prom
   } else {
     process.stdout.write(`FIXTURE/DEMO resume: ${runDir} (unfinished run found; use --fresh to restart)\n`);
   }
+  const { runNightShift } = await import("./runner");
   const options = runOptionsFromEnv({ flags, env: { ...process.env, RATCHET_TARGET: work }, mode: "fixture" });
   const summary = await runNightShift({
     ...options,
@@ -95,6 +96,7 @@ async function main(): Promise<void> {
   loadDotEnvFile(process.cwd());
   const { command, flags } = parseArgs(process.argv.slice(2));
   if (command === "run") {
+    const { runNightShift } = await import("./runner");
     const options = runOptionsFromEnv({ flags, env: process.env, mode: "real" });
     if (!options.sonar.enabled) {
       process.stdout.write("WARNING: SonarQube gate is disabled (--no-sonar-gate or SONAR_TOKEN unset). Receipts will say so.\n");

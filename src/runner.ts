@@ -24,7 +24,17 @@ import {
   writeState,
 } from "./ledger";
 import { buildQueue } from "./mapper";
+import {
+  createRunMemoryStore,
+  extractExportedSignatures,
+  installRunTraceSink,
+  recallContextHints,
+  rememberAcceptedChange,
+  rememberLesson,
+  traced,
+} from "./memory";
 import { buildPullRequestBody, writeReports } from "./reporter";
+import { sonarFileIssues } from "./sonar";
 import { runTargetTsc } from "./tsc";
 import type {
   AttemptMetrics,
@@ -279,6 +289,9 @@ export async function runNightShift(options: RunOptions): Promise<RunSummary> {
     state = initial.state;
   }
 
+  const memoryStore = createRunMemoryStore(runDir);
+  const stopTraceSink = installRunTraceSink(runDir);
+
   let stopReason = "queue_exhausted";
   let currentItem = "idle";
   const startedAtMs = Date.parse(meta.startedAt);
@@ -346,9 +359,25 @@ export async function runNightShift(options: RunOptions): Promise<RunSummary> {
         }
 
         const retryReasons = readJson<string[]>(join(dir, "reasons.json")) ?? [];
+        const memoryHints = await recallContextHints(memoryStore, meta.runId, item);
+        const sonarHints = options.sonar.enabled
+          ? (
+              await sonarFileIssues({
+                hostUrl: options.sonar.hostUrl,
+                token: options.sonar.token,
+                projectKey: options.sonar.projectKey,
+                file: item.file,
+              })
+            )
+              .slice(0, 5)
+              .map((issue) => `${issue.rule} L${issue.line}: ${truncate(issue.message, 120)}`)
+          : [];
         const analystPrompt =
           existingInput?.analystPrompt ??
-          buildAnalystPrompt(item, attempt, retryReasons, readFileAt(options.targetDir, base, item.file));
+          buildAnalystPrompt(item, attempt, retryReasons, readFileAt(options.targetDir, base, item.file), {
+            memory: memoryHints,
+            sonarIssues: sonarHints,
+          });
         const input: AttemptInput = existingInput ?? {
           itemId: item.id,
           attempt,
@@ -409,16 +438,22 @@ export async function runNightShift(options: RunOptions): Promise<RunSummary> {
           githubToken: options.githubToken,
           ...(options.fixture !== undefined ? { fixture: options.fixture } : {}),
           modelSource: isLiveAnalystConfigured() ? "live" : "scripted",
+          memoryHints,
+          sonarHints,
           buildPrBody: () => buildPullRequestBody(runDir),
           log: emit,
         };
         const pipeline = createAttemptPipeline(context);
         let outcome: AttemptOutcome;
         try {
-          outcome =
-            resumePosition !== null && checkpoint !== null
-              ? await pipeline.resume(input, checkpoint)
-              : await pipeline.run(input);
+          const runPipeline = traced(
+            async (): Promise<AttemptOutcome> =>
+              resumePosition !== null && checkpoint !== null
+                ? pipeline.resume(input, checkpoint)
+                : pipeline.run(input),
+            { name: "ratchet.attempt", kind: "chain", metadata: { file: item.file, attempt } },
+          );
+          outcome = await runPipeline();
         } catch (error) {
           const message = error instanceof Error ? error.message : String(error);
           emit(`workflow_error ${item.file} attempt=${attempt}: ${truncate(message, 300)}`);
@@ -437,6 +472,16 @@ export async function runNightShift(options: RunOptions): Promise<RunSummary> {
             writeState(runDir, currentState);
             state = currentState;
           }
+          const acceptedText = readText(join(options.targetDir, item.file)) ?? "";
+          const signatures = extractExportedSignatures(acceptedText, item.file);
+          await rememberAcceptedChange(
+            memoryStore,
+            meta.runId,
+            item.file,
+            signatures,
+            receipt?.tsc.fileBefore ?? item.stageErrors,
+            receipt?.tsc.fileAfter ?? 0,
+          );
           appendEvent(runDir, {
             runId: meta.runId,
             itemId: item.id,
@@ -457,6 +502,7 @@ export async function runNightShift(options: RunOptions): Promise<RunSummary> {
         }
         if (outcome.outcome === "FLAGGED" || outcome.outcome === "NEEDS_HUMAN" || outcome.outcome === "HELD_SONAR") {
           resetHard(options.targetDir, base);
+          await rememberLesson(memoryStore, meta.runId, item.file, outcome.outcome, outcome.reasons);
           const status =
             outcome.outcome === "FLAGGED" ? "flagged" : outcome.outcome === "NEEDS_HUMAN" ? "needs_human" : "held_sonar";
           appendEvent(runDir, {
@@ -475,6 +521,7 @@ export async function runNightShift(options: RunOptions): Promise<RunSummary> {
           break;
         }
         resetHard(options.targetDir, base);
+        await rememberLesson(memoryStore, meta.runId, item.file, "REJECT", outcome.reasons);
         const reasonText = outcome.reasons.join("; ") || "rejected";
         appendEvent(runDir, {
           runId: meta.runId,
@@ -500,12 +547,14 @@ export async function runNightShift(options: RunOptions): Promise<RunSummary> {
           break;
         }
         writeJson(join(attemptDir(runDir, item.id, attempt + 1), "reasons.json"), outcome.reasons.slice(0, 12));
+        appendHeartbeat(runDir, currentItem);
       }
       appendHeartbeat(runDir, currentItem);
       if (stopReason !== "queue_exhausted") break;
     }
   } finally {
     clearInterval(heartbeat);
+    stopTraceSink();
   }
 
   const finalTsc = runTargetTsc(options.targetDir, { flag: true, tsconfig: meta.tsconfig });

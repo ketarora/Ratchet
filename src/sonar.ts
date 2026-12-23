@@ -158,6 +158,7 @@ export async function sonarPullRequestIssues(
 export interface WaitForGateArgs extends SonarProjectArgs {
   timeoutMs: number;
   pollMs: number;
+  previousAnalysisKey?: string;
   http?: HttpJson;
   sleep?: (ms: number) => Promise<void>;
   now?: () => number;
@@ -169,25 +170,121 @@ export interface WaitForGateResult {
   conditions: SonarCondition[];
   elapsedMs: number;
   polls: number;
+  analysisKey?: string;
+}
+
+export interface SonarAnalysis {
+  available: boolean;
+  key?: string;
+  date?: string;
+  revision?: string;
+}
+
+/** Read the latest SonarQube Cloud analysis metadata for a pull request (to avoid stale OK reads). */
+export async function sonarLatestPrAnalysis(
+  args: SonarProjectArgs,
+  http: HttpJson = fetchJson,
+): Promise<SonarAnalysis> {
+  if (args.pullRequest === undefined) return { available: false };
+  const url = buildUrl(args.hostUrl, "/api/project_analyses/search", {
+    project: args.projectKey,
+    pullRequest: String(args.pullRequest),
+    ps: "1",
+  });
+  try {
+    const response = await http(url, {
+      method: "GET",
+      headers: { Authorization: `Bearer ${args.token}`, Accept: "application/json" },
+    });
+    if (response.status < 200 || response.status >= 300) return { available: false };
+    const analyses = asRecord(response.data).analyses;
+    if (!Array.isArray(analyses)) return { available: false };
+    const latest = asRecord(analyses[0]);
+    const key = asString(latest.key);
+    const date = asString(latest.date);
+    const revision = asString(latest.revision);
+    return {
+      available: true,
+      ...(key !== undefined ? { key } : {}),
+      ...(date !== undefined ? { date } : {}),
+      ...(revision !== undefined ? { revision } : {}),
+    };
+  } catch {
+    return { available: false };
+  }
+}
+
+/** Open issues already recorded by SonarQube on a specific file (used as context hints). */
+export async function sonarFileIssues(
+  args: SonarProjectArgs & { file: string },
+  http: HttpJson = fetchJson,
+): Promise<SonarIssue[]> {
+  if (args.token === "" || args.projectKey === "") return [];
+  const url = buildUrl(args.hostUrl, "/api/issues/search", {
+    componentKeys: `${args.projectKey}:${args.file}`,
+    resolved: "false",
+    ps: "10",
+  });
+  try {
+    const response = await http(url, {
+      method: "GET",
+      headers: { Authorization: `Bearer ${args.token}`, Accept: "application/json" },
+    });
+    if (response.status < 200 || response.status >= 300) return [];
+    const issues = asRecord(response.data).issues;
+    if (!Array.isArray(issues)) return [];
+    return issues.map((entry) => {
+      const item = asRecord(entry);
+      return {
+        rule: asString(item.rule) ?? "unknown",
+        message: asString(item.message) ?? "",
+        component: asString(item.component) ?? args.projectKey,
+        line: typeof item.line === "number" ? item.line : 0,
+        severity: asString(item.severity) ?? "INFO",
+      };
+    });
+  } catch {
+    return [];
+  }
 }
 
 const realSleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** Poll the pull-request gate until it is decided (OK/ERROR/WARN) or the timeout passes. */
+/** Poll the pull-request gate until a fresh analysis decides (OK/ERROR/WARN) or the timeout passes. */
 export async function waitForPullRequestGate(args: WaitForGateArgs): Promise<WaitForGateResult> {
   const http = args.http ?? fetchJson;
   const sleep = args.sleep ?? realSleep;
   const now = args.now ?? ((): number => Date.now());
   const startedAt = now();
   let polls = 0;
+  let sawPending = false;
   let last: GateStatus = { status: "NONE", conditions: [] };
   for (;;) {
     polls += 1;
     last = await sonarProjectStatus(args, http);
-    args.onPoll?.(last.status);
+    const shouldCheckAnalysis =
+      args.pullRequest !== undefined &&
+      (args.previousAnalysisKey !== undefined ||
+        last.status === "OK" ||
+        last.status === "ERROR" ||
+        last.status === "WARN");
+    const analysis = shouldCheckAnalysis ? await sonarLatestPrAnalysis(args, http) : { available: false };
+    const isStalePrevious =
+      args.previousAnalysisKey !== undefined &&
+      analysis.available &&
+      analysis.key === args.previousAnalysisKey &&
+      !sawPending;
+    if (last.status === "NONE") sawPending = true;
+    const effectiveStatus: SonarStatus = isStalePrevious ? "NONE" : last.status;
+    args.onPoll?.(effectiveStatus);
     const elapsedMs = now() - startedAt;
-    if (last.status === "OK" || last.status === "ERROR" || last.status === "WARN") {
-      return { ...last, elapsedMs, polls };
+    if (effectiveStatus === "OK" || effectiveStatus === "ERROR" || effectiveStatus === "WARN") {
+      return {
+        ...last,
+        elapsedMs,
+        polls,
+        ...(analysis.key !== undefined ? { analysisKey: analysis.key } : {}),
+      };
     }
     if (elapsedMs >= args.timeoutMs) {
       return {
