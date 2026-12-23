@@ -1,0 +1,7 @@
+{
+  "outcome": "REJECT",
+  "reasons": [
+    "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
+  ],
+  "receiptId": "c224d959e7cbdd3d"
+}

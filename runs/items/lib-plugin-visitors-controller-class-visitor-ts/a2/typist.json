@@ -1,0 +1,10 @@
+{
+  "provider": "tirion",
+  "exitCode": 1,
+  "durationMs": 2046,
+  "changed": false,
+  "timedOut": false,
+  "note": "tirion exited 1",
+  "stdoutLog": "runs\\tirion\\lib-plugin-visitors-controller-class-visitor-ts-a2.stdout.log",
+  "stderrLog": "runs\\tirion\\lib-plugin-visitors-controller-class-visitor-ts-a2.stderr.log"
+}

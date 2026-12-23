@@ -1,0 +1,363 @@
+{
+  "workflowRunId": "workflow_run_01f7edc4-ce2d-4ab7-9e1a-810197a3ff21",
+  "checkpoint": {
+    "id": "workflow_checkpoint_ae2086e4-a751-4ded-9c90-00a48891878c",
+    "phase": "finished",
+    "superstep": 5,
+    "createdAt": "2026-12-23T12:03:04.448Z",
+    "completedNodeIds": [
+      "input",
+      "analyst",
+      "typist",
+      "court",
+      "gate",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "analyst",
+      "typist",
+      "court",
+      "gate",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-analyst",
+      "analyst-typist",
+      "typist-court",
+      "court-gate",
+      "gate-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "itemId": "lib/plugin/utils/plugin-utils.ts",
+        "attempt": 3,
+        "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+        "analystPrompt": "ITEM: lib/plugin/utils/plugin-utils.ts\nATTEMPT: 3\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (3):\n- L679: TS7034 Variable 'parentType' implicitly has type 'any' in some locations where its type cannot be determined.\n- L696: TS7005 Variable 'parentType' implicitly has an 'any' type.\n- L696: TS7005 Variable 'parentType' implicitly has an 'any' type.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/plugin/utils/plugin-utils.ts [REJECT]: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/utils/reverse-object-keys.util.ts [REJECT]: ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/extra/swagger-shim.ts [REJECT]: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\nPREVIOUS ATTEMPT WAS REJECTED:\n- ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\nFILE CONTENT (first 80 of 982 lines; line numbers on the left):\n   1| import head from 'es-toolkit/compat/head';\n   2| import { readFileSync, statSync } from 'node:fs';\n   3| import { createRequire } from 'node:module';\n   4| import { isAbsolute, posix } from 'path';\n   5| import * as ts from 'typescript';\n   6| import { PluginOptions } from '../merge-options.js';\n   7| import {\n   8|   getDecoratorName,\n   9|   getText,\n  10|   getTypeArguments,\n  11|   hasFlag,\n  12|   isArray,\n  13|   isBigInt,\n  14|   isBoolean,\n  15|   isEnum,\n  16|   isInterface,\n  17|   isNumber,\n  18|   isString,\n  19|   isStringLiteral,\n  20|   isStringMapping,\n  21|   isTuple\n  22| } from './ast-utils.js';\n  23| \n  24| // The plugin is emitted as ESM, where the CommonJS `require` is not in scope.\n  25| const moduleRequire = createRequire(import.meta.url);\n  26| \n  27| export function getDecoratorOrUndefinedByNames(\n  28|   names: string[],\n  29|   decorators: readonly ts.Decorator[],\n  30|   factory: ts.NodeFactory\n  31| ): ts.Decorator | undefined {\n  32|   return (decorators || factory.createNodeArray()).find((item) => {\n  33|     try {\n  34|       const decoratorName = getDecoratorName(item);\n  35|       return names.includes(decoratorName);\n  36|     } catch {\n  37|       return false;\n  38|     }\n  39|   });\n  40| }\n  41| \n  42| const TEMPORAL_TYPE_NAMES = new Set([\n  43|   'Temporal.Instant',\n  44|   'Temporal.ZonedDateTime',\n  45|   'Temporal.PlainDate',\n  46|   'Temporal.PlainDateTime',\n  47|   'Temporal.PlainTime',\n  48|   'Temporal.PlainYearMonth',\n  49|   'Temporal.PlainMonthDay',\n  50|   'Temporal.Duration'\n  51| ]);\n  52| \n  53| function getTemporalTypeName(\n  54|   type: ts.Type,\n  55|   typeChecker: ts.TypeChecker\n  56| ): string | undefined {\n  57|   const typeName = getQualifiedTypeName(type, typeChecker);\n  58|   if (TEMPORAL_TYPE_NAMES.has(typeName)) {\n  59|     return typeName;\n  60|   } else {\n  61|     return undefined;\n  62|   }\n  63| }\n  64| \n  65| function getQualifiedTypeName(\n  66|   type: ts.Type,\n  67|   typeChecker: ts.TypeChecker\n  68| ): string {\n  69|   if (type.symbol) {\n  70|     // Types from a module's `declare global` block, as in temporal-spec, get a `global.` prefix.\n  71|     return typeChecker\n  72|       .getFullyQualifiedName(type.symbol)\n  73|       .replace(/^global\\./, '');\n  74|   } else {\n  75|     return getText(type, typeChecker);\n  76|   }\n  77| }\n  78| \n  79| export function getTypeReferenceAsString(\n  80|   type: ts.Type,\n... 902 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+      },
+      "nodes": {
+        "input": {
+          "itemId": "lib/plugin/utils/plugin-utils.ts",
+          "attempt": 3,
+          "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+          "analystPrompt": "ITEM: lib/plugin/utils/plugin-utils.ts\nATTEMPT: 3\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (3):\n- L679: TS7034 Variable 'parentType' implicitly has type 'any' in some locations where its type cannot be determined.\n- L696: TS7005 Variable 'parentType' implicitly has an 'any' type.\n- L696: TS7005 Variable 'parentType' implicitly has an 'any' type.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/plugin/utils/plugin-utils.ts [REJECT]: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/utils/reverse-object-keys.util.ts [REJECT]: ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/extra/swagger-shim.ts [REJECT]: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\nPREVIOUS ATTEMPT WAS REJECTED:\n- ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\nFILE CONTENT (first 80 of 982 lines; line numbers on the left):\n   1| import head from 'es-toolkit/compat/head';\n   2| import { readFileSync, statSync } from 'node:fs';\n   3| import { createRequire } from 'node:module';\n   4| import { isAbsolute, posix } from 'path';\n   5| import * as ts from 'typescript';\n   6| import { PluginOptions } from '../merge-options.js';\n   7| import {\n   8|   getDecoratorName,\n   9|   getText,\n  10|   getTypeArguments,\n  11|   hasFlag,\n  12|   isArray,\n  13|   isBigInt,\n  14|   isBoolean,\n  15|   isEnum,\n  16|   isInterface,\n  17|   isNumber,\n  18|   isString,\n  19|   isStringLiteral,\n  20|   isStringMapping,\n  21|   isTuple\n  22| } from './ast-utils.js';\n  23| \n  24| // The plugin is emitted as ESM, where the CommonJS `require` is not in scope.\n  25| const moduleRequire = createRequire(import.meta.url);\n  26| \n  27| export function getDecoratorOrUndefinedByNames(\n  28|   names: string[],\n  29|   decorators: readonly ts.Decorator[],\n  30|   factory: ts.NodeFactory\n  31| ): ts.Decorator | undefined {\n  32|   return (decorators || factory.createNodeArray()).find((item) => {\n  33|     try {\n  34|       const decoratorName = getDecoratorName(item);\n  35|       return names.includes(decoratorName);\n  36|     } catch {\n  37|       return false;\n  38|     }\n  39|   });\n  40| }\n  41| \n  42| const TEMPORAL_TYPE_NAMES = new Set([\n  43|   'Temporal.Instant',\n  44|   'Temporal.ZonedDateTime',\n  45|   'Temporal.PlainDate',\n  46|   'Temporal.PlainDateTime',\n  47|   'Temporal.PlainTime',\n  48|   'Temporal.PlainYearMonth',\n  49|   'Temporal.PlainMonthDay',\n  50|   'Temporal.Duration'\n  51| ]);\n  52| \n  53| function getTemporalTypeName(\n  54|   type: ts.Type,\n  55|   typeChecker: ts.TypeChecker\n  56| ): string | undefined {\n  57|   const typeName = getQualifiedTypeName(type, typeChecker);\n  58|   if (TEMPORAL_TYPE_NAMES.has(typeName)) {\n  59|     return typeName;\n  60|   } else {\n  61|     return undefined;\n  62|   }\n  63| }\n  64| \n  65| function getQualifiedTypeName(\n  66|   type: ts.Type,\n  67|   typeChecker: ts.TypeChecker\n  68| ): string {\n  69|   if (type.symbol) {\n  70|     // Types from a module's `declare global` block, as in temporal-spec, get a `global.` prefix.\n  71|     return typeChecker\n  72|       .getFullyQualifiedName(type.symbol)\n  73|       .replace(/^global\\./, '');\n  74|   } else {\n  75|     return getText(type, typeChecker);\n  76|   }\n  77| }\n  78| \n  79| export function getTypeReferenceAsString(\n  80|   type: ts.Type,\n... 902 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+        },
+        "analyst": {
+          "id": "run_ca2cd51c-a4c6-42e8-9056-227a1361d907",
+          "agentId": "ratchet-analyst",
+          "sessionId": "session_2a95fc32-560b-4033-b0e3-f312e5f3ff63",
+          "traceId": "trace_93ba5b0a-6ec2-4ce7-9977-4b3b64f87378",
+          "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L679: TS7034 Variable 'parentType' implicitly has type 'any' in some locations where its type cannot be determined.; L696: TS7005 Variable 'parentType' implicitly has an 'any' type.; L696: TS7005 Variable 'parentType' implicitly has an 'any' type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments. Last attempt was rejected: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3).\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "typist": {
+          "id": "tool_call_efa52d14-f6f3-4dac-892c-d61c222d8597",
+          "name": "typist",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "skipped": false,
+            "changed": false,
+            "provider": "tirion",
+            "durationMs": 1943,
+            "note": "tirion exited 1"
+          },
+          "metadata": {
+            "durationMs": 2083
+          }
+        },
+        "court": {
+          "id": "tool_call_82da5996-4da5-4c53-8cf0-2a8781719378",
+          "name": "court",
+          "ok": true,
+          "content": {
+            "verdict": "REJECT",
+            "reasons": [
+              "ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)"
+            ],
+            "cheat": [],
+            "receiptId": "5d6250e604cac9fe"
+          },
+          "metadata": {
+            "durationMs": 9578
+          }
+        },
+        "gate": {
+          "id": "tool_call_3692422a-14d0-44ff-bf97-cdaa6e7dfc6c",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "outcome": "REJECT",
+            "reasons": [
+              "ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)"
+            ],
+            "receiptId": "5d6250e604cac9fe"
+          },
+          "metadata": {
+            "durationMs": 20
+          }
+        },
+        "final": {
+          "id": "tool_call_3692422a-14d0-44ff-bf97-cdaa6e7dfc6c",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "outcome": "REJECT",
+            "reasons": [
+              "ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)"
+            ],
+            "receiptId": "5d6250e604cac9fe"
+          },
+          "metadata": {
+            "durationMs": 20
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-23T12:02:52.730Z",
+          "endedAt": "2026-12-23T12:02:52.730Z",
+          "input": {
+            "itemId": "lib/plugin/utils/plugin-utils.ts",
+            "attempt": 3,
+            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+            "analystPrompt": "ITEM: lib/plugin/utils/plugin-utils.ts\nATTEMPT: 3\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (3):\n- L679: TS7034 Variable 'parentType' implicitly has type 'any' in some locations where its type cannot be determined.\n- L696: TS7005 Variable 'parentType' implicitly has an 'any' type.\n- L696: TS7005 Variable 'parentType' implicitly has an 'any' type.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/plugin/utils/plugin-utils.ts [REJECT]: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/utils/reverse-object-keys.util.ts [REJECT]: ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/extra/swagger-shim.ts [REJECT]: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\nPREVIOUS ATTEMPT WAS REJECTED:\n- ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\nFILE CONTENT (first 80 of 982 lines; line numbers on the left):\n   1| import head from 'es-toolkit/compat/head';\n   2| import { readFileSync, statSync } from 'node:fs';\n   3| import { createRequire } from 'node:module';\n   4| import { isAbsolute, posix } from 'path';\n   5| import * as ts from 'typescript';\n   6| import { PluginOptions } from '../merge-options.js';\n   7| import {\n   8|   getDecoratorName,\n   9|   getText,\n  10|   getTypeArguments,\n  11|   hasFlag,\n  12|   isArray,\n  13|   isBigInt,\n  14|   isBoolean,\n  15|   isEnum,\n  16|   isInterface,\n  17|   isNumber,\n  18|   isString,\n  19|   isStringLiteral,\n  20|   isStringMapping,\n  21|   isTuple\n  22| } from './ast-utils.js';\n  23| \n  24| // The plugin is emitted as ESM, where the CommonJS `require` is not in scope.\n  25| const moduleRequire = createRequire(import.meta.url);\n  26| \n  27| export function getDecoratorOrUndefinedByNames(\n  28|   names: string[],\n  29|   decorators: readonly ts.Decorator[],\n  30|   factory: ts.NodeFactory\n  31| ): ts.Decorator | undefined {\n  32|   return (decorators || factory.createNodeArray()).find((item) => {\n  33|     try {\n  34|       const decoratorName = getDecoratorName(item);\n  35|       return names.includes(decoratorName);\n  36|     } catch {\n  37|       return false;\n  38|     }\n  39|   });\n  40| }\n  41| \n  42| const TEMPORAL_TYPE_NAMES = new Set([\n  43|   'Temporal.Instant',\n  44|   'Temporal.ZonedDateTime',\n  45|   'Temporal.PlainDate',\n  46|   'Temporal.PlainDateTime',\n  47|   'Temporal.PlainTime',\n  48|   'Temporal.PlainYearMonth',\n  49|   'Temporal.PlainMonthDay',\n  50|   'Temporal.Duration'\n  51| ]);\n  52| \n  53| function getTemporalTypeName(\n  54|   type: ts.Type,\n  55|   typeChecker: ts.TypeChecker\n  56| ): string | undefined {\n  57|   const typeName = getQualifiedTypeName(type, typeChecker);\n  58|   if (TEMPORAL_TYPE_NAMES.has(typeName)) {\n  59|     return typeName;\n  60|   } else {\n  61|     return undefined;\n  62|   }\n  63| }\n  64| \n  65| function getQualifiedTypeName(\n  66|   type: ts.Type,\n  67|   typeChecker: ts.TypeChecker\n  68| ): string {\n  69|   if (type.symbol) {\n  70|     // Types from a module's `declare global` block, as in temporal-spec, get a `global.` prefix.\n  71|     return typeChecker\n  72|       .getFullyQualifiedName(type.symbol)\n  73|       .replace(/^global\\./, '');\n  74|   } else {\n  75|     return getText(type, typeChecker);\n  76|   }\n  77| }\n  78| \n  79| export function getTypeReferenceAsString(\n  80|   type: ts.Type,\n... 902 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          },
+          "output": {
+            "itemId": "lib/plugin/utils/plugin-utils.ts",
+            "attempt": 3,
+            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+            "analystPrompt": "ITEM: lib/plugin/utils/plugin-utils.ts\nATTEMPT: 3\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (3):\n- L679: TS7034 Variable 'parentType' implicitly has type 'any' in some locations where its type cannot be determined.\n- L696: TS7005 Variable 'parentType' implicitly has an 'any' type.\n- L696: TS7005 Variable 'parentType' implicitly has an 'any' type.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/plugin/utils/plugin-utils.ts [REJECT]: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/utils/reverse-object-keys.util.ts [REJECT]: ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/extra/swagger-shim.ts [REJECT]: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\nPREVIOUS ATTEMPT WAS REJECTED:\n- ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\nFILE CONTENT (first 80 of 982 lines; line numbers on the left):\n   1| import head from 'es-toolkit/compat/head';\n   2| import { readFileSync, statSync } from 'node:fs';\n   3| import { createRequire } from 'node:module';\n   4| import { isAbsolute, posix } from 'path';\n   5| import * as ts from 'typescript';\n   6| import { PluginOptions } from '../merge-options.js';\n   7| import {\n   8|   getDecoratorName,\n   9|   getText,\n  10|   getTypeArguments,\n  11|   hasFlag,\n  12|   isArray,\n  13|   isBigInt,\n  14|   isBoolean,\n  15|   isEnum,\n  16|   isInterface,\n  17|   isNumber,\n  18|   isString,\n  19|   isStringLiteral,\n  20|   isStringMapping,\n  21|   isTuple\n  22| } from './ast-utils.js';\n  23| \n  24| // The plugin is emitted as ESM, where the CommonJS `require` is not in scope.\n  25| const moduleRequire = createRequire(import.meta.url);\n  26| \n  27| export function getDecoratorOrUndefinedByNames(\n  28|   names: string[],\n  29|   decorators: readonly ts.Decorator[],\n  30|   factory: ts.NodeFactory\n  31| ): ts.Decorator | undefined {\n  32|   return (decorators || factory.createNodeArray()).find((item) => {\n  33|     try {\n  34|       const decoratorName = getDecoratorName(item);\n  35|       return names.includes(decoratorName);\n  36|     } catch {\n  37|       return false;\n  38|     }\n  39|   });\n  40| }\n  41| \n  42| const TEMPORAL_TYPE_NAMES = new Set([\n  43|   'Temporal.Instant',\n  44|   'Temporal.ZonedDateTime',\n  45|   'Temporal.PlainDate',\n  46|   'Temporal.PlainDateTime',\n  47|   'Temporal.PlainTime',\n  48|   'Temporal.PlainYearMonth',\n  49|   'Temporal.PlainMonthDay',\n  50|   'Temporal.Duration'\n  51| ]);\n  52| \n  53| function getTemporalTypeName(\n  54|   type: ts.Type,\n  55|   typeChecker: ts.TypeChecker\n  56| ): string | undefined {\n  57|   const typeName = getQualifiedTypeName(type, typeChecker);\n  58|   if (TEMPORAL_TYPE_NAMES.has(typeName)) {\n  59|     return typeName;\n  60|   } else {\n  61|     return undefined;\n  62|   }\n  63| }\n  64| \n  65| function getQualifiedTypeName(\n  66|   type: ts.Type,\n  67|   typeChecker: ts.TypeChecker\n  68| ): string {\n  69|   if (type.symbol) {\n  70|     // Types from a module's `declare global` block, as in temporal-spec, get a `global.` prefix.\n  71|     return typeChecker\n  72|       .getFullyQualifiedName(type.symbol)\n  73|       .replace(/^global\\./, '');\n  74|   } else {\n  75|     return getText(type, typeChecker);\n  76|   }\n  77| }\n  78| \n  79| export function getTypeReferenceAsString(\n  80|   type: ts.Type,\n... 902 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          }
+        },
+        {
+          "nodeId": "analyst",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-23T12:02:52.733Z",
+          "endedAt": "2026-12-23T12:02:52.740Z",
+          "input": "ITEM: lib/plugin/utils/plugin-utils.ts\nATTEMPT: 3\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (3):\n- L679: TS7034 Variable 'parentType' implicitly has type 'any' in some locations where its type cannot be determined.\n- L696: TS7005 Variable 'parentType' implicitly has an 'any' type.\n- L696: TS7005 Variable 'parentType' implicitly has an 'any' type.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/plugin/utils/plugin-utils.ts [REJECT]: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/utils/reverse-object-keys.util.ts [REJECT]: ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/extra/swagger-shim.ts [REJECT]: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\nPREVIOUS ATTEMPT WAS REJECTED:\n- ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\nFILE CONTENT (first 80 of 982 lines; line numbers on the left):\n   1| import head from 'es-toolkit/compat/head';\n   2| import { readFileSync, statSync } from 'node:fs';\n   3| import { createRequire } from 'node:module';\n   4| import { isAbsolute, posix } from 'path';\n   5| import * as ts from 'typescript';\n   6| import { PluginOptions } from '../merge-options.js';\n   7| import {\n   8|   getDecoratorName,\n   9|   getText,\n  10|   getTypeArguments,\n  11|   hasFlag,\n  12|   isArray,\n  13|   isBigInt,\n  14|   isBoolean,\n  15|   isEnum,\n  16|   isInterface,\n  17|   isNumber,\n  18|   isString,\n  19|   isStringLiteral,\n  20|   isStringMapping,\n  21|   isTuple\n  22| } from './ast-utils.js';\n  23| \n  24| // The plugin is emitted as ESM, where the CommonJS `require` is not in scope.\n  25| const moduleRequire = createRequire(import.meta.url);\n  26| \n  27| export function getDecoratorOrUndefinedByNames(\n  28|   names: string[],\n  29|   decorators: readonly ts.Decorator[],\n  30|   factory: ts.NodeFactory\n  31| ): ts.Decorator | undefined {\n  32|   return (decorators || factory.createNodeArray()).find((item) => {\n  33|     try {\n  34|       const decoratorName = getDecoratorName(item);\n  35|       return names.includes(decoratorName);\n  36|     } catch {\n  37|       return false;\n  38|     }\n  39|   });\n  40| }\n  41| \n  42| const TEMPORAL_TYPE_NAMES = new Set([\n  43|   'Temporal.Instant',\n  44|   'Temporal.ZonedDateTime',\n  45|   'Temporal.PlainDate',\n  46|   'Temporal.PlainDateTime',\n  47|   'Temporal.PlainTime',\n  48|   'Temporal.PlainYearMonth',\n  49|   'Temporal.PlainMonthDay',\n  50|   'Temporal.Duration'\n  51| ]);\n  52| \n  53| function getTemporalTypeName(\n  54|   type: ts.Type,\n  55|   typeChecker: ts.TypeChecker\n  56| ): string | undefined {\n  57|   const typeName = getQualifiedTypeName(type, typeChecker);\n  58|   if (TEMPORAL_TYPE_NAMES.has(typeName)) {\n  59|     return typeName;\n  60|   } else {\n  61|     return undefined;\n  62|   }\n  63| }\n  64| \n  65| function getQualifiedTypeName(\n  66|   type: ts.Type,\n  67|   typeChecker: ts.TypeChecker\n  68| ): string {\n  69|   if (type.symbol) {\n  70|     // Types from a module's `declare global` block, as in temporal-spec, get a `global.` prefix.\n  71|     return typeChecker\n  72|       .getFullyQualifiedName(type.symbol)\n  73|       .replace(/^global\\./, '');\n  74|   } else {\n  75|     return getText(type, typeChecker);\n  76|   }\n  77| }\n  78| \n  79| export function getTypeReferenceAsString(\n  80|   type: ts.Type,\n... 902 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
+          "output": {
+            "id": "run_ca2cd51c-a4c6-42e8-9056-227a1361d907",
+            "agentId": "ratchet-analyst",
+            "sessionId": "session_2a95fc32-560b-4033-b0e3-f312e5f3ff63",
+            "traceId": "trace_93ba5b0a-6ec2-4ce7-9977-4b3b64f87378",
+            "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L679: TS7034 Variable 'parentType' implicitly has type 'any' in some locations where its type cannot be determined.; L696: TS7005 Variable 'parentType' implicitly has an 'any' type.; L696: TS7005 Variable 'parentType' implicitly has an 'any' type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments. Last attempt was rejected: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3).\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_ca2cd51c-a4c6-42e8-9056-227a1361d907",
+          "runtimeTraceId": "trace_93ba5b0a-6ec2-4ce7-9977-4b3b64f87378"
+        },
+        {
+          "nodeId": "typist",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-23T12:02:52.743Z",
+          "endedAt": "2026-12-23T12:02:54.828Z",
+          "input": {
+            "id": "run_ca2cd51c-a4c6-42e8-9056-227a1361d907",
+            "agentId": "ratchet-analyst",
+            "sessionId": "session_2a95fc32-560b-4033-b0e3-f312e5f3ff63",
+            "traceId": "trace_93ba5b0a-6ec2-4ce7-9977-4b3b64f87378",
+            "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L679: TS7034 Variable 'parentType' implicitly has type 'any' in some locations where its type cannot be determined.; L696: TS7005 Variable 'parentType' implicitly has an 'any' type.; L696: TS7005 Variable 'parentType' implicitly has an 'any' type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments. Last attempt was rejected: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3).\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_efa52d14-f6f3-4dac-892c-d61c222d8597",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": false,
+              "changed": false,
+              "provider": "tirion",
+              "durationMs": 1943,
+              "note": "tirion exited 1"
+            },
+            "metadata": {
+              "durationMs": 2083
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_efa52d14-f6f3-4dac-892c-d61c222d8597",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": false,
+              "changed": false,
+              "provider": "tirion",
+              "durationMs": 1943,
+              "note": "tirion exited 1"
+            },
+            "metadata": {
+              "durationMs": 2083
+            }
+          }
+        },
+        {
+          "nodeId": "court",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-23T12:02:54.830Z",
+          "endedAt": "2026-12-23T12:03:04.409Z",
+          "input": {
+            "id": "tool_call_efa52d14-f6f3-4dac-892c-d61c222d8597",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": false,
+              "changed": false,
+              "provider": "tirion",
+              "durationMs": 1943,
+              "note": "tirion exited 1"
+            },
+            "metadata": {
+              "durationMs": 2083
+            }
+          },
+          "output": {
+            "id": "tool_call_82da5996-4da5-4c53-8cf0-2a8781719378",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "REJECT",
+              "reasons": [
+                "ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)"
+              ],
+              "cheat": [],
+              "receiptId": "5d6250e604cac9fe"
+            },
+            "metadata": {
+              "durationMs": 9578
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_82da5996-4da5-4c53-8cf0-2a8781719378",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "REJECT",
+              "reasons": [
+                "ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)"
+              ],
+              "cheat": [],
+              "receiptId": "5d6250e604cac9fe"
+            },
+            "metadata": {
+              "durationMs": 9578
+            }
+          }
+        },
+        {
+          "nodeId": "gate",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-23T12:03:04.414Z",
+          "endedAt": "2026-12-23T12:03:04.438Z",
+          "input": {
+            "id": "tool_call_82da5996-4da5-4c53-8cf0-2a8781719378",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "REJECT",
+              "reasons": [
+                "ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)"
+              ],
+              "cheat": [],
+              "receiptId": "5d6250e604cac9fe"
+            },
+            "metadata": {
+              "durationMs": 9578
+            }
+          },
+          "output": {
+            "id": "tool_call_3692422a-14d0-44ff-bf97-cdaa6e7dfc6c",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "REJECT",
+              "reasons": [
+                "ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)"
+              ],
+              "receiptId": "5d6250e604cac9fe"
+            },
+            "metadata": {
+              "durationMs": 20
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_3692422a-14d0-44ff-bf97-cdaa6e7dfc6c",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "REJECT",
+              "reasons": [
+                "ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)"
+              ],
+              "receiptId": "5d6250e604cac9fe"
+            },
+            "metadata": {
+              "durationMs": 20
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-23T12:03:04.443Z",
+          "endedAt": "2026-12-23T12:03:04.443Z",
+          "input": {
+            "id": "tool_call_3692422a-14d0-44ff-bf97-cdaa6e7dfc6c",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "REJECT",
+              "reasons": [
+                "ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)"
+              ],
+              "receiptId": "5d6250e604cac9fe"
+            },
+            "metadata": {
+              "durationMs": 20
+            }
+          },
+          "output": {
+            "id": "tool_call_3692422a-14d0-44ff-bf97-cdaa6e7dfc6c",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "REJECT",
+              "reasons": [
+                "ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)"
+              ],
+              "receiptId": "5d6250e604cac9fe"
+            },
+            "metadata": {
+              "durationMs": 20
+            }
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "246a907eabfa806e91bd88e87a4b1cee645d3d73f85e38e60820b22573682e6b"
+  }
+}

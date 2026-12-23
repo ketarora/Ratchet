@@ -1,0 +1,10 @@
+{
+  "provider": "tirion",
+  "exitCode": 1,
+  "durationMs": 2954,
+  "changed": false,
+  "timedOut": false,
+  "note": "tirion exited 1",
+  "stdoutLog": "runs\\tirion\\lib-extra-swagger-shim-ts-a1.stdout.log",
+  "stderrLog": "runs\\tirion\\lib-extra-swagger-shim-ts-a1.stderr.log"
+}

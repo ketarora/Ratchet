@@ -1,0 +1,363 @@
+{
+  "workflowRunId": "workflow_run_c05e1f71-269a-44eb-8965-93097181e81e",
+  "checkpoint": {
+    "id": "workflow_checkpoint_a21b5397-10c3-41b8-88cf-a0a8578201d5",
+    "phase": "finished",
+    "superstep": 5,
+    "createdAt": "2026-12-23T12:00:33.116Z",
+    "completedNodeIds": [
+      "input",
+      "analyst",
+      "typist",
+      "court",
+      "gate",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "analyst",
+      "typist",
+      "court",
+      "gate",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-analyst",
+      "analyst-typist",
+      "typist-court",
+      "court-gate",
+      "gate-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "itemId": "lib/extra/swagger-shim.ts",
+        "attempt": 2,
+        "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+        "analystPrompt": "ITEM: lib/extra/swagger-shim.ts\nATTEMPT: 2\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L262: TS7010 'refs', which lacks return-type annotation, implicitly has an 'any[]' return type.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/extra/swagger-shim.ts [REJECT]: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\nPREVIOUS ATTEMPT WAS REJECTED:\n- ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\nFILE CONTENT (first 80 of 278 lines; line numbers on the left):\n   1| export function ApiProperty() {\n   2|   return () => {};\n   3| }\n   4| export function ApiPropertyOptional() {\n   5|   return () => {};\n   6| }\n   7| export function ApiResponseProperty() {\n   8|   return () => {};\n   9| }\n  10| export function ApiBasicAuth() {\n  11|   return () => {};\n  12| }\n  13| export function ApiBearerAuth() {\n  14|   return () => {};\n  15| }\n  16| export function ApiBody() {\n  17|   return () => {};\n  18| }\n  19| export function ApiConsumes() {\n  20|   return () => {};\n  21| }\n  22| export function ApiCookieAuth() {\n  23|   return () => {};\n  24| }\n  25| export function ApiExcludeEndpoint() {\n  26|   return () => {};\n  27| }\n  28| export function ApiIncludeEndpoint() {\n  29|   return () => {};\n  30| }\n  31| export function ApiExcludeController() {\n  32|   return () => {};\n  33| }\n  34| export function ApiExtraModels() {\n  35|   return () => {};\n  36| }\n  37| export function ApiHeader() {\n  38|   return () => {};\n  39| }\n  40| export function ApiHeaders() {\n  41|   return () => {};\n  42| }\n  43| export function ApiHideProperty() {\n  44|   return () => {};\n  45| }\n  46| export function ApiOAuth2() {\n  47|   return () => {};\n  48| }\n  49| export function ApiOperation() {\n  50|   return () => {};\n  51| }\n  52| export function ApiParam() {\n  53|   return () => {};\n  54| }\n  55| export function ApiProduces() {\n  56|   return () => {};\n  57| }\n  58| export function ApiQuery() {\n  59|   return () => {};\n  60| }\n  61| export function ApiResponse() {\n  62|   return () => {};\n  63| }\n  64| export function ApiContinueResponse() {\n  65|   return () => {};\n  66| }\n  67| export function ApiSwitchingProtocolsResponse() {\n  68|   return () => {};\n  69| }\n  70| export function ApiProcessingResponse() {\n  71|   return () => {};\n  72| }\n  73| export function ApiEarlyhintsResponse() {\n  74|   return () => {};\n  75| }\n  76| export function ApiOkResponse() {\n  77|   return () => {};\n  78| }\n  79| export function ApiCreatedResponse() {\n  80|   return () => {};\n... 198 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+      },
+      "nodes": {
+        "input": {
+          "itemId": "lib/extra/swagger-shim.ts",
+          "attempt": 2,
+          "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+          "analystPrompt": "ITEM: lib/extra/swagger-shim.ts\nATTEMPT: 2\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L262: TS7010 'refs', which lacks return-type annotation, implicitly has an 'any[]' return type.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/extra/swagger-shim.ts [REJECT]: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\nPREVIOUS ATTEMPT WAS REJECTED:\n- ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\nFILE CONTENT (first 80 of 278 lines; line numbers on the left):\n   1| export function ApiProperty() {\n   2|   return () => {};\n   3| }\n   4| export function ApiPropertyOptional() {\n   5|   return () => {};\n   6| }\n   7| export function ApiResponseProperty() {\n   8|   return () => {};\n   9| }\n  10| export function ApiBasicAuth() {\n  11|   return () => {};\n  12| }\n  13| export function ApiBearerAuth() {\n  14|   return () => {};\n  15| }\n  16| export function ApiBody() {\n  17|   return () => {};\n  18| }\n  19| export function ApiConsumes() {\n  20|   return () => {};\n  21| }\n  22| export function ApiCookieAuth() {\n  23|   return () => {};\n  24| }\n  25| export function ApiExcludeEndpoint() {\n  26|   return () => {};\n  27| }\n  28| export function ApiIncludeEndpoint() {\n  29|   return () => {};\n  30| }\n  31| export function ApiExcludeController() {\n  32|   return () => {};\n  33| }\n  34| export function ApiExtraModels() {\n  35|   return () => {};\n  36| }\n  37| export function ApiHeader() {\n  38|   return () => {};\n  39| }\n  40| export function ApiHeaders() {\n  41|   return () => {};\n  42| }\n  43| export function ApiHideProperty() {\n  44|   return () => {};\n  45| }\n  46| export function ApiOAuth2() {\n  47|   return () => {};\n  48| }\n  49| export function ApiOperation() {\n  50|   return () => {};\n  51| }\n  52| export function ApiParam() {\n  53|   return () => {};\n  54| }\n  55| export function ApiProduces() {\n  56|   return () => {};\n  57| }\n  58| export function ApiQuery() {\n  59|   return () => {};\n  60| }\n  61| export function ApiResponse() {\n  62|   return () => {};\n  63| }\n  64| export function ApiContinueResponse() {\n  65|   return () => {};\n  66| }\n  67| export function ApiSwitchingProtocolsResponse() {\n  68|   return () => {};\n  69| }\n  70| export function ApiProcessingResponse() {\n  71|   return () => {};\n  72| }\n  73| export function ApiEarlyhintsResponse() {\n  74|   return () => {};\n  75| }\n  76| export function ApiOkResponse() {\n  77|   return () => {};\n  78| }\n  79| export function ApiCreatedResponse() {\n  80|   return () => {};\n... 198 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+        },
+        "analyst": {
+          "id": "run_50a0bfb5-a2f2-4145-8e1b-f55ab9e01a2d",
+          "agentId": "ratchet-analyst",
+          "sessionId": "session_371a8457-97d4-4add-bed8-2fe2eb9ccf92",
+          "traceId": "trace_d570a4d1-2b15-44b6-a4ab-ed5cfbdafb91",
+          "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L262: TS7010 'refs', which lacks return-type annotation, implicitly has an 'any[]' return type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments. Last attempt was rejected: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1).\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "typist": {
+          "id": "tool_call_137057cb-a631-4598-a439-a6465d0a0e26",
+          "name": "typist",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "skipped": false,
+            "changed": false,
+            "provider": "tirion",
+            "durationMs": 3799,
+            "note": "tirion exited 1"
+          },
+          "metadata": {
+            "durationMs": 3938
+          }
+        },
+        "court": {
+          "id": "tool_call_e37948bb-a3dc-4c20-81f6-49ac0a25b983",
+          "name": "court",
+          "ok": true,
+          "content": {
+            "verdict": "REJECT",
+            "reasons": [
+              "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
+            ],
+            "cheat": [],
+            "receiptId": "c224d959e7cbdd3d"
+          },
+          "metadata": {
+            "durationMs": 10143
+          }
+        },
+        "gate": {
+          "id": "tool_call_8ad20c08-9230-4872-9cb3-9b0ee586caec",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "outcome": "REJECT",
+            "reasons": [
+              "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
+            ],
+            "receiptId": "c224d959e7cbdd3d"
+          },
+          "metadata": {
+            "durationMs": 18
+          }
+        },
+        "final": {
+          "id": "tool_call_8ad20c08-9230-4872-9cb3-9b0ee586caec",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "outcome": "REJECT",
+            "reasons": [
+              "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
+            ],
+            "receiptId": "c224d959e7cbdd3d"
+          },
+          "metadata": {
+            "durationMs": 18
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-23T12:00:18.977Z",
+          "endedAt": "2026-12-23T12:00:18.977Z",
+          "input": {
+            "itemId": "lib/extra/swagger-shim.ts",
+            "attempt": 2,
+            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+            "analystPrompt": "ITEM: lib/extra/swagger-shim.ts\nATTEMPT: 2\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L262: TS7010 'refs', which lacks return-type annotation, implicitly has an 'any[]' return type.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/extra/swagger-shim.ts [REJECT]: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\nPREVIOUS ATTEMPT WAS REJECTED:\n- ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\nFILE CONTENT (first 80 of 278 lines; line numbers on the left):\n   1| export function ApiProperty() {\n   2|   return () => {};\n   3| }\n   4| export function ApiPropertyOptional() {\n   5|   return () => {};\n   6| }\n   7| export function ApiResponseProperty() {\n   8|   return () => {};\n   9| }\n  10| export function ApiBasicAuth() {\n  11|   return () => {};\n  12| }\n  13| export function ApiBearerAuth() {\n  14|   return () => {};\n  15| }\n  16| export function ApiBody() {\n  17|   return () => {};\n  18| }\n  19| export function ApiConsumes() {\n  20|   return () => {};\n  21| }\n  22| export function ApiCookieAuth() {\n  23|   return () => {};\n  24| }\n  25| export function ApiExcludeEndpoint() {\n  26|   return () => {};\n  27| }\n  28| export function ApiIncludeEndpoint() {\n  29|   return () => {};\n  30| }\n  31| export function ApiExcludeController() {\n  32|   return () => {};\n  33| }\n  34| export function ApiExtraModels() {\n  35|   return () => {};\n  36| }\n  37| export function ApiHeader() {\n  38|   return () => {};\n  39| }\n  40| export function ApiHeaders() {\n  41|   return () => {};\n  42| }\n  43| export function ApiHideProperty() {\n  44|   return () => {};\n  45| }\n  46| export function ApiOAuth2() {\n  47|   return () => {};\n  48| }\n  49| export function ApiOperation() {\n  50|   return () => {};\n  51| }\n  52| export function ApiParam() {\n  53|   return () => {};\n  54| }\n  55| export function ApiProduces() {\n  56|   return () => {};\n  57| }\n  58| export function ApiQuery() {\n  59|   return () => {};\n  60| }\n  61| export function ApiResponse() {\n  62|   return () => {};\n  63| }\n  64| export function ApiContinueResponse() {\n  65|   return () => {};\n  66| }\n  67| export function ApiSwitchingProtocolsResponse() {\n  68|   return () => {};\n  69| }\n  70| export function ApiProcessingResponse() {\n  71|   return () => {};\n  72| }\n  73| export function ApiEarlyhintsResponse() {\n  74|   return () => {};\n  75| }\n  76| export function ApiOkResponse() {\n  77|   return () => {};\n  78| }\n  79| export function ApiCreatedResponse() {\n  80|   return () => {};\n... 198 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          },
+          "output": {
+            "itemId": "lib/extra/swagger-shim.ts",
+            "attempt": 2,
+            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+            "analystPrompt": "ITEM: lib/extra/swagger-shim.ts\nATTEMPT: 2\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L262: TS7010 'refs', which lacks return-type annotation, implicitly has an 'any[]' return type.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/extra/swagger-shim.ts [REJECT]: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\nPREVIOUS ATTEMPT WAS REJECTED:\n- ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\nFILE CONTENT (first 80 of 278 lines; line numbers on the left):\n   1| export function ApiProperty() {\n   2|   return () => {};\n   3| }\n   4| export function ApiPropertyOptional() {\n   5|   return () => {};\n   6| }\n   7| export function ApiResponseProperty() {\n   8|   return () => {};\n   9| }\n  10| export function ApiBasicAuth() {\n  11|   return () => {};\n  12| }\n  13| export function ApiBearerAuth() {\n  14|   return () => {};\n  15| }\n  16| export function ApiBody() {\n  17|   return () => {};\n  18| }\n  19| export function ApiConsumes() {\n  20|   return () => {};\n  21| }\n  22| export function ApiCookieAuth() {\n  23|   return () => {};\n  24| }\n  25| export function ApiExcludeEndpoint() {\n  26|   return () => {};\n  27| }\n  28| export function ApiIncludeEndpoint() {\n  29|   return () => {};\n  30| }\n  31| export function ApiExcludeController() {\n  32|   return () => {};\n  33| }\n  34| export function ApiExtraModels() {\n  35|   return () => {};\n  36| }\n  37| export function ApiHeader() {\n  38|   return () => {};\n  39| }\n  40| export function ApiHeaders() {\n  41|   return () => {};\n  42| }\n  43| export function ApiHideProperty() {\n  44|   return () => {};\n  45| }\n  46| export function ApiOAuth2() {\n  47|   return () => {};\n  48| }\n  49| export function ApiOperation() {\n  50|   return () => {};\n  51| }\n  52| export function ApiParam() {\n  53|   return () => {};\n  54| }\n  55| export function ApiProduces() {\n  56|   return () => {};\n  57| }\n  58| export function ApiQuery() {\n  59|   return () => {};\n  60| }\n  61| export function ApiResponse() {\n  62|   return () => {};\n  63| }\n  64| export function ApiContinueResponse() {\n  65|   return () => {};\n  66| }\n  67| export function ApiSwitchingProtocolsResponse() {\n  68|   return () => {};\n  69| }\n  70| export function ApiProcessingResponse() {\n  71|   return () => {};\n  72| }\n  73| export function ApiEarlyhintsResponse() {\n  74|   return () => {};\n  75| }\n  76| export function ApiOkResponse() {\n  77|   return () => {};\n  78| }\n  79| export function ApiCreatedResponse() {\n  80|   return () => {};\n... 198 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          }
+        },
+        {
+          "nodeId": "analyst",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-23T12:00:18.980Z",
+          "endedAt": "2026-12-23T12:00:18.988Z",
+          "input": "ITEM: lib/extra/swagger-shim.ts\nATTEMPT: 2\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L262: TS7010 'refs', which lacks return-type annotation, implicitly has an 'any[]' return type.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/extra/swagger-shim.ts [REJECT]: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\nPREVIOUS ATTEMPT WAS REJECTED:\n- ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\nFILE CONTENT (first 80 of 278 lines; line numbers on the left):\n   1| export function ApiProperty() {\n   2|   return () => {};\n   3| }\n   4| export function ApiPropertyOptional() {\n   5|   return () => {};\n   6| }\n   7| export function ApiResponseProperty() {\n   8|   return () => {};\n   9| }\n  10| export function ApiBasicAuth() {\n  11|   return () => {};\n  12| }\n  13| export function ApiBearerAuth() {\n  14|   return () => {};\n  15| }\n  16| export function ApiBody() {\n  17|   return () => {};\n  18| }\n  19| export function ApiConsumes() {\n  20|   return () => {};\n  21| }\n  22| export function ApiCookieAuth() {\n  23|   return () => {};\n  24| }\n  25| export function ApiExcludeEndpoint() {\n  26|   return () => {};\n  27| }\n  28| export function ApiIncludeEndpoint() {\n  29|   return () => {};\n  30| }\n  31| export function ApiExcludeController() {\n  32|   return () => {};\n  33| }\n  34| export function ApiExtraModels() {\n  35|   return () => {};\n  36| }\n  37| export function ApiHeader() {\n  38|   return () => {};\n  39| }\n  40| export function ApiHeaders() {\n  41|   return () => {};\n  42| }\n  43| export function ApiHideProperty() {\n  44|   return () => {};\n  45| }\n  46| export function ApiOAuth2() {\n  47|   return () => {};\n  48| }\n  49| export function ApiOperation() {\n  50|   return () => {};\n  51| }\n  52| export function ApiParam() {\n  53|   return () => {};\n  54| }\n  55| export function ApiProduces() {\n  56|   return () => {};\n  57| }\n  58| export function ApiQuery() {\n  59|   return () => {};\n  60| }\n  61| export function ApiResponse() {\n  62|   return () => {};\n  63| }\n  64| export function ApiContinueResponse() {\n  65|   return () => {};\n  66| }\n  67| export function ApiSwitchingProtocolsResponse() {\n  68|   return () => {};\n  69| }\n  70| export function ApiProcessingResponse() {\n  71|   return () => {};\n  72| }\n  73| export function ApiEarlyhintsResponse() {\n  74|   return () => {};\n  75| }\n  76| export function ApiOkResponse() {\n  77|   return () => {};\n  78| }\n  79| export function ApiCreatedResponse() {\n  80|   return () => {};\n... 198 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
+          "output": {
+            "id": "run_50a0bfb5-a2f2-4145-8e1b-f55ab9e01a2d",
+            "agentId": "ratchet-analyst",
+            "sessionId": "session_371a8457-97d4-4add-bed8-2fe2eb9ccf92",
+            "traceId": "trace_d570a4d1-2b15-44b6-a4ab-ed5cfbdafb91",
+            "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L262: TS7010 'refs', which lacks return-type annotation, implicitly has an 'any[]' return type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments. Last attempt was rejected: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1).\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_50a0bfb5-a2f2-4145-8e1b-f55ab9e01a2d",
+          "runtimeTraceId": "trace_d570a4d1-2b15-44b6-a4ab-ed5cfbdafb91"
+        },
+        {
+          "nodeId": "typist",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-23T12:00:18.992Z",
+          "endedAt": "2026-12-23T12:00:22.932Z",
+          "input": {
+            "id": "run_50a0bfb5-a2f2-4145-8e1b-f55ab9e01a2d",
+            "agentId": "ratchet-analyst",
+            "sessionId": "session_371a8457-97d4-4add-bed8-2fe2eb9ccf92",
+            "traceId": "trace_d570a4d1-2b15-44b6-a4ab-ed5cfbdafb91",
+            "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L262: TS7010 'refs', which lacks return-type annotation, implicitly has an 'any[]' return type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments. Last attempt was rejected: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1).\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_137057cb-a631-4598-a439-a6465d0a0e26",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": false,
+              "changed": false,
+              "provider": "tirion",
+              "durationMs": 3799,
+              "note": "tirion exited 1"
+            },
+            "metadata": {
+              "durationMs": 3938
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_137057cb-a631-4598-a439-a6465d0a0e26",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": false,
+              "changed": false,
+              "provider": "tirion",
+              "durationMs": 3799,
+              "note": "tirion exited 1"
+            },
+            "metadata": {
+              "durationMs": 3938
+            }
+          }
+        },
+        {
+          "nodeId": "court",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-23T12:00:22.935Z",
+          "endedAt": "2026-12-23T12:00:33.080Z",
+          "input": {
+            "id": "tool_call_137057cb-a631-4598-a439-a6465d0a0e26",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": false,
+              "changed": false,
+              "provider": "tirion",
+              "durationMs": 3799,
+              "note": "tirion exited 1"
+            },
+            "metadata": {
+              "durationMs": 3938
+            }
+          },
+          "output": {
+            "id": "tool_call_e37948bb-a3dc-4c20-81f6-49ac0a25b983",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "REJECT",
+              "reasons": [
+                "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
+              ],
+              "cheat": [],
+              "receiptId": "c224d959e7cbdd3d"
+            },
+            "metadata": {
+              "durationMs": 10143
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_e37948bb-a3dc-4c20-81f6-49ac0a25b983",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "REJECT",
+              "reasons": [
+                "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
+              ],
+              "cheat": [],
+              "receiptId": "c224d959e7cbdd3d"
+            },
+            "metadata": {
+              "durationMs": 10143
+            }
+          }
+        },
+        {
+          "nodeId": "gate",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-23T12:00:33.090Z",
+          "endedAt": "2026-12-23T12:00:33.109Z",
+          "input": {
+            "id": "tool_call_e37948bb-a3dc-4c20-81f6-49ac0a25b983",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "REJECT",
+              "reasons": [
+                "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
+              ],
+              "cheat": [],
+              "receiptId": "c224d959e7cbdd3d"
+            },
+            "metadata": {
+              "durationMs": 10143
+            }
+          },
+          "output": {
+            "id": "tool_call_8ad20c08-9230-4872-9cb3-9b0ee586caec",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "REJECT",
+              "reasons": [
+                "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
+              ],
+              "receiptId": "c224d959e7cbdd3d"
+            },
+            "metadata": {
+              "durationMs": 18
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_8ad20c08-9230-4872-9cb3-9b0ee586caec",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "REJECT",
+              "reasons": [
+                "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
+              ],
+              "receiptId": "c224d959e7cbdd3d"
+            },
+            "metadata": {
+              "durationMs": 18
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-23T12:00:33.112Z",
+          "endedAt": "2026-12-23T12:00:33.113Z",
+          "input": {
+            "id": "tool_call_8ad20c08-9230-4872-9cb3-9b0ee586caec",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "REJECT",
+              "reasons": [
+                "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
+              ],
+              "receiptId": "c224d959e7cbdd3d"
+            },
+            "metadata": {
+              "durationMs": 18
+            }
+          },
+          "output": {
+            "id": "tool_call_8ad20c08-9230-4872-9cb3-9b0ee586caec",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "REJECT",
+              "reasons": [
+                "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
+              ],
+              "receiptId": "c224d959e7cbdd3d"
+            },
+            "metadata": {
+              "durationMs": 18
+            }
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "246a907eabfa806e91bd88e87a4b1cee645d3d73f85e38e60820b22573682e6b"
+  }
+}

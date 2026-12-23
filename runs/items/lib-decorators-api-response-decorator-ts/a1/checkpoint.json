@@ -1,0 +1,355 @@
+{
+  "workflowRunId": "workflow_run_7cf798bb-669b-4127-ab1e-b5ffbea765e4",
+  "checkpoint": {
+    "id": "workflow_checkpoint_11a46066-ef6a-413b-a23c-177c4f0ea30d",
+    "phase": "finished",
+    "superstep": 5,
+    "createdAt": "2026-12-23T12:04:25.805Z",
+    "completedNodeIds": [
+      "input",
+      "analyst",
+      "typist",
+      "court",
+      "gate",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "analyst",
+      "typist",
+      "court",
+      "gate",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-analyst",
+      "analyst-typist",
+      "typist-court",
+      "court-gate",
+      "gate-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "itemId": "lib/decorators/api-response.decorator.ts",
+        "attempt": 1,
+        "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+        "analystPrompt": "ITEM: lib/decorators/api-response.decorator.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L165: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.\n- L175: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/extra/swagger-shim.ts [REJECT]: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/utils/enum.utils.ts [REJECT]: ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7773 L165: Prefer `Number.isNaN` over `isNaN`.\n- typescript:S7737 L62: Do not use an object literal as default.\nFILE CONTENT (first 80 of 247 lines; line numbers on the left):\n   1| import { HttpStatus, Type } from '@nestjs/common';\n   2| import omit from 'es-toolkit/compat/omit';\n   3| import { DECORATORS } from '../constants.js';\n   4| import {\n   5|   ReferenceObject,\n   6|   ResponseObject,\n   7|   SchemaObject\n   8| } from '../interfaces/open-api-spec.interface.js';\n   9| import { StandardSchemaObject } from '../interfaces/swagger-document-options.interface.js';\n  10| import { getTypeIsArrayTuple } from './helpers.js';\n  11| \n  12| type ApiResponseExampleValue = any;\n  13| \n  14| export interface ApiResponseExamples {\n  15|   summary: string;\n  16|   value: ApiResponseExampleValue;\n  17| }\n  18| \n  19| export interface ApiResponseCommonMetadata extends Omit<\n  20|   ResponseObject,\n  21|   'description'\n  22| > {\n  23|   status?: number | 'default' | '1XX' | '2XX' | '3XX' | '4XX' | '5XX';\n  24|   type?: Type<unknown> | Function | [Function] | string;\n  25|   standardSchema?: StandardSchemaObject;\n  26|   isArray?: boolean;\n  27|   description?: string;\n  28|   nullable?: boolean;\n  29| }\n  30| \n  31| export type ApiResponseMetadata =\n  32|   | (ApiResponseCommonMetadata & { example?: ApiResponseExampleValue })\n  33|   | (ApiResponseCommonMetadata & {\n  34|       examples?: { [key: string]: ApiResponseExamples };\n  35|     });\n  36| \n  37| export interface ApiResponseSchemaHost extends Omit<\n  38|   ResponseObject,\n  39|   'description'\n  40| > {\n  41|   schema: SchemaObject & Partial<ReferenceObject>;\n  42|   status?: number | 'default' | '1XX' | '2XX' | '3XX' | '4XX' | '5XX';\n  43|   description?: string;\n  44| }\n  45| \n  46| export type ApiResponseOptions = ApiResponseMetadata | ApiResponseSchemaHost;\n  47| \n  48| export type ApiResponseNoStatusOptions =\n  49|   | (Omit<ApiResponseCommonMetadata, 'status'> & {\n  50|       example?: ApiResponseExampleValue;\n  51|     })\n  52|   | (Omit<ApiResponseCommonMetadata, 'status'> & {\n  53|       examples?: { [key: string]: ApiResponseExamples };\n  54|     })\n  55|   | Omit<ApiResponseSchemaHost, 'status'>;\n  56| \n  57| /**\n  58|  * @publicApi\n  59|  */\n  60| export function ApiResponse(\n  61|   options: ApiResponseOptions,\n  62|   { overrideExisting } = { overrideExisting: true }\n  63| ): MethodDecorator & ClassDecorator {\n  64|   const apiResponseMetadata = options as ApiResponseMetadata;\n  65| \n  66|   const [type, isArray] = getTypeIsArrayTuple(\n  67|     apiResponseMetadata.type,\n  68|     apiResponseMetadata.isArray\n  69|   );\n  70| \n  71|   apiResponseMetadata.type = type;\n  72|   apiResponseMetadata.isArray = isArray;\n  73|   options.description = options.description ? options.description : '';\n  74| \n  75|   const statusKey = options.status || 'default';\n  76|   const incomingEntry = omit(options, 'status');\n  77|   return (\n  78|     target: object,\n  79|     key?: string | symbol,\n  80|     descriptor?: TypedPropertyDescriptor<any>\n... 167 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+      },
+      "nodes": {
+        "input": {
+          "itemId": "lib/decorators/api-response.decorator.ts",
+          "attempt": 1,
+          "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+          "analystPrompt": "ITEM: lib/decorators/api-response.decorator.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L165: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.\n- L175: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/extra/swagger-shim.ts [REJECT]: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/utils/enum.utils.ts [REJECT]: ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7773 L165: Prefer `Number.isNaN` over `isNaN`.\n- typescript:S7737 L62: Do not use an object literal as default.\nFILE CONTENT (first 80 of 247 lines; line numbers on the left):\n   1| import { HttpStatus, Type } from '@nestjs/common';\n   2| import omit from 'es-toolkit/compat/omit';\n   3| import { DECORATORS } from '../constants.js';\n   4| import {\n   5|   ReferenceObject,\n   6|   ResponseObject,\n   7|   SchemaObject\n   8| } from '../interfaces/open-api-spec.interface.js';\n   9| import { StandardSchemaObject } from '../interfaces/swagger-document-options.interface.js';\n  10| import { getTypeIsArrayTuple } from './helpers.js';\n  11| \n  12| type ApiResponseExampleValue = any;\n  13| \n  14| export interface ApiResponseExamples {\n  15|   summary: string;\n  16|   value: ApiResponseExampleValue;\n  17| }\n  18| \n  19| export interface ApiResponseCommonMetadata extends Omit<\n  20|   ResponseObject,\n  21|   'description'\n  22| > {\n  23|   status?: number | 'default' | '1XX' | '2XX' | '3XX' | '4XX' | '5XX';\n  24|   type?: Type<unknown> | Function | [Function] | string;\n  25|   standardSchema?: StandardSchemaObject;\n  26|   isArray?: boolean;\n  27|   description?: string;\n  28|   nullable?: boolean;\n  29| }\n  30| \n  31| export type ApiResponseMetadata =\n  32|   | (ApiResponseCommonMetadata & { example?: ApiResponseExampleValue })\n  33|   | (ApiResponseCommonMetadata & {\n  34|       examples?: { [key: string]: ApiResponseExamples };\n  35|     });\n  36| \n  37| export interface ApiResponseSchemaHost extends Omit<\n  38|   ResponseObject,\n  39|   'description'\n  40| > {\n  41|   schema: SchemaObject & Partial<ReferenceObject>;\n  42|   status?: number | 'default' | '1XX' | '2XX' | '3XX' | '4XX' | '5XX';\n  43|   description?: string;\n  44| }\n  45| \n  46| export type ApiResponseOptions = ApiResponseMetadata | ApiResponseSchemaHost;\n  47| \n  48| export type ApiResponseNoStatusOptions =\n  49|   | (Omit<ApiResponseCommonMetadata, 'status'> & {\n  50|       example?: ApiResponseExampleValue;\n  51|     })\n  52|   | (Omit<ApiResponseCommonMetadata, 'status'> & {\n  53|       examples?: { [key: string]: ApiResponseExamples };\n  54|     })\n  55|   | Omit<ApiResponseSchemaHost, 'status'>;\n  56| \n  57| /**\n  58|  * @publicApi\n  59|  */\n  60| export function ApiResponse(\n  61|   options: ApiResponseOptions,\n  62|   { overrideExisting } = { overrideExisting: true }\n  63| ): MethodDecorator & ClassDecorator {\n  64|   const apiResponseMetadata = options as ApiResponseMetadata;\n  65| \n  66|   const [type, isArray] = getTypeIsArrayTuple(\n  67|     apiResponseMetadata.type,\n  68|     apiResponseMetadata.isArray\n  69|   );\n  70| \n  71|   apiResponseMetadata.type = type;\n  72|   apiResponseMetadata.isArray = isArray;\n  73|   options.description = options.description ? options.description : '';\n  74| \n  75|   const statusKey = options.status || 'default';\n  76|   const incomingEntry = omit(options, 'status');\n  77|   return (\n  78|     target: object,\n  79|     key?: string | symbol,\n  80|     descriptor?: TypedPropertyDescriptor<any>\n... 167 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+        },
+        "analyst": {
+          "id": "run_26261109-2ac3-4b25-a70a-1292c9513091",
+          "agentId": "ratchet-analyst",
+          "sessionId": "session_b901d2b9-e5df-4e3b-9110-8c8675590353",
+          "traceId": "trace_3b363de9-33a6-4a41-a07b-8a60b972b543",
+          "content": "{\"plan\":\"Do not edit automatically.\",\"risk\":\"HIGH\",\"verdict\":\"NEEDS_HUMAN\",\"reasons\":[\"risk signal: Reflect\"],\"source\":\"scripted\"}",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "typist": {
+          "id": "tool_call_b41480f6-fc88-4da0-9009-d1985a32864c",
+          "name": "typist",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "skipped": true,
+            "changed": false,
+            "note": "analyst needs human"
+          },
+          "metadata": {
+            "durationMs": 9
+          }
+        },
+        "court": {
+          "id": "tool_call_d00b79a1-82b4-4757-9d81-dab2945f2ca8",
+          "name": "court",
+          "ok": true,
+          "content": {
+            "verdict": "NEEDS_HUMAN",
+            "reasons": [
+              "risk signal: Reflect"
+            ],
+            "cheat": [],
+            "receiptId": "c61350df85d12efb"
+          },
+          "metadata": {
+            "durationMs": 129
+          }
+        },
+        "gate": {
+          "id": "tool_call_2c0ea083-0388-4692-b808-d8ca512e38bc",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "outcome": "NEEDS_HUMAN",
+            "reasons": [
+              "risk signal: Reflect"
+            ],
+            "receiptId": "c61350df85d12efb"
+          },
+          "metadata": {
+            "durationMs": 22
+          }
+        },
+        "final": {
+          "id": "tool_call_2c0ea083-0388-4692-b808-d8ca512e38bc",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "outcome": "NEEDS_HUMAN",
+            "reasons": [
+              "risk signal: Reflect"
+            ],
+            "receiptId": "c61350df85d12efb"
+          },
+          "metadata": {
+            "durationMs": 22
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-23T12:04:25.622Z",
+          "endedAt": "2026-12-23T12:04:25.623Z",
+          "input": {
+            "itemId": "lib/decorators/api-response.decorator.ts",
+            "attempt": 1,
+            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+            "analystPrompt": "ITEM: lib/decorators/api-response.decorator.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L165: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.\n- L175: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/extra/swagger-shim.ts [REJECT]: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/utils/enum.utils.ts [REJECT]: ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7773 L165: Prefer `Number.isNaN` over `isNaN`.\n- typescript:S7737 L62: Do not use an object literal as default.\nFILE CONTENT (first 80 of 247 lines; line numbers on the left):\n   1| import { HttpStatus, Type } from '@nestjs/common';\n   2| import omit from 'es-toolkit/compat/omit';\n   3| import { DECORATORS } from '../constants.js';\n   4| import {\n   5|   ReferenceObject,\n   6|   ResponseObject,\n   7|   SchemaObject\n   8| } from '../interfaces/open-api-spec.interface.js';\n   9| import { StandardSchemaObject } from '../interfaces/swagger-document-options.interface.js';\n  10| import { getTypeIsArrayTuple } from './helpers.js';\n  11| \n  12| type ApiResponseExampleValue = any;\n  13| \n  14| export interface ApiResponseExamples {\n  15|   summary: string;\n  16|   value: ApiResponseExampleValue;\n  17| }\n  18| \n  19| export interface ApiResponseCommonMetadata extends Omit<\n  20|   ResponseObject,\n  21|   'description'\n  22| > {\n  23|   status?: number | 'default' | '1XX' | '2XX' | '3XX' | '4XX' | '5XX';\n  24|   type?: Type<unknown> | Function | [Function] | string;\n  25|   standardSchema?: StandardSchemaObject;\n  26|   isArray?: boolean;\n  27|   description?: string;\n  28|   nullable?: boolean;\n  29| }\n  30| \n  31| export type ApiResponseMetadata =\n  32|   | (ApiResponseCommonMetadata & { example?: ApiResponseExampleValue })\n  33|   | (ApiResponseCommonMetadata & {\n  34|       examples?: { [key: string]: ApiResponseExamples };\n  35|     });\n  36| \n  37| export interface ApiResponseSchemaHost extends Omit<\n  38|   ResponseObject,\n  39|   'description'\n  40| > {\n  41|   schema: SchemaObject & Partial<ReferenceObject>;\n  42|   status?: number | 'default' | '1XX' | '2XX' | '3XX' | '4XX' | '5XX';\n  43|   description?: string;\n  44| }\n  45| \n  46| export type ApiResponseOptions = ApiResponseMetadata | ApiResponseSchemaHost;\n  47| \n  48| export type ApiResponseNoStatusOptions =\n  49|   | (Omit<ApiResponseCommonMetadata, 'status'> & {\n  50|       example?: ApiResponseExampleValue;\n  51|     })\n  52|   | (Omit<ApiResponseCommonMetadata, 'status'> & {\n  53|       examples?: { [key: string]: ApiResponseExamples };\n  54|     })\n  55|   | Omit<ApiResponseSchemaHost, 'status'>;\n  56| \n  57| /**\n  58|  * @publicApi\n  59|  */\n  60| export function ApiResponse(\n  61|   options: ApiResponseOptions,\n  62|   { overrideExisting } = { overrideExisting: true }\n  63| ): MethodDecorator & ClassDecorator {\n  64|   const apiResponseMetadata = options as ApiResponseMetadata;\n  65| \n  66|   const [type, isArray] = getTypeIsArrayTuple(\n  67|     apiResponseMetadata.type,\n  68|     apiResponseMetadata.isArray\n  69|   );\n  70| \n  71|   apiResponseMetadata.type = type;\n  72|   apiResponseMetadata.isArray = isArray;\n  73|   options.description = options.description ? options.description : '';\n  74| \n  75|   const statusKey = options.status || 'default';\n  76|   const incomingEntry = omit(options, 'status');\n  77|   return (\n  78|     target: object,\n  79|     key?: string | symbol,\n  80|     descriptor?: TypedPropertyDescriptor<any>\n... 167 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          },
+          "output": {
+            "itemId": "lib/decorators/api-response.decorator.ts",
+            "attempt": 1,
+            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+            "analystPrompt": "ITEM: lib/decorators/api-response.decorator.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L165: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.\n- L175: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/extra/swagger-shim.ts [REJECT]: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/utils/enum.utils.ts [REJECT]: ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7773 L165: Prefer `Number.isNaN` over `isNaN`.\n- typescript:S7737 L62: Do not use an object literal as default.\nFILE CONTENT (first 80 of 247 lines; line numbers on the left):\n   1| import { HttpStatus, Type } from '@nestjs/common';\n   2| import omit from 'es-toolkit/compat/omit';\n   3| import { DECORATORS } from '../constants.js';\n   4| import {\n   5|   ReferenceObject,\n   6|   ResponseObject,\n   7|   SchemaObject\n   8| } from '../interfaces/open-api-spec.interface.js';\n   9| import { StandardSchemaObject } from '../interfaces/swagger-document-options.interface.js';\n  10| import { getTypeIsArrayTuple } from './helpers.js';\n  11| \n  12| type ApiResponseExampleValue = any;\n  13| \n  14| export interface ApiResponseExamples {\n  15|   summary: string;\n  16|   value: ApiResponseExampleValue;\n  17| }\n  18| \n  19| export interface ApiResponseCommonMetadata extends Omit<\n  20|   ResponseObject,\n  21|   'description'\n  22| > {\n  23|   status?: number | 'default' | '1XX' | '2XX' | '3XX' | '4XX' | '5XX';\n  24|   type?: Type<unknown> | Function | [Function] | string;\n  25|   standardSchema?: StandardSchemaObject;\n  26|   isArray?: boolean;\n  27|   description?: string;\n  28|   nullable?: boolean;\n  29| }\n  30| \n  31| export type ApiResponseMetadata =\n  32|   | (ApiResponseCommonMetadata & { example?: ApiResponseExampleValue })\n  33|   | (ApiResponseCommonMetadata & {\n  34|       examples?: { [key: string]: ApiResponseExamples };\n  35|     });\n  36| \n  37| export interface ApiResponseSchemaHost extends Omit<\n  38|   ResponseObject,\n  39|   'description'\n  40| > {\n  41|   schema: SchemaObject & Partial<ReferenceObject>;\n  42|   status?: number | 'default' | '1XX' | '2XX' | '3XX' | '4XX' | '5XX';\n  43|   description?: string;\n  44| }\n  45| \n  46| export type ApiResponseOptions = ApiResponseMetadata | ApiResponseSchemaHost;\n  47| \n  48| export type ApiResponseNoStatusOptions =\n  49|   | (Omit<ApiResponseCommonMetadata, 'status'> & {\n  50|       example?: ApiResponseExampleValue;\n  51|     })\n  52|   | (Omit<ApiResponseCommonMetadata, 'status'> & {\n  53|       examples?: { [key: string]: ApiResponseExamples };\n  54|     })\n  55|   | Omit<ApiResponseSchemaHost, 'status'>;\n  56| \n  57| /**\n  58|  * @publicApi\n  59|  */\n  60| export function ApiResponse(\n  61|   options: ApiResponseOptions,\n  62|   { overrideExisting } = { overrideExisting: true }\n  63| ): MethodDecorator & ClassDecorator {\n  64|   const apiResponseMetadata = options as ApiResponseMetadata;\n  65| \n  66|   const [type, isArray] = getTypeIsArrayTuple(\n  67|     apiResponseMetadata.type,\n  68|     apiResponseMetadata.isArray\n  69|   );\n  70| \n  71|   apiResponseMetadata.type = type;\n  72|   apiResponseMetadata.isArray = isArray;\n  73|   options.description = options.description ? options.description : '';\n  74| \n  75|   const statusKey = options.status || 'default';\n  76|   const incomingEntry = omit(options, 'status');\n  77|   return (\n  78|     target: object,\n  79|     key?: string | symbol,\n  80|     descriptor?: TypedPropertyDescriptor<any>\n... 167 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          }
+        },
+        {
+          "nodeId": "analyst",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-23T12:04:25.624Z",
+          "endedAt": "2026-12-23T12:04:25.627Z",
+          "input": "ITEM: lib/decorators/api-response.decorator.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L165: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.\n- L175: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/extra/swagger-shim.ts [REJECT]: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/utils/enum.utils.ts [REJECT]: ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7773 L165: Prefer `Number.isNaN` over `isNaN`.\n- typescript:S7737 L62: Do not use an object literal as default.\nFILE CONTENT (first 80 of 247 lines; line numbers on the left):\n   1| import { HttpStatus, Type } from '@nestjs/common';\n   2| import omit from 'es-toolkit/compat/omit';\n   3| import { DECORATORS } from '../constants.js';\n   4| import {\n   5|   ReferenceObject,\n   6|   ResponseObject,\n   7|   SchemaObject\n   8| } from '../interfaces/open-api-spec.interface.js';\n   9| import { StandardSchemaObject } from '../interfaces/swagger-document-options.interface.js';\n  10| import { getTypeIsArrayTuple } from './helpers.js';\n  11| \n  12| type ApiResponseExampleValue = any;\n  13| \n  14| export interface ApiResponseExamples {\n  15|   summary: string;\n  16|   value: ApiResponseExampleValue;\n  17| }\n  18| \n  19| export interface ApiResponseCommonMetadata extends Omit<\n  20|   ResponseObject,\n  21|   'description'\n  22| > {\n  23|   status?: number | 'default' | '1XX' | '2XX' | '3XX' | '4XX' | '5XX';\n  24|   type?: Type<unknown> | Function | [Function] | string;\n  25|   standardSchema?: StandardSchemaObject;\n  26|   isArray?: boolean;\n  27|   description?: string;\n  28|   nullable?: boolean;\n  29| }\n  30| \n  31| export type ApiResponseMetadata =\n  32|   | (ApiResponseCommonMetadata & { example?: ApiResponseExampleValue })\n  33|   | (ApiResponseCommonMetadata & {\n  34|       examples?: { [key: string]: ApiResponseExamples };\n  35|     });\n  36| \n  37| export interface ApiResponseSchemaHost extends Omit<\n  38|   ResponseObject,\n  39|   'description'\n  40| > {\n  41|   schema: SchemaObject & Partial<ReferenceObject>;\n  42|   status?: number | 'default' | '1XX' | '2XX' | '3XX' | '4XX' | '5XX';\n  43|   description?: string;\n  44| }\n  45| \n  46| export type ApiResponseOptions = ApiResponseMetadata | ApiResponseSchemaHost;\n  47| \n  48| export type ApiResponseNoStatusOptions =\n  49|   | (Omit<ApiResponseCommonMetadata, 'status'> & {\n  50|       example?: ApiResponseExampleValue;\n  51|     })\n  52|   | (Omit<ApiResponseCommonMetadata, 'status'> & {\n  53|       examples?: { [key: string]: ApiResponseExamples };\n  54|     })\n  55|   | Omit<ApiResponseSchemaHost, 'status'>;\n  56| \n  57| /**\n  58|  * @publicApi\n  59|  */\n  60| export function ApiResponse(\n  61|   options: ApiResponseOptions,\n  62|   { overrideExisting } = { overrideExisting: true }\n  63| ): MethodDecorator & ClassDecorator {\n  64|   const apiResponseMetadata = options as ApiResponseMetadata;\n  65| \n  66|   const [type, isArray] = getTypeIsArrayTuple(\n  67|     apiResponseMetadata.type,\n  68|     apiResponseMetadata.isArray\n  69|   );\n  70| \n  71|   apiResponseMetadata.type = type;\n  72|   apiResponseMetadata.isArray = isArray;\n  73|   options.description = options.description ? options.description : '';\n  74| \n  75|   const statusKey = options.status || 'default';\n  76|   const incomingEntry = omit(options, 'status');\n  77|   return (\n  78|     target: object,\n  79|     key?: string | symbol,\n  80|     descriptor?: TypedPropertyDescriptor<any>\n... 167 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
+          "output": {
+            "id": "run_26261109-2ac3-4b25-a70a-1292c9513091",
+            "agentId": "ratchet-analyst",
+            "sessionId": "session_b901d2b9-e5df-4e3b-9110-8c8675590353",
+            "traceId": "trace_3b363de9-33a6-4a41-a07b-8a60b972b543",
+            "content": "{\"plan\":\"Do not edit automatically.\",\"risk\":\"HIGH\",\"verdict\":\"NEEDS_HUMAN\",\"reasons\":[\"risk signal: Reflect\"],\"source\":\"scripted\"}",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_26261109-2ac3-4b25-a70a-1292c9513091",
+          "runtimeTraceId": "trace_3b363de9-33a6-4a41-a07b-8a60b972b543"
+        },
+        {
+          "nodeId": "typist",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-23T12:04:25.629Z",
+          "endedAt": "2026-12-23T12:04:25.639Z",
+          "input": {
+            "id": "run_26261109-2ac3-4b25-a70a-1292c9513091",
+            "agentId": "ratchet-analyst",
+            "sessionId": "session_b901d2b9-e5df-4e3b-9110-8c8675590353",
+            "traceId": "trace_3b363de9-33a6-4a41-a07b-8a60b972b543",
+            "content": "{\"plan\":\"Do not edit automatically.\",\"risk\":\"HIGH\",\"verdict\":\"NEEDS_HUMAN\",\"reasons\":[\"risk signal: Reflect\"],\"source\":\"scripted\"}",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_b41480f6-fc88-4da0-9009-d1985a32864c",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": true,
+              "changed": false,
+              "note": "analyst needs human"
+            },
+            "metadata": {
+              "durationMs": 9
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_b41480f6-fc88-4da0-9009-d1985a32864c",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": true,
+              "changed": false,
+              "note": "analyst needs human"
+            },
+            "metadata": {
+              "durationMs": 9
+            }
+          }
+        },
+        {
+          "nodeId": "court",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-23T12:04:25.641Z",
+          "endedAt": "2026-12-23T12:04:25.771Z",
+          "input": {
+            "id": "tool_call_b41480f6-fc88-4da0-9009-d1985a32864c",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": true,
+              "changed": false,
+              "note": "analyst needs human"
+            },
+            "metadata": {
+              "durationMs": 9
+            }
+          },
+          "output": {
+            "id": "tool_call_d00b79a1-82b4-4757-9d81-dab2945f2ca8",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "NEEDS_HUMAN",
+              "reasons": [
+                "risk signal: Reflect"
+              ],
+              "cheat": [],
+              "receiptId": "c61350df85d12efb"
+            },
+            "metadata": {
+              "durationMs": 129
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_d00b79a1-82b4-4757-9d81-dab2945f2ca8",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "NEEDS_HUMAN",
+              "reasons": [
+                "risk signal: Reflect"
+              ],
+              "cheat": [],
+              "receiptId": "c61350df85d12efb"
+            },
+            "metadata": {
+              "durationMs": 129
+            }
+          }
+        },
+        {
+          "nodeId": "gate",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-23T12:04:25.775Z",
+          "endedAt": "2026-12-23T12:04:25.798Z",
+          "input": {
+            "id": "tool_call_d00b79a1-82b4-4757-9d81-dab2945f2ca8",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "NEEDS_HUMAN",
+              "reasons": [
+                "risk signal: Reflect"
+              ],
+              "cheat": [],
+              "receiptId": "c61350df85d12efb"
+            },
+            "metadata": {
+              "durationMs": 129
+            }
+          },
+          "output": {
+            "id": "tool_call_2c0ea083-0388-4692-b808-d8ca512e38bc",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "NEEDS_HUMAN",
+              "reasons": [
+                "risk signal: Reflect"
+              ],
+              "receiptId": "c61350df85d12efb"
+            },
+            "metadata": {
+              "durationMs": 22
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_2c0ea083-0388-4692-b808-d8ca512e38bc",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "NEEDS_HUMAN",
+              "reasons": [
+                "risk signal: Reflect"
+              ],
+              "receiptId": "c61350df85d12efb"
+            },
+            "metadata": {
+              "durationMs": 22
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-23T12:04:25.801Z",
+          "endedAt": "2026-12-23T12:04:25.802Z",
+          "input": {
+            "id": "tool_call_2c0ea083-0388-4692-b808-d8ca512e38bc",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "NEEDS_HUMAN",
+              "reasons": [
+                "risk signal: Reflect"
+              ],
+              "receiptId": "c61350df85d12efb"
+            },
+            "metadata": {
+              "durationMs": 22
+            }
+          },
+          "output": {
+            "id": "tool_call_2c0ea083-0388-4692-b808-d8ca512e38bc",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "NEEDS_HUMAN",
+              "reasons": [
+                "risk signal: Reflect"
+              ],
+              "receiptId": "c61350df85d12efb"
+            },
+            "metadata": {
+              "durationMs": 22
+            }
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "246a907eabfa806e91bd88e87a4b1cee645d3d73f85e38e60820b22573682e6b"
+  }
+}

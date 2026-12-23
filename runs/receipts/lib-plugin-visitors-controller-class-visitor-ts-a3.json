@@ -1,0 +1,57 @@
+{
+  "receiptId": "78141a2d01d1bb60",
+  "ts": "2026-12-23T12:06:28.977Z",
+  "runId": "noImplicitAny-20261223115854",
+  "itemId": "lib/plugin/visitors/controller-class.visitor.ts",
+  "file": "lib/plugin/visitors/controller-class.visitor.ts",
+  "attempt": 3,
+  "verdict": "REJECT",
+  "reasons": [
+    "ratchet: lib/plugin/visitors/controller-class.visitor.ts stage errors did not decrease (2 -> 2)"
+  ],
+  "beforeHash": "10a4f397ca01b871b83fb28a3c571d2d1cf5c2ba6d40c7dfd0f22fc2aca421e3",
+  "afterHash": "cd462eaa7d279cf9d690b62b8116b8f9871875efcd10a800ba03b12ca3ec688e",
+  "emitHashBefore": "0a1cdce161f1f9a2b93e166d7502b69176f1d187dc758eca65dd925d1d2b066e",
+  "emitHashAfter": "0a1cdce161f1f9a2b93e166d7502b69176f1d187dc758eca65dd925d1d2b066e",
+  "emitIdentical": true,
+  "tsc": {
+    "fileBefore": 2,
+    "fileAfter": 2,
+    "projectBefore": 225,
+    "projectAfter": 225
+  },
+  "anyCount": {
+    "before": 2,
+    "after": 2
+  },
+  "complexity": {
+    "before": 110,
+    "after": 110
+  },
+  "cheat": [],
+  "tests": {
+    "baselinePassed": true,
+    "ran": false,
+    "passed": false,
+    "total": 0,
+    "durationMs": 0
+  },
+  "sonar": {
+    "gate": "NONE",
+    "newIssues": 0
+  },
+  "typist": {
+    "provider": "tirion",
+    "exitCode": 1,
+    "durationMs": 2160,
+    "changed": false,
+    "note": "tirion exited 1"
+  },
+  "analyst": {
+    "source": "scripted",
+    "verdict": "PROCEED",
+    "risk": "LOW"
+  },
+  "model": "scripted-analyst (rules-based)",
+  "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac"
+}

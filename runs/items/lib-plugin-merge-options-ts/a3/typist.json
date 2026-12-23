@@ -1,0 +1,10 @@
+{
+  "provider": "tirion",
+  "exitCode": 1,
+  "durationMs": 2234,
+  "changed": false,
+  "timedOut": false,
+  "note": "tirion exited 1",
+  "stdoutLog": "runs\\tirion\\lib-plugin-merge-options-ts-a3.stdout.log",
+  "stderrLog": "runs\\tirion\\lib-plugin-merge-options-ts-a3.stderr.log"
+}

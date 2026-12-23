@@ -1,0 +1,12 @@
+{
+  "createdAt": "2026-12-23T12:00:02.852Z",
+  "stage": "noImplicitAny",
+  "filesInScope": 303,
+  "queuedFiles": 46,
+  "totalErrors": 283,
+  "stageErrors": 225,
+  "explicitAnyInScope": 725,
+  "suppressionInScope": 7,
+  "testsPassed": true,
+  "testCommand": "npm test --silent"
+}

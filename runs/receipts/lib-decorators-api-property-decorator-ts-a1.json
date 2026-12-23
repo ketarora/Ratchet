@@ -1,0 +1,57 @@
+{
+  "receiptId": "16099f789a112748",
+  "ts": "2026-12-23T12:04:26.906Z",
+  "runId": "noImplicitAny-20261223115854",
+  "itemId": "lib/decorators/api-property.decorator.ts",
+  "file": "lib/decorators/api-property.decorator.ts",
+  "attempt": 1,
+  "verdict": "NEEDS_HUMAN",
+  "reasons": [
+    "risk signal: Reflect"
+  ],
+  "beforeHash": "0d9c4de7491f30da5a95651ce34aeab549a47d7a85db2f6177dfa46e4cde7e78",
+  "afterHash": "36d197217fbb07a0d027e952d5bcd543bfcde5dbfcdf23c02bd1b1eaec845f00",
+  "emitHashBefore": "22013cbc55862e4d180b0deb66af0a3455177e43bf000f99b01551e60a3c42f3",
+  "emitHashAfter": "22013cbc55862e4d180b0deb66af0a3455177e43bf000f99b01551e60a3c42f3",
+  "emitIdentical": true,
+  "tsc": {
+    "fileBefore": 1,
+    "fileAfter": 1,
+    "projectBefore": 225,
+    "projectAfter": 225
+  },
+  "anyCount": {
+    "before": 4,
+    "after": 4
+  },
+  "complexity": {
+    "before": 19,
+    "after": 19
+  },
+  "cheat": [],
+  "tests": {
+    "baselinePassed": true,
+    "ran": false,
+    "passed": false,
+    "total": 0,
+    "durationMs": 0
+  },
+  "sonar": {
+    "gate": "NONE",
+    "newIssues": 0
+  },
+  "typist": {
+    "provider": "tirion",
+    "exitCode": null,
+    "durationMs": 0,
+    "changed": false,
+    "note": "analyst needs human"
+  },
+  "analyst": {
+    "source": "scripted",
+    "verdict": "NEEDS_HUMAN",
+    "risk": "HIGH"
+  },
+  "model": "scripted-analyst (rules-based)",
+  "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac"
+}

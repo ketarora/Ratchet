@@ -1,0 +1,7 @@
+{
+  "outcome": "REJECT",
+  "reasons": [
+    "ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)"
+  ],
+  "receiptId": "d76e8e84984365ce"
+}

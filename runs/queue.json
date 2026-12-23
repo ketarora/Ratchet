@@ -1,0 +1,1060 @@
+[
+  {
+    "id": "lib/extra/swagger-shim.ts",
+    "file": "lib/extra/swagger-shim.ts",
+    "stageErrors": 1,
+    "depth": 0,
+    "imports": [],
+    "errorLines": [
+      "L262: TS7010 'refs', which lacks return-type annotation, implicitly has an 'any[]' return type."
+    ],
+    "riskSignals": [],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/utils/reverse-object-keys.util.ts",
+    "file": "lib/utils/reverse-object-keys.util.ts",
+    "stageErrors": 1,
+    "depth": 0,
+    "imports": [],
+    "errorLines": [
+      "L7: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'."
+    ],
+    "riskSignals": [],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/plugin/merge-options.ts",
+    "file": "lib/plugin/merge-options.ts",
+    "stageErrors": 1,
+    "depth": 1,
+    "imports": [
+      "lib/plugin/plugin-debug-logger.ts"
+    ],
+    "errorLines": [
+      "L83: TS7006 Parameter 'pattern' implicitly has an 'any' type."
+    ],
+    "riskSignals": [],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/plugin/utils/plugin-utils.ts",
+    "file": "lib/plugin/utils/plugin-utils.ts",
+    "stageErrors": 3,
+    "depth": 2,
+    "imports": [
+      "lib/plugin/merge-options.ts",
+      "lib/plugin/utils/ast-utils.ts"
+    ],
+    "errorLines": [
+      "L679: TS7034 Variable 'parentType' implicitly has type 'any' in some locations where its type cannot be determined.",
+      "L696: TS7005 Variable 'parentType' implicitly has an 'any' type.",
+      "L696: TS7005 Variable 'parentType' implicitly has an 'any' type."
+    ],
+    "riskSignals": [],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/plugin/utils/ast-utils.ts",
+    "file": "lib/plugin/utils/ast-utils.ts",
+    "stageErrors": 3,
+    "depth": 3,
+    "imports": [
+      "lib/plugin/utils/plugin-utils.ts"
+    ],
+    "errorLines": [
+      "L304: TS7034 Variable 'tagResults' implicitly has type 'any[]' in some locations where its type cannot be determined.",
+      "L338: TS7005 Variable 'tagResults' implicitly has an 'any[]' type.",
+      "L341: TS7010 'getDecoratorArguments', which lacks return-type annotation, implicitly has an 'any[] | NodeArray<Expression>' return type."
+    ],
+    "riskSignals": [],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/utils/enum.utils.ts",
+    "file": "lib/utils/enum.utils.ts",
+    "stageErrors": 2,
+    "depth": 3,
+    "imports": [
+      "lib/interfaces/open-api-spec.interface.ts",
+      "lib/interfaces/schema-object-metadata.interface.ts",
+      "lib/types/swagger-enum.type.ts"
+    ],
+    "errorLines": [
+      "L37: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.",
+      "L155: TS7053 Element implicitly has an 'any' type because expression of type '\"enum\"' can't be used to index type 'SchemaObject | ReferenceObject'."
+    ],
+    "riskSignals": [],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/decorators/helpers.ts",
+    "file": "lib/decorators/helpers.ts",
+    "stageErrors": 2,
+    "depth": 4,
+    "imports": [
+      "lib/constants.ts",
+      "lib/plugin/plugin-constants.ts",
+      "lib/utils/enum.utils.ts",
+      "lib/utils/is-built-in-type.util.ts"
+    ],
+    "errorLines": [
+      "L85: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.",
+      "L120: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'."
+    ],
+    "riskSignals": [
+      "Reflect"
+    ],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/decorators/api-response.decorator.ts",
+    "file": "lib/decorators/api-response.decorator.ts",
+    "stageErrors": 2,
+    "depth": 5,
+    "imports": [
+      "lib/constants.ts",
+      "lib/decorators/helpers.ts",
+      "lib/interfaces/open-api-spec.interface.ts",
+      "lib/interfaces/swagger-document-options.interface.ts"
+    ],
+    "errorLines": [
+      "L165: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.",
+      "L175: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'."
+    ],
+    "riskSignals": [
+      "Reflect"
+    ],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/decorators/api-property.decorator.ts",
+    "file": "lib/decorators/api-property.decorator.ts",
+    "stageErrors": 1,
+    "depth": 5,
+    "imports": [
+      "lib/constants.ts",
+      "lib/decorators/helpers.ts",
+      "lib/interfaces/enum-schema-attributes.interface.ts",
+      "lib/interfaces/schema-object-metadata.interface.ts",
+      "lib/utils/enum.utils.ts"
+    ],
+    "errorLines": [
+      "L149: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ApiPropertyOptions'."
+    ],
+    "riskSignals": [
+      "Reflect"
+    ],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/services/model-properties-accessor.ts",
+    "file": "lib/services/model-properties-accessor.ts",
+    "stageErrors": 3,
+    "depth": 6,
+    "imports": [
+      "lib/constants.ts",
+      "lib/decorators/api-property.decorator.ts",
+      "lib/plugin/plugin-constants.ts"
+    ],
+    "errorLines": [
+      "L18: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Type<unknown>'.",
+      "L198: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.",
+      "L253: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'."
+    ],
+    "riskSignals": [
+      "Reflect"
+    ],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/explorers/api-operation.explorer.ts",
+    "file": "lib/explorers/api-operation.explorer.ts",
+    "stageErrors": 2,
+    "depth": 6,
+    "imports": [
+      "lib/constants.ts",
+      "lib/decorators/api-operation.decorator.ts",
+      "lib/plugin/plugin-constants.ts"
+    ],
+    "errorLines": [
+      "L31: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.",
+      "L36: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'."
+    ],
+    "riskSignals": [
+      "Reflect"
+    ],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/plugin/visitors/model-class.visitor.ts",
+    "file": "lib/plugin/visitors/model-class.visitor.ts",
+    "stageErrors": 17,
+    "depth": 7,
+    "imports": [
+      "lib/decorators/index.ts",
+      "lib/plugin/merge-options.ts",
+      "lib/plugin/plugin-constants.ts",
+      "lib/plugin/plugin-debug-logger.ts",
+      "lib/plugin/utils/ast-utils.ts",
+      "lib/plugin/utils/module-format.util.ts",
+      "lib/plugin/utils/plugin-utils.ts",
+      "lib/plugin/utils/type-reference-to-identifier.util.ts",
+      "lib/plugin/visitors/abstract.visitor.ts",
+      "lib/services/decorators-properties.ts"
+    ],
+    "errorLines": [
+      "L1003: TS7034 Variable 'assignments' implicitly has type 'any[]' in some locations where its type cannot be determined.",
+      "L1012: TS7005 Variable 'assignments' implicitly has an 'any[]' type.",
+      "L1015: TS7034 Variable 'result' implicitly has type 'any[]' in some locations where its type cannot be determined.",
+      "L1019: TS7005 Variable 'result' implicitly has an 'any[]' type.",
+      "L1049: TS7005 Variable 'assignments' implicitly has an 'any[]' type.",
+      "L1060: TS7005 Variable 'assignments' implicitly has an 'any[]' type.",
+      "L1078: TS7005 Variable 'assignments' implicitly has an 'any[]' type.",
+      "L1081: TS7034 Variable 'result' implicitly has type 'any[]' in some locations where its type cannot be determined.",
+      "L1085: TS7005 Variable 'result' implicitly has an 'any[]' type.",
+      "L1109: TS7005 Variable 'assignments' implicitly has an 'any[]' type.",
+      "L1130: TS7005 Variable 'assignments' implicitly has an 'any[]' type.",
+      "L1138: TS7005 Variable 'assignments' implicitly has an 'any[]' type.",
+      "L1145: TS7005 Variable 'assignments' implicitly has an 'any[]' type.",
+      "L1148: TS7034 Variable 'result' implicitly has type 'any[]' in some locations where its type cannot be determined.",
+      "L1152: TS7005 Variable 'result' implicitly has an 'any[]' type.",
+      "L1184: TS7005 Variable 'assignments' implicitly has an 'any[]' type.",
+      "L1217: TS7005 Variable 'assignments' implicitly has an 'any[]' type."
+    ],
+    "riskSignals": [],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/type-helpers/mapped-types.utils.ts",
+    "file": "lib/type-helpers/mapped-types.utils.ts",
+    "stageErrors": 5,
+    "depth": 7,
+    "imports": [
+      "lib/constants.ts",
+      "lib/plugin/plugin-constants.ts",
+      "lib/services/model-properties-accessor.ts"
+    ],
+    "errorLines": [
+      "L73: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.",
+      "L88: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.",
+      "L89: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.",
+      "L90: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.",
+      "L98: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'."
+    ],
+    "riskSignals": [
+      "Reflect",
+      "Object.defineProperty"
+    ],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/document-builder.ts",
+    "file": "lib/document-builder.ts",
+    "stageErrors": 3,
+    "depth": 7,
+    "imports": [
+      "lib/decorators/api-response.decorator.ts",
+      "lib/decorators/helpers.ts",
+      "lib/fixtures/document.base.ts",
+      "lib/interfaces/global-metadata.interface.ts",
+      "lib/interfaces/index.ts",
+      "lib/interfaces/open-api-spec.interface.ts"
+    ],
+    "errorLines": [
+      "L108: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ServerObject'.",
+      "L165: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Omit<OpenAPIObject, \"paths\"> & GlobalMetadataHost'.",
+      "L167: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'InfoObject'."
+    ],
+    "riskSignals": [],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/plugin/visitors/controller-class.visitor.ts",
+    "file": "lib/plugin/visitors/controller-class.visitor.ts",
+    "stageErrors": 2,
+    "depth": 7,
+    "imports": [
+      "lib/decorators/index.ts",
+      "lib/plugin/merge-options.ts",
+      "lib/plugin/plugin-constants.ts",
+      "lib/plugin/utils/ast-utils.ts",
+      "lib/plugin/utils/module-format.util.ts",
+      "lib/plugin/utils/plugin-utils.ts",
+      "lib/plugin/utils/type-reference-to-identifier.util.ts",
+      "lib/plugin/visitors/abstract.visitor.ts"
+    ],
+    "errorLines": [
+      "L789: TS7034 Variable 'properties' implicitly has type 'any[]' in some locations where its type cannot be determined.",
+      "L792: TS7005 Variable 'properties' implicitly has an 'any[]' type."
+    ],
+    "riskSignals": [],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/type-helpers/deep-partial-type.helper.ts",
+    "file": "lib/type-helpers/deep-partial-type.helper.ts",
+    "stageErrors": 3,
+    "depth": 8,
+    "imports": [
+      "lib/decorators/index.ts",
+      "lib/plugin/metadata-loader.ts",
+      "lib/plugin/plugin-constants.ts",
+      "lib/services/model-properties-accessor.ts",
+      "lib/type-helpers/mapped-types.utils.ts"
+    ],
+    "errorLines": [
+      "L68: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.",
+      "L200: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'typeof DeepPartialTypeClass'.",
+      "L201: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'typeof DeepPartialTypeClass'."
+    ],
+    "riskSignals": [],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/type-helpers/omit-type.helper.ts",
+    "file": "lib/type-helpers/omit-type.helper.ts",
+    "stageErrors": 2,
+    "depth": 8,
+    "imports": [
+      "lib/decorators/index.ts",
+      "lib/plugin/metadata-loader.ts",
+      "lib/plugin/plugin-constants.ts",
+      "lib/services/model-properties-accessor.ts",
+      "lib/type-helpers/mapped-types.utils.ts"
+    ],
+    "errorLines": [
+      "L70: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'typeof OmitTypeClass'.",
+      "L71: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'typeof OmitTypeClass'."
+    ],
+    "riskSignals": [],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/type-helpers/partial-type.helper.ts",
+    "file": "lib/type-helpers/partial-type.helper.ts",
+    "stageErrors": 2,
+    "depth": 8,
+    "imports": [
+      "lib/decorators/index.ts",
+      "lib/plugin/metadata-loader.ts",
+      "lib/plugin/plugin-constants.ts",
+      "lib/services/model-properties-accessor.ts",
+      "lib/type-helpers/mapped-types.utils.ts"
+    ],
+    "errorLines": [
+      "L92: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'typeof PartialTypeClass'.",
+      "L93: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'typeof PartialTypeClass'."
+    ],
+    "riskSignals": [],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/type-helpers/pick-type.helper.ts",
+    "file": "lib/type-helpers/pick-type.helper.ts",
+    "stageErrors": 2,
+    "depth": 8,
+    "imports": [
+      "lib/decorators/index.ts",
+      "lib/plugin/metadata-loader.ts",
+      "lib/plugin/plugin-constants.ts",
+      "lib/services/model-properties-accessor.ts",
+      "lib/type-helpers/mapped-types.utils.ts"
+    ],
+    "errorLines": [
+      "L70: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'typeof PickTypeClass'.",
+      "L71: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'typeof PickTypeClass'."
+    ],
+    "riskSignals": [],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/type-helpers/intersection-type.helper.ts",
+    "file": "lib/type-helpers/intersection-type.helper.ts",
+    "stageErrors": 1,
+    "depth": 8,
+    "imports": [
+      "lib/constants.ts",
+      "lib/decorators/api-property.decorator.ts",
+      "lib/decorators/index.ts",
+      "lib/plugin/metadata-loader.ts",
+      "lib/plugin/plugin-constants.ts",
+      "lib/services/model-properties-accessor.ts",
+      "lib/type-helpers/mapped-types.utils.ts"
+    ],
+    "errorLines": [
+      "L67: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'typeof PluginMetadataHolder'."
+    ],
+    "riskSignals": [
+      "Reflect",
+      "Object.defineProperty"
+    ],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/services/schema-object-factory.ts",
+    "file": "lib/services/schema-object-factory.ts",
+    "stageErrors": 22,
+    "depth": 10,
+    "imports": [
+      "lib/constants.ts",
+      "lib/decorators/helpers.ts",
+      "lib/decorators/index.ts",
+      "lib/explorers/api-extra-models.explorer.ts",
+      "lib/interfaces/open-api-spec.interface.ts",
+      "lib/interfaces/schema-object-metadata.interface.ts",
+      "lib/interfaces/swagger-document-options.interface.ts",
+      "lib/services/model-properties-accessor.ts",
+      "lib/services/parameter-metadata-accessor.ts",
+      "lib/services/standard-schema-openapi.converter.ts",
+      "lib/services/swagger-types-mapper.ts",
+      "lib/types/swagger-enum.type.ts",
+      "lib/utils/enum.utils.ts",
+      "lib/utils/get-class-extensions.util.ts",
+      "lib/utils/index.ts",
+      "lib/utils/is-body-parameter.util.ts",
+      "lib/utils/is-built-in-type.util.ts",
+      "lib/utils/is-date-ctor.util.ts",
+      "lib/utils/wrap-ref-in-all-of.util.ts"
+    ],
+    "errorLines": [
+      "L268: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ParameterObject & ParamWithTypeMetadata'.",
+      "L269: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ in: string; required: boolean; name: string; description?: string; deprecated?: boolean; allowEmptyValue?: boolean; style?: ParameterStyle; explode?: boolean; allowReserved?: boolean; schema?: SchemaObject | ReferenceObject; examples?: Record<...>; example?: any; content?: ContentObject; }'.",
+      "L407: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ReferenceObject | ParameterObject | SchemaObjectMetadata | (SchemaObject & { selfRequired?: boolean; })'.",
+      "L429: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'SchemaObject'.",
+      "L430: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ReferenceObject | ParameterObject | SchemaObjectMetadata | (SchemaObject & { selfRequired?: boolean; })'.",
+      "L431: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ReferenceObject | ParameterObject | SchemaObjectMetadata | (SchemaObject & { selfRequired?: boolean; })'.",
+      "L440: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'SchemaObjectMetadata'.",
+      "L620: TS7053 Element implicitly has an 'any' type because expression of type '\"items\"' can't be used to index type 'SchemaObject | ReferenceObject'.",
+      "L621: TS7053 Element implicitly has an 'any' type because expression of type '\"items\"' can't be used to index type 'SchemaObject | ReferenceObject'.",
+      "L622: TS7053 Element implicitly has an 'any' type because expression of type '\"enum\"' can't be used to index type 'SchemaObject | ReferenceObject'.",
+      "L645: TS7053 Element implicitly has an 'any' type because expression of type '\"items\"' can't be used to index type 'SchemaObject | ReferenceObject'.",
+      "L675: TS7053 Element implicitly has an 'any' type because expression of type '\"type\"' can't be used to index type 'SchemaObject | ReferenceObject'.",
+      "L683: TS7053 Element implicitly has an 'any' type because expression of type '\"enum\"' can't be used to index type 'SchemaObject | ReferenceObject'.",
+      "L829: TS7034 Variable 'required' implicitly has type 'any[]' in some locations where its type cannot be determined.",
+      "L861: TS7053 Element implicitly has an 'any' type because expression of type '\"required\"' can't be used to index type 'ReferenceObject | ParameterObject | SchemaObjectMetadata | (SchemaObject & { selfRequired?: boolean; })'.",
+      "L862: TS7053 Element implicitly has an 'any' type because expression of type '\"required\"' can't be used to index type 'ReferenceObject | ParameterObject | SchemaObjectMetadata | (SchemaObject & { selfRequired?: boolean; })'.",
+      "L867: TS7053 Element implicitly has an 'any' type because expression of type '\"required\"' can't be used to index type 'ReferenceObject | ParameterObject | SchemaObjectMetadata | (SchemaObject & { selfRequired?: boolean; })'.",
+      "L876: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.",
+      "L891: TS7005 Variable 'required' implicitly has an 'any[]' type.",
+      "L1193: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.",
+      "L1274: TS7053 Element implicitly has an 'any' type because expression of type '\"items\"' can't be used to index type 'SchemaObject | ReferenceObject'.",
+      "L1275: TS7053 Element implicitly has an 'any' type because expression of type '\"type\"' can't be used to index type 'SchemaObject | ReferenceObject'."
+    ],
+    "riskSignals": [
+      "Reflect"
+    ],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/explorers/api-response.explorer.ts",
+    "file": "lib/explorers/api-response.explorer.ts",
+    "stageErrors": 3,
+    "depth": 12,
+    "imports": [
+      "lib/constants.ts",
+      "lib/decorators/index.ts",
+      "lib/interfaces/global-metadata.interface.ts",
+      "lib/interfaces/open-api-spec.interface.ts",
+      "lib/plugin/plugin-constants.ts",
+      "lib/services/response-object-factory.ts",
+      "lib/utils/merge-and-uniq.util.ts"
+    ],
+    "errorLines": [
+      "L170: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.",
+      "L175: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.",
+      "L192: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Type<unknown>'."
+    ],
+    "riskSignals": [
+      "Reflect"
+    ],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/swagger-explorer.ts",
+    "file": "lib/swagger-explorer.ts",
+    "stageErrors": 4,
+    "depth": 13,
+    "imports": [
+      "lib/constants.ts",
+      "lib/explorers/api-callbacks.explorer.ts",
+      "lib/explorers/api-exclude-controller.explorer.ts",
+      "lib/explorers/api-exclude-endpoint.explorer.ts",
+      "lib/explorers/api-extra-models.explorer.ts",
+      "lib/explorers/api-headers.explorer.ts",
+      "lib/explorers/api-include-endpoint.explorer.ts",
+      "lib/explorers/api-operation.explorer.ts",
+      "lib/explorers/api-parameters.explorer.ts",
+      "lib/explorers/api-response.explorer.ts",
+      "lib/explorers/api-security.explorer.ts",
+      "lib/explorers/api-use-tags.explorer.ts",
+      "lib/interfaces/denormalized-doc-resolvers.interface.ts",
+      "lib/interfaces/denormalized-doc.interface.ts",
+      "lib/interfaces/global-metadata.interface.ts",
+      "lib/interfaces/index.ts",
+      "lib/interfaces/open-api-spec.interface.ts",
+      "lib/interfaces/swagger-document-options.interface.ts",
+      "lib/services/mimetype-content-wrapper.ts",
+      "lib/services/response-object-factory.ts",
+      "lib/services/schema-object-factory.ts",
+      "lib/utils/get-class-extensions.util.ts",
+      "lib/utils/is-body-parameter.util.ts",
+      "lib/utils/is-same-parameter.util.ts",
+      "lib/utils/merge-and-uniq.util.ts"
+    ],
+    "errorLines": [
+      "L215: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Type<unknown>'.",
+      "L233: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Type<unknown>'.",
+      "L676: TS7023 'deepMergeMetadata' implicitly has return type 'any' because it does not have a return type annotation and is referenced directly or indirectly in one of its return expressions.",
+      "L685: TS7024 Function implicitly has return type 'any' because it does not have a return type annotation and is referenced directly or indirectly in one of its return expressions."
+    ],
+    "riskSignals": [
+      "Reflect"
+    ],
+    "isTestFile": false
+  },
+  {
+    "id": "lib/swagger-module.ts",
+    "file": "lib/swagger-module.ts",
+    "stageErrors": 2,
+    "depth": 15,
+    "imports": [
+      "lib/interfaces/global-metadata.interface.ts",
+      "lib/interfaces/index.ts",
+      "lib/plugin/metadata-loader.ts",
+      "lib/swagger-scanner.ts",
+      "lib/swagger-ui/index.ts",
+      "lib/utils/assign-two-levels-deep.ts",
+      "lib/utils/get-global-prefix.ts",
+      "lib/utils/is-oas31-or-later.util.ts",
+      "lib/utils/is-oas32-or-later.util.ts",
+      "lib/utils/normalize-rel-path.ts",
+      "lib/utils/nullable-to-oas31.util.ts",
+      "lib/utils/remove-dangling-links.util.ts",
+      "lib/utils/resolve-path.util.ts",
+      "lib/utils/strip-last-slash.util.ts",
+      "lib/utils/validate-global-prefix.util.ts",
+      "lib/utils/validate-path.util.ts"
+    ],
+    "errorLines": [
+      "L201: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'PathItemObject'.",
+      "L276: TS7006 Parameter 'instance' implicitly has an 'any' type."
+    ],
+    "riskSignals": [],
+    "isTestFile": false
+  },
+  {
+    "id": "test/plugin/helpers/metadata-printer.ts",
+    "file": "test/plugin/helpers/metadata-printer.ts",
+    "stageErrors": 1,
+    "depth": 0,
+    "imports": [],
+    "errorLines": [
+      "L1: TS7016 Could not find a declaration file for module 'prettier-v2'. 'D:/Download/HACK NIGHTS/HACK NIGHTS/swagger/node_modules/prettier-v2/index.js' implicitly has an 'any' type."
+    ],
+    "riskSignals": [],
+    "isTestFile": true
+  },
+  {
+    "id": "test/services/standard-schema-openapi.converter.spec.ts",
+    "file": "test/services/standard-schema-openapi.converter.spec.ts",
+    "stageErrors": 2,
+    "depth": 4,
+    "imports": [
+      "lib/interfaces/index.ts",
+      "lib/interfaces/open-api-spec.interface.ts",
+      "lib/services/standard-schema-openapi.converter.ts"
+    ],
+    "errorLines": [
+      "L1196: TS7006 Parameter 'schema' implicitly has an 'any' type.",
+      "L1197: TS7031 Binding element 'schemaType' implicitly has an 'any' type."
+    ],
+    "riskSignals": [],
+    "isTestFile": true
+  },
+  {
+    "id": "test/decorators/api-query.decorator.spec.ts",
+    "file": "test/decorators/api-query.decorator.spec.ts",
+    "stageErrors": 1,
+    "depth": 7,
+    "imports": [
+      "lib/constants.ts",
+      "lib/decorators/index.ts"
+    ],
+    "errorLines": [
+      "L17: TS7010 'service', which lacks return-type annotation, implicitly has an 'any' return type."
+    ],
+    "riskSignals": [
+      "Reflect"
+    ],
+    "isTestFile": true
+  },
+  {
+    "id": "test/plugin/readonly-visitor-project-refs.spec.ts",
+    "file": "test/plugin/readonly-visitor-project-refs.spec.ts",
+    "stageErrors": 6,
+    "depth": 9,
+    "imports": [
+      "lib/plugin/visitors/readonly.visitor.ts"
+    ],
+    "errorLines": [
+      "L62: TS7006 Parameter 'sf' implicitly has an 'any' type.",
+      "L63: TS7006 Parameter 'sf' implicitly has an 'any' type.",
+      "L67: TS7006 Parameter 'f' implicitly has an 'any' type.",
+      "L72: TS7006 Parameter 'f' implicitly has an 'any' type.",
+      "L82: TS7006 Parameter 'sf' implicitly has an 'any' type.",
+      "L87: TS7006 Parameter 'node' implicitly has an 'any' type."
+    ],
+    "riskSignals": [],
+    "isTestFile": true
+  },
+  {
+    "id": "test/plugin/controller-class-visitor.spec.ts",
+    "file": "test/plugin/controller-class-visitor.spec.ts",
+    "stageErrors": 3,
+    "depth": 9,
+    "imports": [
+      "lib/plugin/compiler-plugin.ts",
+      "test/plugin/fixtures/app.controller-api-operation-args.ts",
+      "test/plugin/fixtures/app.controller-api-operation-dedupe.ts",
+      "test/plugin/fixtures/app.controller-api-operation-tags.ts",
+      "test/plugin/fixtures/app.controller-api-response-error.ts",
+      "test/plugin/fixtures/app.controller-api-response.ts",
+      "test/plugin/fixtures/app.controller-optional-query.ts",
+      "test/plugin/fixtures/app.controller-param-description.ts",
+      "test/plugin/fixtures/app.controller-param-enum.ts",
+      "test/plugin/fixtures/app.controller-promise-prefix.ts",
+      "test/plugin/fixtures/app.controller-redirect.ts",
+      "test/plugin/fixtures/app.controller-tabs.ts",
+      "test/plugin/fixtures/app.controller-temporal.ts",
+      "test/plugin/fixtures/app.controller-throws-multiline.ts",
+      "test/plugin/fixtures/app.controller-throws-quotes.ts",
+      "test/plugin/fixtures/app.controller-without-modifiers.ts",
+      "test/plugin/fixtures/app.controller.ts"
+    ],
+    "errorLines": [
+      "L710: TS7011 Function expression, which lacks return-type annotation, implicitly has an 'any' return type.",
+      "L716: TS7011 Function expression, which lacks return-type annotation, implicitly has an 'any' return type.",
+      "L729: TS7011 Function expression, which lacks return-type annotation, implicitly has an 'any' return type."
+    ],
+    "riskSignals": [
+      "new Function()"
+    ],
+    "isTestFile": true
+  },
+  {
+    "id": "test/plugin/readonly-export-list.spec.ts",
+    "file": "test/plugin/readonly-export-list.spec.ts",
+    "stageErrors": 3,
+    "depth": 9,
+    "imports": [
+      "lib/plugin/metadata-loader.ts",
+      "lib/plugin/plugin-constants.ts",
+      "lib/plugin/visitors/readonly.visitor.ts"
+    ],
+    "errorLines": [
+      "L69: TS7053 Element implicitly has an 'any' type because expression of type 'any' can't be used to index type 'typeof ListedDto'.",
+      "L70: TS7053 Element implicitly has an 'any' type because expression of type 'any' can't be used to index type 'typeof RenamedDto'.",
+      "L71: TS7053 Element implicitly has an 'any' type because expression of type 'any' can't be used to index type 'typeof DefaultDto'."
+    ],
+    "riskSignals": [],
+    "isTestFile": true
+  },
+  {
+    "id": "test/plugin/prefix-unary-literal.spec.ts",
+    "file": "test/plugin/prefix-unary-literal.spec.ts",
+    "stageErrors": 2,
+    "depth": 9,
+    "imports": [
+      "lib/plugin/compiler-plugin.ts",
+      "lib/plugin/visitors/model-class.visitor.ts",
+      "lib/plugin/visitors/readonly.visitor.ts",
+      "test/plugin/helpers/metadata-printer.ts"
+    ],
+    "errorLines": [
+      "L137: TS7011 Function expression, which lacks return-type annotation, implicitly has an 'any' return type.",
+      "L152: TS7011 Function expression, which lacks return-type annotation, implicitly has an 'any' return type."
+    ],
+    "riskSignals": [
+      "new Function()"
+    ],
+    "isTestFile": true
+  },
+  {
+    "id": "test/services/schema-object-factory.spec.ts",
+    "file": "test/services/schema-object-factory.spec.ts",
+    "stageErrors": 16,
+    "depth": 11,
+    "imports": [
+      "lib/constants.ts",
+      "lib/decorators/index.ts",
+      "lib/interfaces/index.ts",
+      "lib/interfaces/open-api-spec.interface.ts",
+      "lib/services/model-properties-accessor.ts",
+      "lib/services/parameter-metadata-accessor.ts",
+      "lib/services/parameters-metadata-mapper.ts",
+      "lib/services/schema-object-factory.ts",
+      "lib/services/swagger-types-mapper.ts",
+      "lib/type-helpers/index.ts",
+      "test/services/fixtures/create-user.dto.ts"
+    ],
+    "errorLines": [
+      "L1706: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.",
+      "L1718: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.",
+      "L1743: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.",
+      "L1766: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.",
+      "L1788: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.",
+      "L1827: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.",
+      "L1886: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.",
+      "L1901: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.",
+      "L2135: TS7053 Element implicitly has an 'any' type because expression of type '\"MyEnum\"' can't be used to index type '{}'.",
+      "L2157: TS7053 Element implicitly has an 'any' type because expression of type '\"MyEnum\"' can't be used to index type '{}'.",
+      "L2173: TS7053 Element implicitly has an 'any' type because expression of type '\"MyEnum\"' can't be used to index type '{}'.",
+      "L2190: TS7053 Element implicitly has an 'any' type because expression of type '\"MyEnum\"' can't be used to index type '{}'.",
+      "L2210: TS7053 Element implicitly has an 'any' type because expression of type '\"MyEnum\"' can't be used to index type '{}'.",
+      "L2669: TS7006 Parameter 'schema' implicitly has an 'any' type.",
+      "L2670: TS7031 Binding element 'schemaType' implicitly has an 'any' type.",
+      "L3222: TS7011 Function expression, which lacks return-type annotation, implicitly has an 'any' return type."
+    ],
+    "riskSignals": [
+      "Reflect",
+      "Object.defineProperty"
+    ],
+    "isTestFile": true
+  },
+  {
+    "id": "test/type-helpers/partial-type.helper.spec.ts",
+    "file": "test/type-helpers/partial-type.helper.spec.ts",
+    "stageErrors": 1,
+    "depth": 11,
+    "imports": [
+      "lib/constants.ts",
+      "lib/decorators/index.ts",
+      "lib/plugin/metadata-loader.ts",
+      "lib/services/model-properties-accessor.ts",
+      "lib/services/schema-object-factory.ts",
+      "lib/services/swagger-types-mapper.ts",
+      "lib/type-helpers/index.ts",
+      "test/type-helpers/fixtures/create-user-dto.fixture.ts",
+      "test/type-helpers/fixtures/serialized-metadata.fixture.ts"
+    ],
+    "errorLines": [
+      "L117: TS7006 Parameter 'key' implicitly has an 'any' type."
+    ],
+    "riskSignals": [
+      "Reflect"
+    ],
+    "isTestFile": true
+  },
+  {
+    "id": "test/explorers/api-parameters.explorer.spec.ts",
+    "file": "test/explorers/api-parameters.explorer.spec.ts",
+    "stageErrors": 7,
+    "depth": 12,
+    "imports": [
+      "lib/decorators/api-hide-property.decorator.ts",
+      "lib/decorators/api-param.decorator.ts",
+      "lib/decorators/api-property.decorator.ts",
+      "lib/decorators/api-query.decorator.ts",
+      "lib/explorers/api-parameters.explorer.ts",
+      "lib/interfaces/index.ts",
+      "lib/services/model-properties-accessor.ts",
+      "lib/services/schema-object-factory.ts",
+      "lib/services/swagger-types-mapper.ts"
+    ],
+    "errorLines": [
+      "L16: TS7006 Parameter 'schema' implicitly has an 'any' type.",
+      "L17: TS7031 Binding element 'schemaType' implicitly has an 'any' type.",
+      "L451: TS7006 Parameter 'p' implicitly has an 'any' type.",
+      "L455: TS7006 Parameter 'p' implicitly has an 'any' type.",
+      "L609: TS7006 Parameter 'parameter' implicitly has an 'any' type.",
+      "L661: TS7006 Parameter 'parameter' implicitly has an 'any' type.",
+      "L716: TS7006 Parameter 'parameter' implicitly has an 'any' type."
+    ],
+    "riskSignals": [],
+    "isTestFile": true
+  },
+  {
+    "id": "test/explorer/swagger-explorer.spec.ts",
+    "file": "test/explorer/swagger-explorer.spec.ts",
+    "stageErrors": 46,
+    "depth": 14,
+    "imports": [
+      "lib/decorators/index.ts",
+      "lib/interfaces/denormalized-doc.interface.ts",
+      "lib/interfaces/open-api-spec.interface.ts",
+      "lib/plugin/plugin-constants.ts",
+      "lib/services/model-properties-accessor.ts",
+      "lib/services/schema-object-factory.ts",
+      "lib/services/swagger-types-mapper.ts",
+      "lib/swagger-explorer.ts",
+      "lib/type-helpers/index.ts"
+    ],
+    "errorLines": [
+      "L75: TS7006 Parameter '_' implicitly has an 'any' type.",
+      "L2323: TS7006 Parameter 'r' implicitly has an 'any' type.",
+      "L2324: TS7006 Parameter 'r' implicitly has an 'any' type.",
+      "L2853: TS7006 Parameter 'route' implicitly has an 'any' type.",
+      "L2898: TS7006 Parameter 'route' implicitly has an 'any' type.",
+      "L2901: TS7006 Parameter 'route' implicitly has an 'any' type.",
+      "L2907: TS7006 Parameter 'v' implicitly has an 'any' type.",
+      "L2907: TS7006 Parameter 'i' implicitly has an 'any' type.",
+      "L2907: TS7006 Parameter 'a' implicitly has an 'any' type.",
+      "L2908: TS7006 Parameter 'v2' implicitly has an 'any' type.",
+      "L2939: TS7006 Parameter 'route' implicitly has an 'any' type.",
+      "L2940: TS7006 Parameter 'route' implicitly has an 'any' type.",
+      "L2973: TS7006 Parameter 'route' implicitly has an 'any' type.",
+      "L2974: TS7006 Parameter 'route' implicitly has an 'any' type.",
+      "L3080: TS7006 Parameter 'route' implicitly has an 'any' type.",
+      "L3372: TS7006 Parameter 'controllerKey' implicitly has an 'any' type.",
+      "L3372: TS7006 Parameter 'methodKey' implicitly has an 'any' type.",
+      "L3372: TS7006 Parameter 'paramKey' implicitly has an 'any' type.",
+      "L3434: TS7006 Parameter 'route' implicitly has an 'any' type.",
+      "L3536: TS7006 Parameter 'route' implicitly has an 'any' type.",
+      "L3552: TS7006 Parameter 'route' implicitly has an 'any' type.",
+      "L3883: TS7010 'findAll', which lacks return-type annotation, implicitly has an 'any[]' return type.",
+      "L3926: TS7010 'findAll', which lacks return-type annotation, implicitly has an 'any[]' return type.",
+      "L3940: TS7010 'findAllV2', which lacks return-type annotation, implicitly has an 'any[]' return type.",
+      "L3947: TS7006 Parameter 'route' implicitly has an 'any' type.",
+      "L3969: TS7010 'findAll', which lacks return-type annotation, implicitly has an 'any[]' return type.",
+      "L3985: TS7010 'findAllV2', which lacks return-type annotation, implicitly has an 'any[]' return type.",
+      "L3992: TS7006 Parameter 'route' implicitly has an 'any' type.",
+      "L4009: TS7010 'findAll', which lacks return-type annotation, implicitly has an 'any[]' return type.",
+      "L4080: TS7010 'findAll', which lacks return-type annotation, implicitly has an 'any[]' return type.",
+      "L4110: TS7010 'findAll', which lacks return-type annotation, implicitly has an 'any[]' return type.",
+      "L4146: TS7010 'findAll', which lacks return-type annotation, implicitly has an 'any[]' return type.",
+      "L4152: TS7010 'search', which lacks return-type annotation, implicitly has an 'any[]' return type.",
+      "L4161: TS7010 'featured', which lacks return-type annotation, implicitly has an 'any[]' return type.",
+      "L4167: TS7006 Parameter 'route' implicitly has an 'any' type.",
+      "L4243: TS7010 'findAll', which lacks return-type annotation, implicitly has an 'any[]' return type.",
+      "L4260: TS7010 'findAll', which lacks return-type annotation, implicitly has an 'any[]' return type.",
+      "L4288: TS7010 'findAll', which lacks return-type annotation, implicitly has an 'any[]' return type.",
+      "L4319: TS7010 'findAll', which lacks return-type annotation, implicitly has an 'any[]' return type.",
+      "L4332: TS7006 Parameter 'route' implicitly has an 'any' type.",
+      "L4405: TS7010 'findAll', which lacks return-type annotation, implicitly has an 'any[]' return type.",
+      "L4418: TS7010 'featured', which lacks return-type annotation, implicitly has an 'any[]' return type.",
+      "L4424: TS7006 Parameter 'route' implicitly has an 'any' type.",
+      "L5149: TS7006 Parameter 'r' implicitly has an 'any' type.",
+      "L5170: TS7006 Parameter 'r' implicitly has an 'any' type.",
+      "L5570: TS7006 Parameter 'route' implicitly has an 'any' type."
+    ],
+    "riskSignals": [],
+    "isTestFile": true
+  },
+  {
+    "id": "e2e/swagger-module-duplicate-routes.e2e-spec.ts",
+    "file": "e2e/swagger-module-duplicate-routes.e2e-spec.ts",
+    "stageErrors": 2,
+    "depth": 17,
+    "imports": [
+      "lib/index.ts"
+    ],
+    "errorLines": [
+      "L210: TS7018 Object literal's property 'bearer' implicitly has an 'any[]' type.",
+      "L235: TS7018 Object literal's property ''partner-key'' implicitly has an 'any[]' type."
+    ],
+    "riskSignals": [],
+    "isTestFile": true
+  },
+  {
+    "id": "e2e/swagger-module-non-standard-methods.e2e-spec.ts",
+    "file": "e2e/swagger-module-non-standard-methods.e2e-spec.ts",
+    "stageErrors": 2,
+    "depth": 17,
+    "imports": [
+      "lib/index.ts"
+    ],
+    "errorLines": [
+      "L18: TS7010 'findAll', which lacks return-type annotation, implicitly has an 'any[]' return type.",
+      "L23: TS7010 'search', which lacks return-type annotation, implicitly has an 'any[]' return type."
+    ],
+    "riskSignals": [],
+    "isTestFile": true
+  },
+  {
+    "id": "e2e/swagger-module-query-method.e2e-spec.ts",
+    "file": "e2e/swagger-module-query-method.e2e-spec.ts",
+    "stageErrors": 2,
+    "depth": 17,
+    "imports": [
+      "lib/index.ts"
+    ],
+    "errorLines": [
+      "L20: TS7010 'findAll', which lacks return-type annotation, implicitly has an 'any[]' return type.",
+      "L25: TS7010 'getFiltered', which lacks return-type annotation, implicitly has an 'any[]' return type."
+    ],
+    "riskSignals": [],
+    "isTestFile": true
+  },
+  {
+    "id": "e2e/swagger-module-stock-files.e2e-spec.ts",
+    "file": "e2e/swagger-module-stock-files.e2e-spec.ts",
+    "stageErrors": 1,
+    "depth": 17,
+    "imports": [
+      "lib/index.ts"
+    ],
+    "errorLines": [
+      "L13: TS7016 Could not find a declaration file for module 'supertest'. 'D:/Download/HACK NIGHTS/HACK NIGHTS/swagger/node_modules/supertest/index.js' implicitly has an 'any' type."
+    ],
+    "riskSignals": [],
+    "isTestFile": true
+  },
+  {
+    "id": "e2e/swagger-module-webhooks.e2e-spec.ts",
+    "file": "e2e/swagger-module-webhooks.e2e-spec.ts",
+    "stageErrors": 1,
+    "depth": 17,
+    "imports": [
+      "lib/index.ts"
+    ],
+    "errorLines": [
+      "L103: TS7018 Object literal's property 'bearer' implicitly has an 'any[]' type."
+    ],
+    "riskSignals": [],
+    "isTestFile": true
+  },
+  {
+    "id": "e2e/src/cats/cats.controller.ts",
+    "file": "e2e/src/cats/cats.controller.ts",
+    "stageErrors": 1,
+    "depth": 20,
+    "imports": [
+      "e2e/src/cats/cats.service.ts",
+      "e2e/src/cats/classes/cat-created-event.class.ts",
+      "e2e/src/cats/classes/cat.class.ts",
+      "e2e/src/cats/dto/create-cat.dto.ts",
+      "e2e/src/cats/dto/pagination-query.dto.ts",
+      "e2e/src/cats/dto/tag.dto.ts",
+      "e2e/src/cats/enums/cat-breed.enum.ts",
+      "lib/index.ts"
+    ],
+    "errorLines": [
+      "L630: TS7010 'nullableSchemaResponse', which lacks return-type annotation, implicitly has an 'any' return type."
+    ],
+    "riskSignals": [],
+    "isTestFile": true
+  },
+  {
+    "id": "e2e/express.e2e-spec.ts",
+    "file": "e2e/express.e2e-spec.ts",
+    "stageErrors": 10,
+    "depth": 23,
+    "imports": [
+      "e2e/src/app.module.ts",
+      "e2e/src/express.controller.ts",
+      "lib/index.ts"
+    ],
+    "errorLines": [
+      "L7: TS7016 Could not find a declaration file for module 'supertest'. 'D:/Download/HACK NIGHTS/HACK NIGHTS/swagger/node_modules/supertest/index.js' implicitly has an 'any' type.",
+      "L744: TS7006 Parameter 'req' implicitly has an 'any' type.",
+      "L745: TS7006 Parameter 'res' implicitly has an 'any' type.",
+      "L746: TS7006 Parameter 'document' implicitly has an 'any' type.",
+      "L817: TS7006 Parameter 'req' implicitly has an 'any' type.",
+      "L818: TS7006 Parameter 'res' implicitly has an 'any' type.",
+      "L819: TS7006 Parameter 'document' implicitly has an 'any' type.",
+      "L854: TS7006 Parameter 'req' implicitly has an 'any' type.",
+      "L855: TS7006 Parameter 'res' implicitly has an 'any' type.",
+      "L856: TS7006 Parameter 'document' implicitly has an 'any' type."
+    ],
+    "riskSignals": [],
+    "isTestFile": true
+  },
+  {
+    "id": "e2e/validate-schema.e2e-spec.ts",
+    "file": "e2e/validate-schema.e2e-spec.ts",
+    "stageErrors": 9,
+    "depth": 23,
+    "imports": [
+      "e2e/src/app.module.ts",
+      "e2e/src/cats/cats.controller.ts",
+      "e2e/src/cats/classes/cat.class.ts",
+      "e2e/src/cats/dto/create-cat.dto.ts",
+      "e2e/src/cats/dto/pagination-query.dto.ts",
+      "e2e/src/cats/dto/tag.dto.ts",
+      "e2e/src/common/dto/validation-error.dto.ts",
+      "e2e/src/express.controller.ts",
+      "lib/index.ts",
+      "lib/interfaces/open-api-spec.interface.ts"
+    ],
+    "errorLines": [
+      "L188: TS7053 Element implicitly has an 'any' type because expression of type '\"x-schema-extension\"' can't be used to index type 'ReferenceObject | SchemaObject'.",
+      "L191: TS7053 Element implicitly has an 'any' type because expression of type '\"x-schema-extension-multiple\"' can't be used to index type 'ReferenceObject | SchemaObject'.",
+      "L194: TS7053 Element implicitly has an 'any' type because expression of type '\"{$request.body#/callbackUrl}\"' can't be used to index type 'ReferenceObject | CallbackObject'.",
+      "L201: TS7053 Element implicitly has an 'any' type because expression of type '\"{$request.body#/callbackUrl}\"' can't be used to index type 'ReferenceObject | CallbackObject'.",
+      "L208: TS7053 Element implicitly has an 'any' type because expression of type '\"{$request.body#/callbackUrl}\"' can't be used to index type 'ReferenceObject | CallbackObject'.",
+      "L214: TS7053 Element implicitly has an 'any' type because expression of type '\"x-codeSamples\"' can't be used to index type '{ tags?: string[]; summary?: string; description?: string; externalDocs?: ExternalDocumentationObject; operationId?: string; parameters?: (ReferenceObject | ParameterObject)[]; ... 5 more ...; servers?: ServerObject[]; }'.",
+      "L217: TS7053 Element implicitly has an 'any' type because expression of type '\"x-multiple\"' can't be used to index type '{ tags?: string[]; summary?: string; description?: string; externalDocs?: ExternalDocumentationObject; operationId?: string; parameters?: (ReferenceObject | ParameterObject)[]; ... 5 more ...; servers?: ServerObject[]; }'.",
+      "L428: TS7053 Element implicitly has an 'any' type because expression of type '\"x-test\"' can't be used to index type 'OpenAPIObject'.",
+      "L433: TS7053 Element implicitly has an 'any' type because expression of type '\"x-logo\"' can't be used to index type 'InfoObject'."
+    ],
+    "riskSignals": [],
+    "isTestFile": true
+  },
+  {
+    "id": "e2e/fastify.e2e-spec.ts",
+    "file": "e2e/fastify.e2e-spec.ts",
+    "stageErrors": 7,
+    "depth": 23,
+    "imports": [
+      "e2e/src/app.module.ts",
+      "e2e/src/fastify.controller.ts",
+      "lib/index.ts"
+    ],
+    "errorLines": [
+      "L7: TS7016 Could not find a declaration file for module 'supertest'. 'D:/Download/HACK NIGHTS/HACK NIGHTS/swagger/node_modules/supertest/index.js' implicitly has an 'any' type.",
+      "L746: TS7006 Parameter 'req' implicitly has an 'any' type.",
+      "L747: TS7006 Parameter 'res' implicitly has an 'any' type.",
+      "L748: TS7006 Parameter 'document' implicitly has an 'any' type.",
+      "L784: TS7006 Parameter 'req' implicitly has an 'any' type.",
+      "L785: TS7006 Parameter 'res' implicitly has an 'any' type.",
+      "L786: TS7006 Parameter 'document' implicitly has an 'any' type."
+    ],
+    "riskSignals": [],
+    "isTestFile": true
+  },
+  {
+    "id": "e2e/manual-e2e.ts",
+    "file": "e2e/manual-e2e.ts",
+    "stageErrors": 7,
+    "depth": 23,
+    "imports": [
+      "e2e/src/app.module.ts",
+      "lib/index.ts"
+    ],
+    "errorLines": [
+      "L37: TS7006 Parameter 'req' implicitly has an 'any' type.",
+      "L37: TS7006 Parameter 'res' implicitly has an 'any' type.",
+      "L37: TS7006 Parameter 'next' implicitly has an 'any' type.",
+      "L122: TS7006 Parameter 'a' implicitly has an 'any' type.",
+      "L122: TS7006 Parameter 'b' implicitly has an 'any' type.",
+      "L123: TS7006 Parameter 'a' implicitly has an 'any' type.",
+      "L123: TS7006 Parameter 'b' implicitly has an 'any' type."
+    ],
+    "riskSignals": [],
+    "isTestFile": true
+  },
+  {
+    "id": "e2e/standard-schema.e2e-spec.ts",
+    "file": "e2e/standard-schema.e2e-spec.ts",
+    "stageErrors": 6,
+    "depth": 23,
+    "imports": [
+      "e2e/src/app.module.ts",
+      "e2e/src/express.controller.ts",
+      "e2e/src/fastify.controller.ts",
+      "lib/index.ts",
+      "lib/interfaces/open-api-spec.interface.ts"
+    ],
+    "errorLines": [
+      "L321: TS7053 Element implicitly has an 'any' type because expression of type '0' can't be used to index type 'any[] | Record<string, any>'.",
+      "L482: TS7053 Element implicitly has an 'any' type because expression of type '0' can't be used to index type 'any[] | Record<string, any>'.",
+      "L522: TS7053 Element implicitly has an 'any' type because expression of type '0' can't be used to index type 'any[] | Record<string, any>'.",
+      "L551: TS7053 Element implicitly has an 'any' type because expression of type '0' can't be used to index type 'any[] | Record<string, any>'.",
+      "L589: TS7053 Element implicitly has an 'any' type because expression of type '0' can't be used to index type 'any[] | Record<string, any>'.",
+      "L684: TS7053 Element implicitly has an 'any' type because expression of type '0' can't be used to index type 'any[] | Record<string, any>'."
+    ],
+    "riskSignals": [],
+    "isTestFile": true
+  }
+]

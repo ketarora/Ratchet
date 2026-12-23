@@ -1,0 +1,57 @@
+{
+  "receiptId": "ac3549ded10b7918",
+  "ts": "2026-12-23T12:05:05.854Z",
+  "runId": "noImplicitAny-20261223115854",
+  "itemId": "lib/type-helpers/mapped-types.utils.ts",
+  "file": "lib/type-helpers/mapped-types.utils.ts",
+  "attempt": 1,
+  "verdict": "NEEDS_HUMAN",
+  "reasons": [
+    "risk signal: Reflect, Object.defineProperty"
+  ],
+  "beforeHash": "a12174940a243c565683166c6517494dffe5ce754fb0d5de112e6e8ce4471dce",
+  "afterHash": "752b9c518bc177a0479e668ea00d0187c5fc62fafbc947b17bc3971b9013774f",
+  "emitHashBefore": "c4498cef4bbd945b8dc69b2c55bc36d16b8b224a465ee7e2e07cfbcee753e299",
+  "emitHashAfter": "c4498cef4bbd945b8dc69b2c55bc36d16b8b224a465ee7e2e07cfbcee753e299",
+  "emitIdentical": true,
+  "tsc": {
+    "fileBefore": 5,
+    "fileAfter": 5,
+    "projectBefore": 225,
+    "projectAfter": 225
+  },
+  "anyCount": {
+    "before": 3,
+    "after": 3
+  },
+  "complexity": {
+    "before": 10,
+    "after": 10
+  },
+  "cheat": [],
+  "tests": {
+    "baselinePassed": true,
+    "ran": false,
+    "passed": false,
+    "total": 0,
+    "durationMs": 0
+  },
+  "sonar": {
+    "gate": "NONE",
+    "newIssues": 0
+  },
+  "typist": {
+    "provider": "tirion",
+    "exitCode": null,
+    "durationMs": 0,
+    "changed": false,
+    "note": "analyst needs human"
+  },
+  "analyst": {
+    "source": "scripted",
+    "verdict": "NEEDS_HUMAN",
+    "risk": "HIGH"
+  },
+  "model": "scripted-analyst (rules-based)",
+  "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac"
+}

@@ -1,0 +1,7 @@
+{
+  "outcome": "REJECT",
+  "reasons": [
+    "ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)"
+  ],
+  "receiptId": "d41ce3b72cc4da67"
+}

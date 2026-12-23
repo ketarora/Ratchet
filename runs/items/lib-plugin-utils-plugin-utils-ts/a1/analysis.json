@@ -1,0 +1,7 @@
+{
+  "plan": "Add explicit type annotations to remove the noImplicitAny errors (L679: TS7034 Variable 'parentType' implicitly has type 'any' in some locations where its type cannot be determined.; L696: TS7005 Variable 'parentType' implicitly has an 'any' type.; L696: TS7005 Variable 'parentType' implicitly has an 'any' type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.",
+  "risk": "LOW",
+  "verdict": "PROCEED",
+  "reasons": [],
+  "source": "scripted"
+}

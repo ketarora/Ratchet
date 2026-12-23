@@ -1,0 +1,8 @@
+{
+  "verdict": "REJECT",
+  "reasons": [
+    "ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17)"
+  ],
+  "cheat": [],
+  "receiptId": "0b02bf61a205d2bc"
+}

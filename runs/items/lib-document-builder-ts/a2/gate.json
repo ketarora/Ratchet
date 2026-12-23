@@ -1,0 +1,7 @@
+{
+  "outcome": "REJECT",
+  "reasons": [
+    "ratchet: lib/document-builder.ts stage errors did not decrease (3 -> 3)"
+  ],
+  "receiptId": "e74aabd77bca3083"
+}

@@ -1,0 +1,8 @@
+{
+  "verdict": "REJECT",
+  "reasons": [
+    "ratchet: lib/document-builder.ts stage errors did not decrease (3 -> 3)"
+  ],
+  "cheat": [],
+  "receiptId": "7bdfc7020b1d5ebb"
+}

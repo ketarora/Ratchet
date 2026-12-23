@@ -1,0 +1,8 @@
+{
+  "verdict": "REJECT",
+  "reasons": [
+    "ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1)"
+  ],
+  "cheat": [],
+  "receiptId": "1b46f753e8e8c173"
+}

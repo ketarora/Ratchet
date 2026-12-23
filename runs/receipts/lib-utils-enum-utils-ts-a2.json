@@ -1,0 +1,57 @@
+{
+  "receiptId": "d76e8e84984365ce",
+  "ts": "2026-12-23T12:04:10.028Z",
+  "runId": "noImplicitAny-20261223115854",
+  "itemId": "lib/utils/enum.utils.ts",
+  "file": "lib/utils/enum.utils.ts",
+  "attempt": 2,
+  "verdict": "REJECT",
+  "reasons": [
+    "ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)"
+  ],
+  "beforeHash": "db922dff79fcbeed393ec67de8de331549f06ec0a2d5f2519203e3d883b9dba7",
+  "afterHash": "f20de0d1f9b3a2841f2e912b12b6a83c5f039a87b25f115e40a19673e08ac2f7",
+  "emitHashBefore": "796758f0313c9242a33b0c0ffff5ed081108333009ff75070d03e88ddcc2e6d1",
+  "emitHashAfter": "796758f0313c9242a33b0c0ffff5ed081108333009ff75070d03e88ddcc2e6d1",
+  "emitIdentical": true,
+  "tsc": {
+    "fileBefore": 2,
+    "fileAfter": 2,
+    "projectBefore": 225,
+    "projectAfter": 225
+  },
+  "anyCount": {
+    "before": 13,
+    "after": 13
+  },
+  "complexity": {
+    "before": 17,
+    "after": 17
+  },
+  "cheat": [],
+  "tests": {
+    "baselinePassed": true,
+    "ran": false,
+    "passed": false,
+    "total": 0,
+    "durationMs": 0
+  },
+  "sonar": {
+    "gate": "NONE",
+    "newIssues": 0
+  },
+  "typist": {
+    "provider": "tirion",
+    "exitCode": 1,
+    "durationMs": 2192,
+    "changed": false,
+    "note": "tirion exited 1"
+  },
+  "analyst": {
+    "source": "scripted",
+    "verdict": "PROCEED",
+    "risk": "LOW"
+  },
+  "model": "scripted-analyst (rules-based)",
+  "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac"
+}

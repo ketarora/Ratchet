@@ -1,0 +1,7 @@
+{
+  "outcome": "NEEDS_HUMAN",
+  "reasons": [
+    "risk signal: Reflect, Object.defineProperty"
+  ],
+  "receiptId": "ac3549ded10b7918"
+}

@@ -1,0 +1,7 @@
+{
+  "plan": "Add explicit type annotations to remove the noImplicitAny errors (L108: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ServerObject'.; L165: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Omit<OpenAPIObject, \"paths\"> & GlobalMetadataHost'.; L167: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'InfoObject'.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.",
+  "risk": "LOW",
+  "verdict": "PROCEED",
+  "reasons": [],
+  "source": "scripted"
+}

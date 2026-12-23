@@ -1,0 +1,355 @@
+{
+  "workflowRunId": "workflow_run_84d84652-556e-4e9f-b7b5-e83a1978da8d",
+  "checkpoint": {
+    "id": "workflow_checkpoint_6b47e8cf-3570-41bb-abbc-eb9a16ef0c08",
+    "phase": "finished",
+    "superstep": 5,
+    "createdAt": "2026-12-23T12:04:26.948Z",
+    "completedNodeIds": [
+      "input",
+      "analyst",
+      "typist",
+      "court",
+      "gate",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "analyst",
+      "typist",
+      "court",
+      "gate",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-analyst",
+      "analyst-typist",
+      "typist-court",
+      "court-gate",
+      "gate-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "itemId": "lib/decorators/api-property.decorator.ts",
+        "attempt": 1,
+        "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+        "analystPrompt": "ITEM: lib/decorators/api-property.decorator.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (1):\n- L149: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ApiPropertyOptions'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/utils/enum.utils.ts [REJECT]: ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)\n- [episodic] lib/utils/reverse-object-keys.util.ts [REJECT]: ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1)\nFILE CONTENT (first 80 of 210 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import { DECORATORS } from '../constants.js';\n   3| import { EnumSchemaAttributes } from '../interfaces/enum-schema-attributes.interface.js';\n   4| import {\n   5|   EnumAllowedTypes,\n   6|   SchemaObjectMetadata\n   7| } from '../interfaces/schema-object-metadata.interface.js';\n   8| import {\n   9|   createLazyEnum,\n  10|   getEnumType,\n  11|   getEnumValues\n  12| } from '../utils/enum.utils.js';\n  13| import { createPropertyDecorator, getTypeIsArrayTuple } from './helpers.js';\n  14| \n  15| export type ApiPropertyCommonOptions = SchemaObjectMetadata & {\n  16|   'x-enumNames'?: string[];\n  17|   /**\n  18|    * Lazy function returning the type for which the decorated property\n  19|    * can be used as an id\n  20|    *\n  21|    * Use together with @ApiDefaultGetter on the getter route of the type\n  22|    * to generate OpenAPI link objects\n  23|    *\n  24|    * @see [Swagger link objects](https://swagger.io/docs/specification/links/)\n  25|    */\n  26|   link?: () => Type<unknown> | Function;\n  27|   /**\n  28|    * Limits the depth of `example` / `examples` values emitted for this single\n  29|    * schema entry. Overrides `SwaggerDocumentOptions.exampleMaxDepth` for this\n  30|    * property only; sibling and nested schemas are unaffected.\n  31|    *\n  32|    * The metadata is stripped before the document is returned so it never\n  33|    * appears in the generated OpenAPI output.\n  34|    */\n  35|   exampleMaxDepth?: number;\n  36| };\n  37| \n  38| export type ApiPropertyOptions =\n  39|   | ApiPropertyCommonOptions\n  40|   | (ApiPropertyCommonOptions & {\n  41|       enumName: string;\n  42|       enumSchema?: EnumSchemaAttributes;\n  43|     });\n  44| \n  45| const isEnumArray = (\n  46|   opts: ApiPropertyOptions\n  47| ): opts is {\n  48|   isArray: true;\n  49|   enum: EnumAllowedTypes;\n  50|   type: any;\n  51|   items: any;\n  52| } => opts.isArray && 'enum' in opts && opts.enum !== undefined;\n  53| \n  54| /**\n  55|  * @publicApi\n  56|  */\n  57| export function ApiProperty(\n  58|   options: ApiPropertyOptions = {}\n  59| ): PropertyDecorator {\n  60|   return createApiPropertyDecorator(options);\n  61| }\n  62| \n  63| export function createApiPropertyDecorator(\n  64|   options: ApiPropertyOptions = {},\n  65|   overrideExisting = true\n  66| ): PropertyDecorator {\n  67|   const [type, isArray] = getTypeIsArrayTuple(options.type, options.isArray);\n  68|   options = {\n  69|     ...options,\n  70|     type,\n  71|     isArray\n  72|   } as ApiPropertyOptions;\n  73| \n  74|   if (\n  75|     options.enum !== undefined &&\n  76|     (options.type === String ||\n  77|       options.type === Number ||\n  78|       options.type === Boolean)\n  79|   ) {\n  80|     // The schema factory only reads `enumName` for a type given by name.\n... 130 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+      },
+      "nodes": {
+        "input": {
+          "itemId": "lib/decorators/api-property.decorator.ts",
+          "attempt": 1,
+          "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+          "analystPrompt": "ITEM: lib/decorators/api-property.decorator.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (1):\n- L149: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ApiPropertyOptions'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/utils/enum.utils.ts [REJECT]: ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)\n- [episodic] lib/utils/reverse-object-keys.util.ts [REJECT]: ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1)\nFILE CONTENT (first 80 of 210 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import { DECORATORS } from '../constants.js';\n   3| import { EnumSchemaAttributes } from '../interfaces/enum-schema-attributes.interface.js';\n   4| import {\n   5|   EnumAllowedTypes,\n   6|   SchemaObjectMetadata\n   7| } from '../interfaces/schema-object-metadata.interface.js';\n   8| import {\n   9|   createLazyEnum,\n  10|   getEnumType,\n  11|   getEnumValues\n  12| } from '../utils/enum.utils.js';\n  13| import { createPropertyDecorator, getTypeIsArrayTuple } from './helpers.js';\n  14| \n  15| export type ApiPropertyCommonOptions = SchemaObjectMetadata & {\n  16|   'x-enumNames'?: string[];\n  17|   /**\n  18|    * Lazy function returning the type for which the decorated property\n  19|    * can be used as an id\n  20|    *\n  21|    * Use together with @ApiDefaultGetter on the getter route of the type\n  22|    * to generate OpenAPI link objects\n  23|    *\n  24|    * @see [Swagger link objects](https://swagger.io/docs/specification/links/)\n  25|    */\n  26|   link?: () => Type<unknown> | Function;\n  27|   /**\n  28|    * Limits the depth of `example` / `examples` values emitted for this single\n  29|    * schema entry. Overrides `SwaggerDocumentOptions.exampleMaxDepth` for this\n  30|    * property only; sibling and nested schemas are unaffected.\n  31|    *\n  32|    * The metadata is stripped before the document is returned so it never\n  33|    * appears in the generated OpenAPI output.\n  34|    */\n  35|   exampleMaxDepth?: number;\n  36| };\n  37| \n  38| export type ApiPropertyOptions =\n  39|   | ApiPropertyCommonOptions\n  40|   | (ApiPropertyCommonOptions & {\n  41|       enumName: string;\n  42|       enumSchema?: EnumSchemaAttributes;\n  43|     });\n  44| \n  45| const isEnumArray = (\n  46|   opts: ApiPropertyOptions\n  47| ): opts is {\n  48|   isArray: true;\n  49|   enum: EnumAllowedTypes;\n  50|   type: any;\n  51|   items: any;\n  52| } => opts.isArray && 'enum' in opts && opts.enum !== undefined;\n  53| \n  54| /**\n  55|  * @publicApi\n  56|  */\n  57| export function ApiProperty(\n  58|   options: ApiPropertyOptions = {}\n  59| ): PropertyDecorator {\n  60|   return createApiPropertyDecorator(options);\n  61| }\n  62| \n  63| export function createApiPropertyDecorator(\n  64|   options: ApiPropertyOptions = {},\n  65|   overrideExisting = true\n  66| ): PropertyDecorator {\n  67|   const [type, isArray] = getTypeIsArrayTuple(options.type, options.isArray);\n  68|   options = {\n  69|     ...options,\n  70|     type,\n  71|     isArray\n  72|   } as ApiPropertyOptions;\n  73| \n  74|   if (\n  75|     options.enum !== undefined &&\n  76|     (options.type === String ||\n  77|       options.type === Number ||\n  78|       options.type === Boolean)\n  79|   ) {\n  80|     // The schema factory only reads `enumName` for a type given by name.\n... 130 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+        },
+        "analyst": {
+          "id": "run_ddd38266-d58e-4736-bee0-bec7f3b097f7",
+          "agentId": "ratchet-analyst",
+          "sessionId": "session_7fa92083-c3ae-41ec-a3e2-82163a0db1dd",
+          "traceId": "trace_6d2e1074-58bf-496e-8c8f-68e22aa28a4a",
+          "content": "{\"plan\":\"Do not edit automatically.\",\"risk\":\"HIGH\",\"verdict\":\"NEEDS_HUMAN\",\"reasons\":[\"risk signal: Reflect\"],\"source\":\"scripted\"}",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "typist": {
+          "id": "tool_call_e156d553-8ca4-4656-9f50-2de3cc22f1db",
+          "name": "typist",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "skipped": true,
+            "changed": false,
+            "note": "analyst needs human"
+          },
+          "metadata": {
+            "durationMs": 14
+          }
+        },
+        "court": {
+          "id": "tool_call_ae879276-a93c-4973-9fe0-15db5bc9b5f4",
+          "name": "court",
+          "ok": true,
+          "content": {
+            "verdict": "NEEDS_HUMAN",
+            "reasons": [
+              "risk signal: Reflect"
+            ],
+            "cheat": [],
+            "receiptId": "16099f789a112748"
+          },
+          "metadata": {
+            "durationMs": 120
+          }
+        },
+        "gate": {
+          "id": "tool_call_99ecce58-72c4-48a5-ad00-bca13834a5db",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "outcome": "NEEDS_HUMAN",
+            "reasons": [
+              "risk signal: Reflect"
+            ],
+            "receiptId": "16099f789a112748"
+          },
+          "metadata": {
+            "durationMs": 12
+          }
+        },
+        "final": {
+          "id": "tool_call_99ecce58-72c4-48a5-ad00-bca13834a5db",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "outcome": "NEEDS_HUMAN",
+            "reasons": [
+              "risk signal: Reflect"
+            ],
+            "receiptId": "16099f789a112748"
+          },
+          "metadata": {
+            "durationMs": 12
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-23T12:04:26.770Z",
+          "endedAt": "2026-12-23T12:04:26.770Z",
+          "input": {
+            "itemId": "lib/decorators/api-property.decorator.ts",
+            "attempt": 1,
+            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+            "analystPrompt": "ITEM: lib/decorators/api-property.decorator.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (1):\n- L149: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ApiPropertyOptions'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/utils/enum.utils.ts [REJECT]: ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)\n- [episodic] lib/utils/reverse-object-keys.util.ts [REJECT]: ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1)\nFILE CONTENT (first 80 of 210 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import { DECORATORS } from '../constants.js';\n   3| import { EnumSchemaAttributes } from '../interfaces/enum-schema-attributes.interface.js';\n   4| import {\n   5|   EnumAllowedTypes,\n   6|   SchemaObjectMetadata\n   7| } from '../interfaces/schema-object-metadata.interface.js';\n   8| import {\n   9|   createLazyEnum,\n  10|   getEnumType,\n  11|   getEnumValues\n  12| } from '../utils/enum.utils.js';\n  13| import { createPropertyDecorator, getTypeIsArrayTuple } from './helpers.js';\n  14| \n  15| export type ApiPropertyCommonOptions = SchemaObjectMetadata & {\n  16|   'x-enumNames'?: string[];\n  17|   /**\n  18|    * Lazy function returning the type for which the decorated property\n  19|    * can be used as an id\n  20|    *\n  21|    * Use together with @ApiDefaultGetter on the getter route of the type\n  22|    * to generate OpenAPI link objects\n  23|    *\n  24|    * @see [Swagger link objects](https://swagger.io/docs/specification/links/)\n  25|    */\n  26|   link?: () => Type<unknown> | Function;\n  27|   /**\n  28|    * Limits the depth of `example` / `examples` values emitted for this single\n  29|    * schema entry. Overrides `SwaggerDocumentOptions.exampleMaxDepth` for this\n  30|    * property only; sibling and nested schemas are unaffected.\n  31|    *\n  32|    * The metadata is stripped before the document is returned so it never\n  33|    * appears in the generated OpenAPI output.\n  34|    */\n  35|   exampleMaxDepth?: number;\n  36| };\n  37| \n  38| export type ApiPropertyOptions =\n  39|   | ApiPropertyCommonOptions\n  40|   | (ApiPropertyCommonOptions & {\n  41|       enumName: string;\n  42|       enumSchema?: EnumSchemaAttributes;\n  43|     });\n  44| \n  45| const isEnumArray = (\n  46|   opts: ApiPropertyOptions\n  47| ): opts is {\n  48|   isArray: true;\n  49|   enum: EnumAllowedTypes;\n  50|   type: any;\n  51|   items: any;\n  52| } => opts.isArray && 'enum' in opts && opts.enum !== undefined;\n  53| \n  54| /**\n  55|  * @publicApi\n  56|  */\n  57| export function ApiProperty(\n  58|   options: ApiPropertyOptions = {}\n  59| ): PropertyDecorator {\n  60|   return createApiPropertyDecorator(options);\n  61| }\n  62| \n  63| export function createApiPropertyDecorator(\n  64|   options: ApiPropertyOptions = {},\n  65|   overrideExisting = true\n  66| ): PropertyDecorator {\n  67|   const [type, isArray] = getTypeIsArrayTuple(options.type, options.isArray);\n  68|   options = {\n  69|     ...options,\n  70|     type,\n  71|     isArray\n  72|   } as ApiPropertyOptions;\n  73| \n  74|   if (\n  75|     options.enum !== undefined &&\n  76|     (options.type === String ||\n  77|       options.type === Number ||\n  78|       options.type === Boolean)\n  79|   ) {\n  80|     // The schema factory only reads `enumName` for a type given by name.\n... 130 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          },
+          "output": {
+            "itemId": "lib/decorators/api-property.decorator.ts",
+            "attempt": 1,
+            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+            "analystPrompt": "ITEM: lib/decorators/api-property.decorator.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (1):\n- L149: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ApiPropertyOptions'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/utils/enum.utils.ts [REJECT]: ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)\n- [episodic] lib/utils/reverse-object-keys.util.ts [REJECT]: ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1)\nFILE CONTENT (first 80 of 210 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import { DECORATORS } from '../constants.js';\n   3| import { EnumSchemaAttributes } from '../interfaces/enum-schema-attributes.interface.js';\n   4| import {\n   5|   EnumAllowedTypes,\n   6|   SchemaObjectMetadata\n   7| } from '../interfaces/schema-object-metadata.interface.js';\n   8| import {\n   9|   createLazyEnum,\n  10|   getEnumType,\n  11|   getEnumValues\n  12| } from '../utils/enum.utils.js';\n  13| import { createPropertyDecorator, getTypeIsArrayTuple } from './helpers.js';\n  14| \n  15| export type ApiPropertyCommonOptions = SchemaObjectMetadata & {\n  16|   'x-enumNames'?: string[];\n  17|   /**\n  18|    * Lazy function returning the type for which the decorated property\n  19|    * can be used as an id\n  20|    *\n  21|    * Use together with @ApiDefaultGetter on the getter route of the type\n  22|    * to generate OpenAPI link objects\n  23|    *\n  24|    * @see [Swagger link objects](https://swagger.io/docs/specification/links/)\n  25|    */\n  26|   link?: () => Type<unknown> | Function;\n  27|   /**\n  28|    * Limits the depth of `example` / `examples` values emitted for this single\n  29|    * schema entry. Overrides `SwaggerDocumentOptions.exampleMaxDepth` for this\n  30|    * property only; sibling and nested schemas are unaffected.\n  31|    *\n  32|    * The metadata is stripped before the document is returned so it never\n  33|    * appears in the generated OpenAPI output.\n  34|    */\n  35|   exampleMaxDepth?: number;\n  36| };\n  37| \n  38| export type ApiPropertyOptions =\n  39|   | ApiPropertyCommonOptions\n  40|   | (ApiPropertyCommonOptions & {\n  41|       enumName: string;\n  42|       enumSchema?: EnumSchemaAttributes;\n  43|     });\n  44| \n  45| const isEnumArray = (\n  46|   opts: ApiPropertyOptions\n  47| ): opts is {\n  48|   isArray: true;\n  49|   enum: EnumAllowedTypes;\n  50|   type: any;\n  51|   items: any;\n  52| } => opts.isArray && 'enum' in opts && opts.enum !== undefined;\n  53| \n  54| /**\n  55|  * @publicApi\n  56|  */\n  57| export function ApiProperty(\n  58|   options: ApiPropertyOptions = {}\n  59| ): PropertyDecorator {\n  60|   return createApiPropertyDecorator(options);\n  61| }\n  62| \n  63| export function createApiPropertyDecorator(\n  64|   options: ApiPropertyOptions = {},\n  65|   overrideExisting = true\n  66| ): PropertyDecorator {\n  67|   const [type, isArray] = getTypeIsArrayTuple(options.type, options.isArray);\n  68|   options = {\n  69|     ...options,\n  70|     type,\n  71|     isArray\n  72|   } as ApiPropertyOptions;\n  73| \n  74|   if (\n  75|     options.enum !== undefined &&\n  76|     (options.type === String ||\n  77|       options.type === Number ||\n  78|       options.type === Boolean)\n  79|   ) {\n  80|     // The schema factory only reads `enumName` for a type given by name.\n... 130 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          }
+        },
+        {
+          "nodeId": "analyst",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-23T12:04:26.772Z",
+          "endedAt": "2026-12-23T12:04:26.775Z",
+          "input": "ITEM: lib/decorators/api-property.decorator.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (1):\n- L149: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ApiPropertyOptions'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/utils/enum.utils.ts [REJECT]: ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)\n- [episodic] lib/utils/reverse-object-keys.util.ts [REJECT]: ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1)\nFILE CONTENT (first 80 of 210 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import { DECORATORS } from '../constants.js';\n   3| import { EnumSchemaAttributes } from '../interfaces/enum-schema-attributes.interface.js';\n   4| import {\n   5|   EnumAllowedTypes,\n   6|   SchemaObjectMetadata\n   7| } from '../interfaces/schema-object-metadata.interface.js';\n   8| import {\n   9|   createLazyEnum,\n  10|   getEnumType,\n  11|   getEnumValues\n  12| } from '../utils/enum.utils.js';\n  13| import { createPropertyDecorator, getTypeIsArrayTuple } from './helpers.js';\n  14| \n  15| export type ApiPropertyCommonOptions = SchemaObjectMetadata & {\n  16|   'x-enumNames'?: string[];\n  17|   /**\n  18|    * Lazy function returning the type for which the decorated property\n  19|    * can be used as an id\n  20|    *\n  21|    * Use together with @ApiDefaultGetter on the getter route of the type\n  22|    * to generate OpenAPI link objects\n  23|    *\n  24|    * @see [Swagger link objects](https://swagger.io/docs/specification/links/)\n  25|    */\n  26|   link?: () => Type<unknown> | Function;\n  27|   /**\n  28|    * Limits the depth of `example` / `examples` values emitted for this single\n  29|    * schema entry. Overrides `SwaggerDocumentOptions.exampleMaxDepth` for this\n  30|    * property only; sibling and nested schemas are unaffected.\n  31|    *\n  32|    * The metadata is stripped before the document is returned so it never\n  33|    * appears in the generated OpenAPI output.\n  34|    */\n  35|   exampleMaxDepth?: number;\n  36| };\n  37| \n  38| export type ApiPropertyOptions =\n  39|   | ApiPropertyCommonOptions\n  40|   | (ApiPropertyCommonOptions & {\n  41|       enumName: string;\n  42|       enumSchema?: EnumSchemaAttributes;\n  43|     });\n  44| \n  45| const isEnumArray = (\n  46|   opts: ApiPropertyOptions\n  47| ): opts is {\n  48|   isArray: true;\n  49|   enum: EnumAllowedTypes;\n  50|   type: any;\n  51|   items: any;\n  52| } => opts.isArray && 'enum' in opts && opts.enum !== undefined;\n  53| \n  54| /**\n  55|  * @publicApi\n  56|  */\n  57| export function ApiProperty(\n  58|   options: ApiPropertyOptions = {}\n  59| ): PropertyDecorator {\n  60|   return createApiPropertyDecorator(options);\n  61| }\n  62| \n  63| export function createApiPropertyDecorator(\n  64|   options: ApiPropertyOptions = {},\n  65|   overrideExisting = true\n  66| ): PropertyDecorator {\n  67|   const [type, isArray] = getTypeIsArrayTuple(options.type, options.isArray);\n  68|   options = {\n  69|     ...options,\n  70|     type,\n  71|     isArray\n  72|   } as ApiPropertyOptions;\n  73| \n  74|   if (\n  75|     options.enum !== undefined &&\n  76|     (options.type === String ||\n  77|       options.type === Number ||\n  78|       options.type === Boolean)\n  79|   ) {\n  80|     // The schema factory only reads `enumName` for a type given by name.\n... 130 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
+          "output": {
+            "id": "run_ddd38266-d58e-4736-bee0-bec7f3b097f7",
+            "agentId": "ratchet-analyst",
+            "sessionId": "session_7fa92083-c3ae-41ec-a3e2-82163a0db1dd",
+            "traceId": "trace_6d2e1074-58bf-496e-8c8f-68e22aa28a4a",
+            "content": "{\"plan\":\"Do not edit automatically.\",\"risk\":\"HIGH\",\"verdict\":\"NEEDS_HUMAN\",\"reasons\":[\"risk signal: Reflect\"],\"source\":\"scripted\"}",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_ddd38266-d58e-4736-bee0-bec7f3b097f7",
+          "runtimeTraceId": "trace_6d2e1074-58bf-496e-8c8f-68e22aa28a4a"
+        },
+        {
+          "nodeId": "typist",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-23T12:04:26.777Z",
+          "endedAt": "2026-12-23T12:04:26.792Z",
+          "input": {
+            "id": "run_ddd38266-d58e-4736-bee0-bec7f3b097f7",
+            "agentId": "ratchet-analyst",
+            "sessionId": "session_7fa92083-c3ae-41ec-a3e2-82163a0db1dd",
+            "traceId": "trace_6d2e1074-58bf-496e-8c8f-68e22aa28a4a",
+            "content": "{\"plan\":\"Do not edit automatically.\",\"risk\":\"HIGH\",\"verdict\":\"NEEDS_HUMAN\",\"reasons\":[\"risk signal: Reflect\"],\"source\":\"scripted\"}",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_e156d553-8ca4-4656-9f50-2de3cc22f1db",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": true,
+              "changed": false,
+              "note": "analyst needs human"
+            },
+            "metadata": {
+              "durationMs": 14
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_e156d553-8ca4-4656-9f50-2de3cc22f1db",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": true,
+              "changed": false,
+              "note": "analyst needs human"
+            },
+            "metadata": {
+              "durationMs": 14
+            }
+          }
+        },
+        {
+          "nodeId": "court",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-23T12:04:26.796Z",
+          "endedAt": "2026-12-23T12:04:26.917Z",
+          "input": {
+            "id": "tool_call_e156d553-8ca4-4656-9f50-2de3cc22f1db",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": true,
+              "changed": false,
+              "note": "analyst needs human"
+            },
+            "metadata": {
+              "durationMs": 14
+            }
+          },
+          "output": {
+            "id": "tool_call_ae879276-a93c-4973-9fe0-15db5bc9b5f4",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "NEEDS_HUMAN",
+              "reasons": [
+                "risk signal: Reflect"
+              ],
+              "cheat": [],
+              "receiptId": "16099f789a112748"
+            },
+            "metadata": {
+              "durationMs": 120
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_ae879276-a93c-4973-9fe0-15db5bc9b5f4",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "NEEDS_HUMAN",
+              "reasons": [
+                "risk signal: Reflect"
+              ],
+              "cheat": [],
+              "receiptId": "16099f789a112748"
+            },
+            "metadata": {
+              "durationMs": 120
+            }
+          }
+        },
+        {
+          "nodeId": "gate",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-23T12:04:26.922Z",
+          "endedAt": "2026-12-23T12:04:26.939Z",
+          "input": {
+            "id": "tool_call_ae879276-a93c-4973-9fe0-15db5bc9b5f4",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "NEEDS_HUMAN",
+              "reasons": [
+                "risk signal: Reflect"
+              ],
+              "cheat": [],
+              "receiptId": "16099f789a112748"
+            },
+            "metadata": {
+              "durationMs": 120
+            }
+          },
+          "output": {
+            "id": "tool_call_99ecce58-72c4-48a5-ad00-bca13834a5db",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "NEEDS_HUMAN",
+              "reasons": [
+                "risk signal: Reflect"
+              ],
+              "receiptId": "16099f789a112748"
+            },
+            "metadata": {
+              "durationMs": 12
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_99ecce58-72c4-48a5-ad00-bca13834a5db",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "NEEDS_HUMAN",
+              "reasons": [
+                "risk signal: Reflect"
+              ],
+              "receiptId": "16099f789a112748"
+            },
+            "metadata": {
+              "durationMs": 12
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-23T12:04:26.942Z",
+          "endedAt": "2026-12-23T12:04:26.943Z",
+          "input": {
+            "id": "tool_call_99ecce58-72c4-48a5-ad00-bca13834a5db",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "NEEDS_HUMAN",
+              "reasons": [
+                "risk signal: Reflect"
+              ],
+              "receiptId": "16099f789a112748"
+            },
+            "metadata": {
+              "durationMs": 12
+            }
+          },
+          "output": {
+            "id": "tool_call_99ecce58-72c4-48a5-ad00-bca13834a5db",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "NEEDS_HUMAN",
+              "reasons": [
+                "risk signal: Reflect"
+              ],
+              "receiptId": "16099f789a112748"
+            },
+            "metadata": {
+              "durationMs": 12
+            }
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "246a907eabfa806e91bd88e87a4b1cee645d3d73f85e38e60820b22573682e6b"
+  }
+}

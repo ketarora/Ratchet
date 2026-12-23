@@ -1,0 +1,8 @@
+{
+  "verdict": "NEEDS_HUMAN",
+  "reasons": [
+    "risk signal: Reflect, Object.defineProperty"
+  ],
+  "cheat": [],
+  "receiptId": "ac3549ded10b7918"
+}

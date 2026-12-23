@@ -1,0 +1,363 @@
+{
+  "workflowRunId": "workflow_run_ee9cd702-7d82-49ed-8aa6-75122d20ec16",
+  "checkpoint": {
+    "id": "workflow_checkpoint_fd3bd721-db51-4007-bb28-8a89a47ad6bd",
+    "phase": "finished",
+    "superstep": 5,
+    "createdAt": "2026-12-23T12:06:41.273Z",
+    "completedNodeIds": [
+      "input",
+      "analyst",
+      "typist",
+      "court",
+      "gate",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "analyst",
+      "typist",
+      "court",
+      "gate",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-analyst",
+      "analyst-typist",
+      "typist-court",
+      "court-gate",
+      "gate-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "itemId": "lib/type-helpers/deep-partial-type.helper.ts",
+        "attempt": 1,
+        "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+        "analystPrompt": "ITEM: lib/type-helpers/deep-partial-type.helper.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (3):\n- L68: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\n- L200: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'typeof DeepPartialTypeClass'.\n- L201: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'typeof DeepPartialTypeClass'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/services/model-properties-accessor.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/type-helpers/mapped-types.utils.ts [NEEDS_HUMAN]: risk signal: Reflect, Object.defineProperty\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/plugin/visitors/model-class.visitor.ts [REJECT]: ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17)\nFILE CONTENT (first 80 of 228 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import {\n   3|   applyIsOptionalDecorator,\n   4|   applyValidateIfDefinedDecorator,\n   5|   inheritPropertyInitializers,\n   6|   inheritTransformationMetadata,\n   7|   inheritValidationMetadata\n   8| } from '@nestjs/mapped-types';\n   9| import mapValues from 'es-toolkit/compat/mapValues';\n  10| import { ApiProperty } from '../decorators/index.js';\n  11| import { MetadataLoader } from '../plugin/metadata-loader.js';\n  12| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n  13| import { ModelPropertiesAccessor } from '../services/model-properties-accessor.js';\n  14| import {\n  15|   clonePluginMetadataFactory,\n  16|   inheritExplicitApiPropertyOptions,\n  17|   setMappedTypeClassName\n  18| } from './mapped-types.utils.js';\n  19| \n  20| const modelPropertiesAccessor = new ModelPropertiesAccessor();\n  21| \n  22| /**\n  23|  * Caches to avoid infinite recursion on circular types. The generated class\n  24|  * carries validation decorators that depend on `skipNullProperties`, so each\n  25|  * setting gets its own cache. Both variants produce the same OpenAPI schema,\n  26|  * so they can safely share a schema name.\n  27|  */\n  28| const deepPartialCache = new Map<Type<unknown>, Type<unknown>>();\n  29| const deepPartialValidateIfDefinedCache = new Map<\n  30|   Type<unknown>,\n  31|   Type<unknown>\n  32| >();\n  33| \n  34| /**\n  35|  * Returns true when `typeRef` is a class whose prototype carries swagger\n  36|  * model-property metadata — i.e. it is a DTO class, not a primitive\n  37|  * constructor like String, Number, Boolean, etc.\n  38|  */\n  39| function isDtoClass(typeRef: unknown): typeRef is Type<unknown> {\n  40|   if (\n  41|     !typeRef ||\n  42|     typeof typeRef !== 'function' ||\n  43|     typeRef === String ||\n  44|     typeRef === Number ||\n  45|     typeRef === Boolean ||\n  46|     typeRef === Object ||\n  47|     typeRef === Array ||\n  48|     typeRef === Date\n  49|   ) {\n  50|     return false;\n  51|   }\n  52|   // A lazy factory that throws is handed back as-is by the caller, and an arrow\n  53|   // function has no prototype. Bail out before `getModelProperties` dereferences\n  54|   // it, otherwise resolving the type would throw instead of leaving it alone.\n  55|   if (!(typeRef as Type<unknown>).prototype) {\n  56|     return false;\n  57|   }\n  58|   const fields = modelPropertiesAccessor.getModelProperties(\n  59|     (typeRef as Type<unknown>).prototype\n  60|   );\n  61|   if (fields.length > 0) {\n  62|     return true;\n  63|   }\n  64|   // A DTO written with the CLI plugin carries no `@ApiProperty()` metadata of\n  65|   // its own; its properties only exist in the generated metadata factory, which\n  66|   // is not applied to the prototype until the schema is explored.\n  67|   return (\n  68|     typeof (typeRef as Type<unknown>)[METADATA_FACTORY_NAME] === 'function'\n  69|   );\n  70| }\n  71| \n  72| /**\n  73|  * Recursively makes all properties of a DTO class — and all nested DTO classes\n  74|  * referenced by its properties — optional.\n  75|  *\n  76|  * Identical to `PartialType` for flat DTOs; the difference is that properties\n  77|  * whose type is itself a DTO class are automatically wrapped in `DeepPartialType`\n  78|  * rather than keeping the original (fully-required) nested type.\n  79|  *\n  80|  * @publicApi\n... 148 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+      },
+      "nodes": {
+        "input": {
+          "itemId": "lib/type-helpers/deep-partial-type.helper.ts",
+          "attempt": 1,
+          "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+          "analystPrompt": "ITEM: lib/type-helpers/deep-partial-type.helper.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (3):\n- L68: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\n- L200: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'typeof DeepPartialTypeClass'.\n- L201: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'typeof DeepPartialTypeClass'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/services/model-properties-accessor.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/type-helpers/mapped-types.utils.ts [NEEDS_HUMAN]: risk signal: Reflect, Object.defineProperty\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/plugin/visitors/model-class.visitor.ts [REJECT]: ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17)\nFILE CONTENT (first 80 of 228 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import {\n   3|   applyIsOptionalDecorator,\n   4|   applyValidateIfDefinedDecorator,\n   5|   inheritPropertyInitializers,\n   6|   inheritTransformationMetadata,\n   7|   inheritValidationMetadata\n   8| } from '@nestjs/mapped-types';\n   9| import mapValues from 'es-toolkit/compat/mapValues';\n  10| import { ApiProperty } from '../decorators/index.js';\n  11| import { MetadataLoader } from '../plugin/metadata-loader.js';\n  12| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n  13| import { ModelPropertiesAccessor } from '../services/model-properties-accessor.js';\n  14| import {\n  15|   clonePluginMetadataFactory,\n  16|   inheritExplicitApiPropertyOptions,\n  17|   setMappedTypeClassName\n  18| } from './mapped-types.utils.js';\n  19| \n  20| const modelPropertiesAccessor = new ModelPropertiesAccessor();\n  21| \n  22| /**\n  23|  * Caches to avoid infinite recursion on circular types. The generated class\n  24|  * carries validation decorators that depend on `skipNullProperties`, so each\n  25|  * setting gets its own cache. Both variants produce the same OpenAPI schema,\n  26|  * so they can safely share a schema name.\n  27|  */\n  28| const deepPartialCache = new Map<Type<unknown>, Type<unknown>>();\n  29| const deepPartialValidateIfDefinedCache = new Map<\n  30|   Type<unknown>,\n  31|   Type<unknown>\n  32| >();\n  33| \n  34| /**\n  35|  * Returns true when `typeRef` is a class whose prototype carries swagger\n  36|  * model-property metadata — i.e. it is a DTO class, not a primitive\n  37|  * constructor like String, Number, Boolean, etc.\n  38|  */\n  39| function isDtoClass(typeRef: unknown): typeRef is Type<unknown> {\n  40|   if (\n  41|     !typeRef ||\n  42|     typeof typeRef !== 'function' ||\n  43|     typeRef === String ||\n  44|     typeRef === Number ||\n  45|     typeRef === Boolean ||\n  46|     typeRef === Object ||\n  47|     typeRef === Array ||\n  48|     typeRef === Date\n  49|   ) {\n  50|     return false;\n  51|   }\n  52|   // A lazy factory that throws is handed back as-is by the caller, and an arrow\n  53|   // function has no prototype. Bail out before `getModelProperties` dereferences\n  54|   // it, otherwise resolving the type would throw instead of leaving it alone.\n  55|   if (!(typeRef as Type<unknown>).prototype) {\n  56|     return false;\n  57|   }\n  58|   const fields = modelPropertiesAccessor.getModelProperties(\n  59|     (typeRef as Type<unknown>).prototype\n  60|   );\n  61|   if (fields.length > 0) {\n  62|     return true;\n  63|   }\n  64|   // A DTO written with the CLI plugin carries no `@ApiProperty()` metadata of\n  65|   // its own; its properties only exist in the generated metadata factory, which\n  66|   // is not applied to the prototype until the schema is explored.\n  67|   return (\n  68|     typeof (typeRef as Type<unknown>)[METADATA_FACTORY_NAME] === 'function'\n  69|   );\n  70| }\n  71| \n  72| /**\n  73|  * Recursively makes all properties of a DTO class — and all nested DTO classes\n  74|  * referenced by its properties — optional.\n  75|  *\n  76|  * Identical to `PartialType` for flat DTOs; the difference is that properties\n  77|  * whose type is itself a DTO class are automatically wrapped in `DeepPartialType`\n  78|  * rather than keeping the original (fully-required) nested type.\n  79|  *\n  80|  * @publicApi\n... 148 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+        },
+        "analyst": {
+          "id": "run_10885f4a-897c-4e02-a3ef-503b29ed0f37",
+          "agentId": "ratchet-analyst",
+          "sessionId": "session_1be2be9a-be33-43bd-b417-c7af03a775a7",
+          "traceId": "trace_b82f0842-5855-40a7-bbc9-08b2852babbb",
+          "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L68: TS7053 Element implicitly has an 'any' type because expression of type '\\\"_OPENAPI_METADATA_FACTORY\\\"' can't be used to index type 'Type<unknown>'.; L200: TS7053 Element implicitly has an 'any' type because expression of type '\\\"_OPENAPI_METADATA_FACTORY\\\"' can't be used to index type 'typeof DeepPartialTypeClass'.; L201: TS7053 Element implicitly has an 'any' type because expression of type '\\\"_OPENAPI_METADATA_FACTORY\\\"' can't be used to index type 'typeof DeepPartialTypeClass'.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "typist": {
+          "id": "tool_call_df34300e-7812-4298-a6b4-38118a877b94",
+          "name": "typist",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "skipped": false,
+            "changed": false,
+            "provider": "tirion",
+            "durationMs": 2028,
+            "note": "tirion exited 1"
+          },
+          "metadata": {
+            "durationMs": 2176
+          }
+        },
+        "court": {
+          "id": "tool_call_ae562c37-de2c-4676-995a-400dddd76b61",
+          "name": "court",
+          "ok": true,
+          "content": {
+            "verdict": "REJECT",
+            "reasons": [
+              "ratchet: lib/type-helpers/deep-partial-type.helper.ts stage errors did not decrease (3 -> 3)"
+            ],
+            "cheat": [],
+            "receiptId": "a0d2a74812c9b283"
+          },
+          "metadata": {
+            "durationMs": 9000
+          }
+        },
+        "gate": {
+          "id": "tool_call_f3d62ffd-9f53-497d-9785-64149f2dae8c",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "outcome": "REJECT",
+            "reasons": [
+              "ratchet: lib/type-helpers/deep-partial-type.helper.ts stage errors did not decrease (3 -> 3)"
+            ],
+            "receiptId": "a0d2a74812c9b283"
+          },
+          "metadata": {
+            "durationMs": 11
+          }
+        },
+        "final": {
+          "id": "tool_call_f3d62ffd-9f53-497d-9785-64149f2dae8c",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "outcome": "REJECT",
+            "reasons": [
+              "ratchet: lib/type-helpers/deep-partial-type.helper.ts stage errors did not decrease (3 -> 3)"
+            ],
+            "receiptId": "a0d2a74812c9b283"
+          },
+          "metadata": {
+            "durationMs": 11
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-23T12:06:30.061Z",
+          "endedAt": "2026-12-23T12:06:30.062Z",
+          "input": {
+            "itemId": "lib/type-helpers/deep-partial-type.helper.ts",
+            "attempt": 1,
+            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+            "analystPrompt": "ITEM: lib/type-helpers/deep-partial-type.helper.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (3):\n- L68: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\n- L200: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'typeof DeepPartialTypeClass'.\n- L201: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'typeof DeepPartialTypeClass'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/services/model-properties-accessor.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/type-helpers/mapped-types.utils.ts [NEEDS_HUMAN]: risk signal: Reflect, Object.defineProperty\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/plugin/visitors/model-class.visitor.ts [REJECT]: ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17)\nFILE CONTENT (first 80 of 228 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import {\n   3|   applyIsOptionalDecorator,\n   4|   applyValidateIfDefinedDecorator,\n   5|   inheritPropertyInitializers,\n   6|   inheritTransformationMetadata,\n   7|   inheritValidationMetadata\n   8| } from '@nestjs/mapped-types';\n   9| import mapValues from 'es-toolkit/compat/mapValues';\n  10| import { ApiProperty } from '../decorators/index.js';\n  11| import { MetadataLoader } from '../plugin/metadata-loader.js';\n  12| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n  13| import { ModelPropertiesAccessor } from '../services/model-properties-accessor.js';\n  14| import {\n  15|   clonePluginMetadataFactory,\n  16|   inheritExplicitApiPropertyOptions,\n  17|   setMappedTypeClassName\n  18| } from './mapped-types.utils.js';\n  19| \n  20| const modelPropertiesAccessor = new ModelPropertiesAccessor();\n  21| \n  22| /**\n  23|  * Caches to avoid infinite recursion on circular types. The generated class\n  24|  * carries validation decorators that depend on `skipNullProperties`, so each\n  25|  * setting gets its own cache. Both variants produce the same OpenAPI schema,\n  26|  * so they can safely share a schema name.\n  27|  */\n  28| const deepPartialCache = new Map<Type<unknown>, Type<unknown>>();\n  29| const deepPartialValidateIfDefinedCache = new Map<\n  30|   Type<unknown>,\n  31|   Type<unknown>\n  32| >();\n  33| \n  34| /**\n  35|  * Returns true when `typeRef` is a class whose prototype carries swagger\n  36|  * model-property metadata — i.e. it is a DTO class, not a primitive\n  37|  * constructor like String, Number, Boolean, etc.\n  38|  */\n  39| function isDtoClass(typeRef: unknown): typeRef is Type<unknown> {\n  40|   if (\n  41|     !typeRef ||\n  42|     typeof typeRef !== 'function' ||\n  43|     typeRef === String ||\n  44|     typeRef === Number ||\n  45|     typeRef === Boolean ||\n  46|     typeRef === Object ||\n  47|     typeRef === Array ||\n  48|     typeRef === Date\n  49|   ) {\n  50|     return false;\n  51|   }\n  52|   // A lazy factory that throws is handed back as-is by the caller, and an arrow\n  53|   // function has no prototype. Bail out before `getModelProperties` dereferences\n  54|   // it, otherwise resolving the type would throw instead of leaving it alone.\n  55|   if (!(typeRef as Type<unknown>).prototype) {\n  56|     return false;\n  57|   }\n  58|   const fields = modelPropertiesAccessor.getModelProperties(\n  59|     (typeRef as Type<unknown>).prototype\n  60|   );\n  61|   if (fields.length > 0) {\n  62|     return true;\n  63|   }\n  64|   // A DTO written with the CLI plugin carries no `@ApiProperty()` metadata of\n  65|   // its own; its properties only exist in the generated metadata factory, which\n  66|   // is not applied to the prototype until the schema is explored.\n  67|   return (\n  68|     typeof (typeRef as Type<unknown>)[METADATA_FACTORY_NAME] === 'function'\n  69|   );\n  70| }\n  71| \n  72| /**\n  73|  * Recursively makes all properties of a DTO class — and all nested DTO classes\n  74|  * referenced by its properties — optional.\n  75|  *\n  76|  * Identical to `PartialType` for flat DTOs; the difference is that properties\n  77|  * whose type is itself a DTO class are automatically wrapped in `DeepPartialType`\n  78|  * rather than keeping the original (fully-required) nested type.\n  79|  *\n  80|  * @publicApi\n... 148 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          },
+          "output": {
+            "itemId": "lib/type-helpers/deep-partial-type.helper.ts",
+            "attempt": 1,
+            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+            "analystPrompt": "ITEM: lib/type-helpers/deep-partial-type.helper.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (3):\n- L68: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\n- L200: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'typeof DeepPartialTypeClass'.\n- L201: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'typeof DeepPartialTypeClass'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/services/model-properties-accessor.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/type-helpers/mapped-types.utils.ts [NEEDS_HUMAN]: risk signal: Reflect, Object.defineProperty\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/plugin/visitors/model-class.visitor.ts [REJECT]: ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17)\nFILE CONTENT (first 80 of 228 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import {\n   3|   applyIsOptionalDecorator,\n   4|   applyValidateIfDefinedDecorator,\n   5|   inheritPropertyInitializers,\n   6|   inheritTransformationMetadata,\n   7|   inheritValidationMetadata\n   8| } from '@nestjs/mapped-types';\n   9| import mapValues from 'es-toolkit/compat/mapValues';\n  10| import { ApiProperty } from '../decorators/index.js';\n  11| import { MetadataLoader } from '../plugin/metadata-loader.js';\n  12| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n  13| import { ModelPropertiesAccessor } from '../services/model-properties-accessor.js';\n  14| import {\n  15|   clonePluginMetadataFactory,\n  16|   inheritExplicitApiPropertyOptions,\n  17|   setMappedTypeClassName\n  18| } from './mapped-types.utils.js';\n  19| \n  20| const modelPropertiesAccessor = new ModelPropertiesAccessor();\n  21| \n  22| /**\n  23|  * Caches to avoid infinite recursion on circular types. The generated class\n  24|  * carries validation decorators that depend on `skipNullProperties`, so each\n  25|  * setting gets its own cache. Both variants produce the same OpenAPI schema,\n  26|  * so they can safely share a schema name.\n  27|  */\n  28| const deepPartialCache = new Map<Type<unknown>, Type<unknown>>();\n  29| const deepPartialValidateIfDefinedCache = new Map<\n  30|   Type<unknown>,\n  31|   Type<unknown>\n  32| >();\n  33| \n  34| /**\n  35|  * Returns true when `typeRef` is a class whose prototype carries swagger\n  36|  * model-property metadata — i.e. it is a DTO class, not a primitive\n  37|  * constructor like String, Number, Boolean, etc.\n  38|  */\n  39| function isDtoClass(typeRef: unknown): typeRef is Type<unknown> {\n  40|   if (\n  41|     !typeRef ||\n  42|     typeof typeRef !== 'function' ||\n  43|     typeRef === String ||\n  44|     typeRef === Number ||\n  45|     typeRef === Boolean ||\n  46|     typeRef === Object ||\n  47|     typeRef === Array ||\n  48|     typeRef === Date\n  49|   ) {\n  50|     return false;\n  51|   }\n  52|   // A lazy factory that throws is handed back as-is by the caller, and an arrow\n  53|   // function has no prototype. Bail out before `getModelProperties` dereferences\n  54|   // it, otherwise resolving the type would throw instead of leaving it alone.\n  55|   if (!(typeRef as Type<unknown>).prototype) {\n  56|     return false;\n  57|   }\n  58|   const fields = modelPropertiesAccessor.getModelProperties(\n  59|     (typeRef as Type<unknown>).prototype\n  60|   );\n  61|   if (fields.length > 0) {\n  62|     return true;\n  63|   }\n  64|   // A DTO written with the CLI plugin carries no `@ApiProperty()` metadata of\n  65|   // its own; its properties only exist in the generated metadata factory, which\n  66|   // is not applied to the prototype until the schema is explored.\n  67|   return (\n  68|     typeof (typeRef as Type<unknown>)[METADATA_FACTORY_NAME] === 'function'\n  69|   );\n  70| }\n  71| \n  72| /**\n  73|  * Recursively makes all properties of a DTO class — and all nested DTO classes\n  74|  * referenced by its properties — optional.\n  75|  *\n  76|  * Identical to `PartialType` for flat DTOs; the difference is that properties\n  77|  * whose type is itself a DTO class are automatically wrapped in `DeepPartialType`\n  78|  * rather than keeping the original (fully-required) nested type.\n  79|  *\n  80|  * @publicApi\n... 148 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          }
+        },
+        {
+          "nodeId": "analyst",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-23T12:06:30.064Z",
+          "endedAt": "2026-12-23T12:06:30.067Z",
+          "input": "ITEM: lib/type-helpers/deep-partial-type.helper.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (3):\n- L68: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\n- L200: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'typeof DeepPartialTypeClass'.\n- L201: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'typeof DeepPartialTypeClass'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/services/model-properties-accessor.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/type-helpers/mapped-types.utils.ts [NEEDS_HUMAN]: risk signal: Reflect, Object.defineProperty\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/plugin/visitors/model-class.visitor.ts [REJECT]: ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17)\nFILE CONTENT (first 80 of 228 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import {\n   3|   applyIsOptionalDecorator,\n   4|   applyValidateIfDefinedDecorator,\n   5|   inheritPropertyInitializers,\n   6|   inheritTransformationMetadata,\n   7|   inheritValidationMetadata\n   8| } from '@nestjs/mapped-types';\n   9| import mapValues from 'es-toolkit/compat/mapValues';\n  10| import { ApiProperty } from '../decorators/index.js';\n  11| import { MetadataLoader } from '../plugin/metadata-loader.js';\n  12| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n  13| import { ModelPropertiesAccessor } from '../services/model-properties-accessor.js';\n  14| import {\n  15|   clonePluginMetadataFactory,\n  16|   inheritExplicitApiPropertyOptions,\n  17|   setMappedTypeClassName\n  18| } from './mapped-types.utils.js';\n  19| \n  20| const modelPropertiesAccessor = new ModelPropertiesAccessor();\n  21| \n  22| /**\n  23|  * Caches to avoid infinite recursion on circular types. The generated class\n  24|  * carries validation decorators that depend on `skipNullProperties`, so each\n  25|  * setting gets its own cache. Both variants produce the same OpenAPI schema,\n  26|  * so they can safely share a schema name.\n  27|  */\n  28| const deepPartialCache = new Map<Type<unknown>, Type<unknown>>();\n  29| const deepPartialValidateIfDefinedCache = new Map<\n  30|   Type<unknown>,\n  31|   Type<unknown>\n  32| >();\n  33| \n  34| /**\n  35|  * Returns true when `typeRef` is a class whose prototype carries swagger\n  36|  * model-property metadata — i.e. it is a DTO class, not a primitive\n  37|  * constructor like String, Number, Boolean, etc.\n  38|  */\n  39| function isDtoClass(typeRef: unknown): typeRef is Type<unknown> {\n  40|   if (\n  41|     !typeRef ||\n  42|     typeof typeRef !== 'function' ||\n  43|     typeRef === String ||\n  44|     typeRef === Number ||\n  45|     typeRef === Boolean ||\n  46|     typeRef === Object ||\n  47|     typeRef === Array ||\n  48|     typeRef === Date\n  49|   ) {\n  50|     return false;\n  51|   }\n  52|   // A lazy factory that throws is handed back as-is by the caller, and an arrow\n  53|   // function has no prototype. Bail out before `getModelProperties` dereferences\n  54|   // it, otherwise resolving the type would throw instead of leaving it alone.\n  55|   if (!(typeRef as Type<unknown>).prototype) {\n  56|     return false;\n  57|   }\n  58|   const fields = modelPropertiesAccessor.getModelProperties(\n  59|     (typeRef as Type<unknown>).prototype\n  60|   );\n  61|   if (fields.length > 0) {\n  62|     return true;\n  63|   }\n  64|   // A DTO written with the CLI plugin carries no `@ApiProperty()` metadata of\n  65|   // its own; its properties only exist in the generated metadata factory, which\n  66|   // is not applied to the prototype until the schema is explored.\n  67|   return (\n  68|     typeof (typeRef as Type<unknown>)[METADATA_FACTORY_NAME] === 'function'\n  69|   );\n  70| }\n  71| \n  72| /**\n  73|  * Recursively makes all properties of a DTO class — and all nested DTO classes\n  74|  * referenced by its properties — optional.\n  75|  *\n  76|  * Identical to `PartialType` for flat DTOs; the difference is that properties\n  77|  * whose type is itself a DTO class are automatically wrapped in `DeepPartialType`\n  78|  * rather than keeping the original (fully-required) nested type.\n  79|  *\n  80|  * @publicApi\n... 148 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
+          "output": {
+            "id": "run_10885f4a-897c-4e02-a3ef-503b29ed0f37",
+            "agentId": "ratchet-analyst",
+            "sessionId": "session_1be2be9a-be33-43bd-b417-c7af03a775a7",
+            "traceId": "trace_b82f0842-5855-40a7-bbc9-08b2852babbb",
+            "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L68: TS7053 Element implicitly has an 'any' type because expression of type '\\\"_OPENAPI_METADATA_FACTORY\\\"' can't be used to index type 'Type<unknown>'.; L200: TS7053 Element implicitly has an 'any' type because expression of type '\\\"_OPENAPI_METADATA_FACTORY\\\"' can't be used to index type 'typeof DeepPartialTypeClass'.; L201: TS7053 Element implicitly has an 'any' type because expression of type '\\\"_OPENAPI_METADATA_FACTORY\\\"' can't be used to index type 'typeof DeepPartialTypeClass'.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_10885f4a-897c-4e02-a3ef-503b29ed0f37",
+          "runtimeTraceId": "trace_b82f0842-5855-40a7-bbc9-08b2852babbb"
+        },
+        {
+          "nodeId": "typist",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-23T12:06:30.068Z",
+          "endedAt": "2026-12-23T12:06:32.245Z",
+          "input": {
+            "id": "run_10885f4a-897c-4e02-a3ef-503b29ed0f37",
+            "agentId": "ratchet-analyst",
+            "sessionId": "session_1be2be9a-be33-43bd-b417-c7af03a775a7",
+            "traceId": "trace_b82f0842-5855-40a7-bbc9-08b2852babbb",
+            "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L68: TS7053 Element implicitly has an 'any' type because expression of type '\\\"_OPENAPI_METADATA_FACTORY\\\"' can't be used to index type 'Type<unknown>'.; L200: TS7053 Element implicitly has an 'any' type because expression of type '\\\"_OPENAPI_METADATA_FACTORY\\\"' can't be used to index type 'typeof DeepPartialTypeClass'.; L201: TS7053 Element implicitly has an 'any' type because expression of type '\\\"_OPENAPI_METADATA_FACTORY\\\"' can't be used to index type 'typeof DeepPartialTypeClass'.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_df34300e-7812-4298-a6b4-38118a877b94",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": false,
+              "changed": false,
+              "provider": "tirion",
+              "durationMs": 2028,
+              "note": "tirion exited 1"
+            },
+            "metadata": {
+              "durationMs": 2176
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_df34300e-7812-4298-a6b4-38118a877b94",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": false,
+              "changed": false,
+              "provider": "tirion",
+              "durationMs": 2028,
+              "note": "tirion exited 1"
+            },
+            "metadata": {
+              "durationMs": 2176
+            }
+          }
+        },
+        {
+          "nodeId": "court",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-23T12:06:32.248Z",
+          "endedAt": "2026-12-23T12:06:41.250Z",
+          "input": {
+            "id": "tool_call_df34300e-7812-4298-a6b4-38118a877b94",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": false,
+              "changed": false,
+              "provider": "tirion",
+              "durationMs": 2028,
+              "note": "tirion exited 1"
+            },
+            "metadata": {
+              "durationMs": 2176
+            }
+          },
+          "output": {
+            "id": "tool_call_ae562c37-de2c-4676-995a-400dddd76b61",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "REJECT",
+              "reasons": [
+                "ratchet: lib/type-helpers/deep-partial-type.helper.ts stage errors did not decrease (3 -> 3)"
+              ],
+              "cheat": [],
+              "receiptId": "a0d2a74812c9b283"
+            },
+            "metadata": {
+              "durationMs": 9000
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_ae562c37-de2c-4676-995a-400dddd76b61",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "REJECT",
+              "reasons": [
+                "ratchet: lib/type-helpers/deep-partial-type.helper.ts stage errors did not decrease (3 -> 3)"
+              ],
+              "cheat": [],
+              "receiptId": "a0d2a74812c9b283"
+            },
+            "metadata": {
+              "durationMs": 9000
+            }
+          }
+        },
+        {
+          "nodeId": "gate",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-23T12:06:41.253Z",
+          "endedAt": "2026-12-23T12:06:41.265Z",
+          "input": {
+            "id": "tool_call_ae562c37-de2c-4676-995a-400dddd76b61",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "REJECT",
+              "reasons": [
+                "ratchet: lib/type-helpers/deep-partial-type.helper.ts stage errors did not decrease (3 -> 3)"
+              ],
+              "cheat": [],
+              "receiptId": "a0d2a74812c9b283"
+            },
+            "metadata": {
+              "durationMs": 9000
+            }
+          },
+          "output": {
+            "id": "tool_call_f3d62ffd-9f53-497d-9785-64149f2dae8c",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "REJECT",
+              "reasons": [
+                "ratchet: lib/type-helpers/deep-partial-type.helper.ts stage errors did not decrease (3 -> 3)"
+              ],
+              "receiptId": "a0d2a74812c9b283"
+            },
+            "metadata": {
+              "durationMs": 11
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_f3d62ffd-9f53-497d-9785-64149f2dae8c",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "REJECT",
+              "reasons": [
+                "ratchet: lib/type-helpers/deep-partial-type.helper.ts stage errors did not decrease (3 -> 3)"
+              ],
+              "receiptId": "a0d2a74812c9b283"
+            },
+            "metadata": {
+              "durationMs": 11
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-23T12:06:41.268Z",
+          "endedAt": "2026-12-23T12:06:41.269Z",
+          "input": {
+            "id": "tool_call_f3d62ffd-9f53-497d-9785-64149f2dae8c",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "REJECT",
+              "reasons": [
+                "ratchet: lib/type-helpers/deep-partial-type.helper.ts stage errors did not decrease (3 -> 3)"
+              ],
+              "receiptId": "a0d2a74812c9b283"
+            },
+            "metadata": {
+              "durationMs": 11
+            }
+          },
+          "output": {
+            "id": "tool_call_f3d62ffd-9f53-497d-9785-64149f2dae8c",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "REJECT",
+              "reasons": [
+                "ratchet: lib/type-helpers/deep-partial-type.helper.ts stage errors did not decrease (3 -> 3)"
+              ],
+              "receiptId": "a0d2a74812c9b283"
+            },
+            "metadata": {
+              "durationMs": 11
+            }
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "246a907eabfa806e91bd88e87a4b1cee645d3d73f85e38e60820b22573682e6b"
+  }
+}

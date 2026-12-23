@@ -1,0 +1,7 @@
+{
+  "outcome": "REJECT",
+  "reasons": [
+    "ratchet: lib/type-helpers/omit-type.helper.ts stage errors did not decrease (2 -> 2)"
+  ],
+  "receiptId": "d36316cbd7f7f96b"
+}

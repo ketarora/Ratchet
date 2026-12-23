@@ -1,0 +1,355 @@
+{
+  "workflowRunId": "workflow_run_2e322cab-eb53-4ce2-987b-d24433f13e3e",
+  "checkpoint": {
+    "id": "workflow_checkpoint_1f055604-98cd-4c27-8568-f3873ec32820",
+    "phase": "finished",
+    "superstep": 5,
+    "createdAt": "2026-12-23T12:05:05.884Z",
+    "completedNodeIds": [
+      "input",
+      "analyst",
+      "typist",
+      "court",
+      "gate",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "analyst",
+      "typist",
+      "court",
+      "gate",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-analyst",
+      "analyst-typist",
+      "typist-court",
+      "court-gate",
+      "gate-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "itemId": "lib/type-helpers/mapped-types.utils.ts",
+        "attempt": 1,
+        "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+        "analystPrompt": "ITEM: lib/type-helpers/mapped-types.utils.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect, Object.defineProperty\nTYPESCRIPT ERRORS (5):\n- L73: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L88: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\n- L89: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\n- L90: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\n- L98: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/services/model-properties-accessor.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/plugin/visitors/model-class.visitor.ts [REJECT]: ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17)\n- [episodic] lib/plugin/utils/ast-utils.ts [REJECT]: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/plugin/utils/plugin-utils.ts [REJECT]: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\nFILE CONTENT (first 80 of 135 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import identity from 'es-toolkit/compat/identity';\n   3| import omitBy from 'es-toolkit/compat/omitBy';\n   4| import { DECORATORS } from '../constants.js';\n   5| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n   6| import { ModelPropertiesAccessor } from '../services/model-properties-accessor.js';\n   7| \n   8| const modelPropertiesAccessor = new ModelPropertiesAccessor();\n   9| \n  10| function capitalizeFirstLetter(value: string): string {\n  11|   return value.charAt(0).toUpperCase() + value.slice(1);\n  12| }\n  13| \n  14| function sanitizeTypeNameSegment(value: string | number | symbol): string {\n  15|   return String(value).replace(/[^A-Za-z0-9_$]/g, '_');\n  16| }\n  17| \n  18| export function setMappedTypeClassName<T, K extends keyof T>(\n  19|   target: Function,\n  20|   prefix: string,\n  21|   classRef: Type<T>,\n  22|   keys: readonly K[] = []\n  23| ) {\n  24|   // Resolved on access, as the parent's documented properties (and its own\n  25|   // name, when it is a mapped type too) are only final once plugin metadata\n  26|   // has been loaded\n  27|   Object.defineProperty(target, 'name', {\n  28|     configurable: true,\n  29|     get: () => {\n  30|       const parentTypeName = classRef.name || 'Anonymous';\n  31|       // Only the keys the parent documents are spelled out, so that the name\n  32|       // does not reveal properties hidden from the document\n  33|       const documentedKeys = new Set<string>(\n  34|         modelPropertiesAccessor.getModelProperties(\n  35|           classRef.prototype as Type<unknown>\n  36|         )\n  37|       );\n  38|       const mappedProperties = keys\n  39|         .filter((key) => documentedKeys.has(String(key)))\n  40|         .map((key) => capitalizeFirstLetter(sanitizeTypeNameSegment(key)))\n  41|         .join('');\n  42|       return `${prefix}${parentTypeName}${mappedProperties}`;\n  43|     }\n  44|   });\n  45| }\n  46| \n  47| export function clonePluginMetadataFactory(\n  48|   target: Type<unknown>,\n  49|   parent: Type<unknown>,\n  50|   transformFn: (metadata: Record<string, any>) => Record<string, any> = identity\n  51| ) {\n  52|   let targetMetadata = {};\n  53|   const classPrototype = parent;\n  54| \n  55|   do {\n  56|     if (!parent.constructor) {\n  57|       return;\n  58|     }\n  59|     // A factory inherited through the static chain is read once the loop\n  60|     // reaches the class that declares it, so that \"@ApiHideProperty()\" on the\n  61|     // classes in between is taken into account.\n  62|     if (\n  63|       !Object.prototype.hasOwnProperty.call(\n  64|         parent.constructor,\n  65|         METADATA_FACTORY_NAME\n  66|       )\n  67|     ) {\n  68|       continue;\n  69|     }\n  70|     // An ancestor's factory must not republish a property that a closer class\n  71|     // marked with \"@ApiHideProperty()\" (same rule as \"applyMetadataFactory\").\n  72|     const parentMetadata = omitBy(\n  73|       parent.constructor[METADATA_FACTORY_NAME](),\n  74|       (_value, key: string) =>\n  75|         modelPropertiesAccessor.isHiddenProperty(classPrototype, key, parent)\n  76|     );\n  77|     targetMetadata = {\n  78|       ...parentMetadata,\n  79|       ...targetMetadata\n  80|     };\n... 55 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+      },
+      "nodes": {
+        "input": {
+          "itemId": "lib/type-helpers/mapped-types.utils.ts",
+          "attempt": 1,
+          "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+          "analystPrompt": "ITEM: lib/type-helpers/mapped-types.utils.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect, Object.defineProperty\nTYPESCRIPT ERRORS (5):\n- L73: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L88: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\n- L89: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\n- L90: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\n- L98: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/services/model-properties-accessor.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/plugin/visitors/model-class.visitor.ts [REJECT]: ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17)\n- [episodic] lib/plugin/utils/ast-utils.ts [REJECT]: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/plugin/utils/plugin-utils.ts [REJECT]: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\nFILE CONTENT (first 80 of 135 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import identity from 'es-toolkit/compat/identity';\n   3| import omitBy from 'es-toolkit/compat/omitBy';\n   4| import { DECORATORS } from '../constants.js';\n   5| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n   6| import { ModelPropertiesAccessor } from '../services/model-properties-accessor.js';\n   7| \n   8| const modelPropertiesAccessor = new ModelPropertiesAccessor();\n   9| \n  10| function capitalizeFirstLetter(value: string): string {\n  11|   return value.charAt(0).toUpperCase() + value.slice(1);\n  12| }\n  13| \n  14| function sanitizeTypeNameSegment(value: string | number | symbol): string {\n  15|   return String(value).replace(/[^A-Za-z0-9_$]/g, '_');\n  16| }\n  17| \n  18| export function setMappedTypeClassName<T, K extends keyof T>(\n  19|   target: Function,\n  20|   prefix: string,\n  21|   classRef: Type<T>,\n  22|   keys: readonly K[] = []\n  23| ) {\n  24|   // Resolved on access, as the parent's documented properties (and its own\n  25|   // name, when it is a mapped type too) are only final once plugin metadata\n  26|   // has been loaded\n  27|   Object.defineProperty(target, 'name', {\n  28|     configurable: true,\n  29|     get: () => {\n  30|       const parentTypeName = classRef.name || 'Anonymous';\n  31|       // Only the keys the parent documents are spelled out, so that the name\n  32|       // does not reveal properties hidden from the document\n  33|       const documentedKeys = new Set<string>(\n  34|         modelPropertiesAccessor.getModelProperties(\n  35|           classRef.prototype as Type<unknown>\n  36|         )\n  37|       );\n  38|       const mappedProperties = keys\n  39|         .filter((key) => documentedKeys.has(String(key)))\n  40|         .map((key) => capitalizeFirstLetter(sanitizeTypeNameSegment(key)))\n  41|         .join('');\n  42|       return `${prefix}${parentTypeName}${mappedProperties}`;\n  43|     }\n  44|   });\n  45| }\n  46| \n  47| export function clonePluginMetadataFactory(\n  48|   target: Type<unknown>,\n  49|   parent: Type<unknown>,\n  50|   transformFn: (metadata: Record<string, any>) => Record<string, any> = identity\n  51| ) {\n  52|   let targetMetadata = {};\n  53|   const classPrototype = parent;\n  54| \n  55|   do {\n  56|     if (!parent.constructor) {\n  57|       return;\n  58|     }\n  59|     // A factory inherited through the static chain is read once the loop\n  60|     // reaches the class that declares it, so that \"@ApiHideProperty()\" on the\n  61|     // classes in between is taken into account.\n  62|     if (\n  63|       !Object.prototype.hasOwnProperty.call(\n  64|         parent.constructor,\n  65|         METADATA_FACTORY_NAME\n  66|       )\n  67|     ) {\n  68|       continue;\n  69|     }\n  70|     // An ancestor's factory must not republish a property that a closer class\n  71|     // marked with \"@ApiHideProperty()\" (same rule as \"applyMetadataFactory\").\n  72|     const parentMetadata = omitBy(\n  73|       parent.constructor[METADATA_FACTORY_NAME](),\n  74|       (_value, key: string) =>\n  75|         modelPropertiesAccessor.isHiddenProperty(classPrototype, key, parent)\n  76|     );\n  77|     targetMetadata = {\n  78|       ...parentMetadata,\n  79|       ...targetMetadata\n  80|     };\n... 55 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+        },
+        "analyst": {
+          "id": "run_14865c48-1853-4f1b-a31d-95951840f3e1",
+          "agentId": "ratchet-analyst",
+          "sessionId": "session_9763c176-24c4-4729-9263-9779b7738b04",
+          "traceId": "trace_b5f9ea3e-47ba-4350-946e-b00aab8d2057",
+          "content": "{\"plan\":\"Do not edit automatically.\",\"risk\":\"HIGH\",\"verdict\":\"NEEDS_HUMAN\",\"reasons\":[\"risk signal: Reflect, Object.defineProperty\"],\"source\":\"scripted\"}",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "typist": {
+          "id": "tool_call_55c90a03-c140-4335-8a56-0048daf46ad7",
+          "name": "typist",
+          "ok": true,
+          "content": {
+            "ok": true,
+            "skipped": true,
+            "changed": false,
+            "note": "analyst needs human"
+          },
+          "metadata": {
+            "durationMs": 12
+          }
+        },
+        "court": {
+          "id": "tool_call_285b8ee5-846f-44ee-a598-f36103047855",
+          "name": "court",
+          "ok": true,
+          "content": {
+            "verdict": "NEEDS_HUMAN",
+            "reasons": [
+              "risk signal: Reflect, Object.defineProperty"
+            ],
+            "cheat": [],
+            "receiptId": "ac3549ded10b7918"
+          },
+          "metadata": {
+            "durationMs": 78
+          }
+        },
+        "gate": {
+          "id": "tool_call_66b9c4b4-8a47-42c9-bb7b-af56b4f75efa",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "outcome": "NEEDS_HUMAN",
+            "reasons": [
+              "risk signal: Reflect, Object.defineProperty"
+            ],
+            "receiptId": "ac3549ded10b7918"
+          },
+          "metadata": {
+            "durationMs": 11
+          }
+        },
+        "final": {
+          "id": "tool_call_66b9c4b4-8a47-42c9-bb7b-af56b4f75efa",
+          "name": "gate",
+          "ok": true,
+          "content": {
+            "outcome": "NEEDS_HUMAN",
+            "reasons": [
+              "risk signal: Reflect, Object.defineProperty"
+            ],
+            "receiptId": "ac3549ded10b7918"
+          },
+          "metadata": {
+            "durationMs": 11
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-23T12:05:05.762Z",
+          "endedAt": "2026-12-23T12:05:05.762Z",
+          "input": {
+            "itemId": "lib/type-helpers/mapped-types.utils.ts",
+            "attempt": 1,
+            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+            "analystPrompt": "ITEM: lib/type-helpers/mapped-types.utils.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect, Object.defineProperty\nTYPESCRIPT ERRORS (5):\n- L73: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L88: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\n- L89: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\n- L90: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\n- L98: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/services/model-properties-accessor.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/plugin/visitors/model-class.visitor.ts [REJECT]: ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17)\n- [episodic] lib/plugin/utils/ast-utils.ts [REJECT]: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/plugin/utils/plugin-utils.ts [REJECT]: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\nFILE CONTENT (first 80 of 135 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import identity from 'es-toolkit/compat/identity';\n   3| import omitBy from 'es-toolkit/compat/omitBy';\n   4| import { DECORATORS } from '../constants.js';\n   5| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n   6| import { ModelPropertiesAccessor } from '../services/model-properties-accessor.js';\n   7| \n   8| const modelPropertiesAccessor = new ModelPropertiesAccessor();\n   9| \n  10| function capitalizeFirstLetter(value: string): string {\n  11|   return value.charAt(0).toUpperCase() + value.slice(1);\n  12| }\n  13| \n  14| function sanitizeTypeNameSegment(value: string | number | symbol): string {\n  15|   return String(value).replace(/[^A-Za-z0-9_$]/g, '_');\n  16| }\n  17| \n  18| export function setMappedTypeClassName<T, K extends keyof T>(\n  19|   target: Function,\n  20|   prefix: string,\n  21|   classRef: Type<T>,\n  22|   keys: readonly K[] = []\n  23| ) {\n  24|   // Resolved on access, as the parent's documented properties (and its own\n  25|   // name, when it is a mapped type too) are only final once plugin metadata\n  26|   // has been loaded\n  27|   Object.defineProperty(target, 'name', {\n  28|     configurable: true,\n  29|     get: () => {\n  30|       const parentTypeName = classRef.name || 'Anonymous';\n  31|       // Only the keys the parent documents are spelled out, so that the name\n  32|       // does not reveal properties hidden from the document\n  33|       const documentedKeys = new Set<string>(\n  34|         modelPropertiesAccessor.getModelProperties(\n  35|           classRef.prototype as Type<unknown>\n  36|         )\n  37|       );\n  38|       const mappedProperties = keys\n  39|         .filter((key) => documentedKeys.has(String(key)))\n  40|         .map((key) => capitalizeFirstLetter(sanitizeTypeNameSegment(key)))\n  41|         .join('');\n  42|       return `${prefix}${parentTypeName}${mappedProperties}`;\n  43|     }\n  44|   });\n  45| }\n  46| \n  47| export function clonePluginMetadataFactory(\n  48|   target: Type<unknown>,\n  49|   parent: Type<unknown>,\n  50|   transformFn: (metadata: Record<string, any>) => Record<string, any> = identity\n  51| ) {\n  52|   let targetMetadata = {};\n  53|   const classPrototype = parent;\n  54| \n  55|   do {\n  56|     if (!parent.constructor) {\n  57|       return;\n  58|     }\n  59|     // A factory inherited through the static chain is read once the loop\n  60|     // reaches the class that declares it, so that \"@ApiHideProperty()\" on the\n  61|     // classes in between is taken into account.\n  62|     if (\n  63|       !Object.prototype.hasOwnProperty.call(\n  64|         parent.constructor,\n  65|         METADATA_FACTORY_NAME\n  66|       )\n  67|     ) {\n  68|       continue;\n  69|     }\n  70|     // An ancestor's factory must not republish a property that a closer class\n  71|     // marked with \"@ApiHideProperty()\" (same rule as \"applyMetadataFactory\").\n  72|     const parentMetadata = omitBy(\n  73|       parent.constructor[METADATA_FACTORY_NAME](),\n  74|       (_value, key: string) =>\n  75|         modelPropertiesAccessor.isHiddenProperty(classPrototype, key, parent)\n  76|     );\n  77|     targetMetadata = {\n  78|       ...parentMetadata,\n  79|       ...targetMetadata\n  80|     };\n... 55 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          },
+          "output": {
+            "itemId": "lib/type-helpers/mapped-types.utils.ts",
+            "attempt": 1,
+            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
+            "analystPrompt": "ITEM: lib/type-helpers/mapped-types.utils.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect, Object.defineProperty\nTYPESCRIPT ERRORS (5):\n- L73: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L88: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\n- L89: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\n- L90: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\n- L98: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/services/model-properties-accessor.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/plugin/visitors/model-class.visitor.ts [REJECT]: ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17)\n- [episodic] lib/plugin/utils/ast-utils.ts [REJECT]: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/plugin/utils/plugin-utils.ts [REJECT]: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\nFILE CONTENT (first 80 of 135 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import identity from 'es-toolkit/compat/identity';\n   3| import omitBy from 'es-toolkit/compat/omitBy';\n   4| import { DECORATORS } from '../constants.js';\n   5| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n   6| import { ModelPropertiesAccessor } from '../services/model-properties-accessor.js';\n   7| \n   8| const modelPropertiesAccessor = new ModelPropertiesAccessor();\n   9| \n  10| function capitalizeFirstLetter(value: string): string {\n  11|   return value.charAt(0).toUpperCase() + value.slice(1);\n  12| }\n  13| \n  14| function sanitizeTypeNameSegment(value: string | number | symbol): string {\n  15|   return String(value).replace(/[^A-Za-z0-9_$]/g, '_');\n  16| }\n  17| \n  18| export function setMappedTypeClassName<T, K extends keyof T>(\n  19|   target: Function,\n  20|   prefix: string,\n  21|   classRef: Type<T>,\n  22|   keys: readonly K[] = []\n  23| ) {\n  24|   // Resolved on access, as the parent's documented properties (and its own\n  25|   // name, when it is a mapped type too) are only final once plugin metadata\n  26|   // has been loaded\n  27|   Object.defineProperty(target, 'name', {\n  28|     configurable: true,\n  29|     get: () => {\n  30|       const parentTypeName = classRef.name || 'Anonymous';\n  31|       // Only the keys the parent documents are spelled out, so that the name\n  32|       // does not reveal properties hidden from the document\n  33|       const documentedKeys = new Set<string>(\n  34|         modelPropertiesAccessor.getModelProperties(\n  35|           classRef.prototype as Type<unknown>\n  36|         )\n  37|       );\n  38|       const mappedProperties = keys\n  39|         .filter((key) => documentedKeys.has(String(key)))\n  40|         .map((key) => capitalizeFirstLetter(sanitizeTypeNameSegment(key)))\n  41|         .join('');\n  42|       return `${prefix}${parentTypeName}${mappedProperties}`;\n  43|     }\n  44|   });\n  45| }\n  46| \n  47| export function clonePluginMetadataFactory(\n  48|   target: Type<unknown>,\n  49|   parent: Type<unknown>,\n  50|   transformFn: (metadata: Record<string, any>) => Record<string, any> = identity\n  51| ) {\n  52|   let targetMetadata = {};\n  53|   const classPrototype = parent;\n  54| \n  55|   do {\n  56|     if (!parent.constructor) {\n  57|       return;\n  58|     }\n  59|     // A factory inherited through the static chain is read once the loop\n  60|     // reaches the class that declares it, so that \"@ApiHideProperty()\" on the\n  61|     // classes in between is taken into account.\n  62|     if (\n  63|       !Object.prototype.hasOwnProperty.call(\n  64|         parent.constructor,\n  65|         METADATA_FACTORY_NAME\n  66|       )\n  67|     ) {\n  68|       continue;\n  69|     }\n  70|     // An ancestor's factory must not republish a property that a closer class\n  71|     // marked with \"@ApiHideProperty()\" (same rule as \"applyMetadataFactory\").\n  72|     const parentMetadata = omitBy(\n  73|       parent.constructor[METADATA_FACTORY_NAME](),\n  74|       (_value, key: string) =>\n  75|         modelPropertiesAccessor.isHiddenProperty(classPrototype, key, parent)\n  76|     );\n  77|     targetMetadata = {\n  78|       ...parentMetadata,\n  79|       ...targetMetadata\n  80|     };\n... 55 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          }
+        },
+        {
+          "nodeId": "analyst",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-23T12:05:05.763Z",
+          "endedAt": "2026-12-23T12:05:05.766Z",
+          "input": "ITEM: lib/type-helpers/mapped-types.utils.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect, Object.defineProperty\nTYPESCRIPT ERRORS (5):\n- L73: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L88: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\n- L89: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\n- L90: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\n- L98: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Type<unknown>'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/services/model-properties-accessor.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/plugin/visitors/model-class.visitor.ts [REJECT]: ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17)\n- [episodic] lib/plugin/utils/ast-utils.ts [REJECT]: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/plugin/utils/plugin-utils.ts [REJECT]: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\nFILE CONTENT (first 80 of 135 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import identity from 'es-toolkit/compat/identity';\n   3| import omitBy from 'es-toolkit/compat/omitBy';\n   4| import { DECORATORS } from '../constants.js';\n   5| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n   6| import { ModelPropertiesAccessor } from '../services/model-properties-accessor.js';\n   7| \n   8| const modelPropertiesAccessor = new ModelPropertiesAccessor();\n   9| \n  10| function capitalizeFirstLetter(value: string): string {\n  11|   return value.charAt(0).toUpperCase() + value.slice(1);\n  12| }\n  13| \n  14| function sanitizeTypeNameSegment(value: string | number | symbol): string {\n  15|   return String(value).replace(/[^A-Za-z0-9_$]/g, '_');\n  16| }\n  17| \n  18| export function setMappedTypeClassName<T, K extends keyof T>(\n  19|   target: Function,\n  20|   prefix: string,\n  21|   classRef: Type<T>,\n  22|   keys: readonly K[] = []\n  23| ) {\n  24|   // Resolved on access, as the parent's documented properties (and its own\n  25|   // name, when it is a mapped type too) are only final once plugin metadata\n  26|   // has been loaded\n  27|   Object.defineProperty(target, 'name', {\n  28|     configurable: true,\n  29|     get: () => {\n  30|       const parentTypeName = classRef.name || 'Anonymous';\n  31|       // Only the keys the parent documents are spelled out, so that the name\n  32|       // does not reveal properties hidden from the document\n  33|       const documentedKeys = new Set<string>(\n  34|         modelPropertiesAccessor.getModelProperties(\n  35|           classRef.prototype as Type<unknown>\n  36|         )\n  37|       );\n  38|       const mappedProperties = keys\n  39|         .filter((key) => documentedKeys.has(String(key)))\n  40|         .map((key) => capitalizeFirstLetter(sanitizeTypeNameSegment(key)))\n  41|         .join('');\n  42|       return `${prefix}${parentTypeName}${mappedProperties}`;\n  43|     }\n  44|   });\n  45| }\n  46| \n  47| export function clonePluginMetadataFactory(\n  48|   target: Type<unknown>,\n  49|   parent: Type<unknown>,\n  50|   transformFn: (metadata: Record<string, any>) => Record<string, any> = identity\n  51| ) {\n  52|   let targetMetadata = {};\n  53|   const classPrototype = parent;\n  54| \n  55|   do {\n  56|     if (!parent.constructor) {\n  57|       return;\n  58|     }\n  59|     // A factory inherited through the static chain is read once the loop\n  60|     // reaches the class that declares it, so that \"@ApiHideProperty()\" on the\n  61|     // classes in between is taken into account.\n  62|     if (\n  63|       !Object.prototype.hasOwnProperty.call(\n  64|         parent.constructor,\n  65|         METADATA_FACTORY_NAME\n  66|       )\n  67|     ) {\n  68|       continue;\n  69|     }\n  70|     // An ancestor's factory must not republish a property that a closer class\n  71|     // marked with \"@ApiHideProperty()\" (same rule as \"applyMetadataFactory\").\n  72|     const parentMetadata = omitBy(\n  73|       parent.constructor[METADATA_FACTORY_NAME](),\n  74|       (_value, key: string) =>\n  75|         modelPropertiesAccessor.isHiddenProperty(classPrototype, key, parent)\n  76|     );\n  77|     targetMetadata = {\n  78|       ...parentMetadata,\n  79|       ...targetMetadata\n  80|     };\n... 55 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
+          "output": {
+            "id": "run_14865c48-1853-4f1b-a31d-95951840f3e1",
+            "agentId": "ratchet-analyst",
+            "sessionId": "session_9763c176-24c4-4729-9263-9779b7738b04",
+            "traceId": "trace_b5f9ea3e-47ba-4350-946e-b00aab8d2057",
+            "content": "{\"plan\":\"Do not edit automatically.\",\"risk\":\"HIGH\",\"verdict\":\"NEEDS_HUMAN\",\"reasons\":[\"risk signal: Reflect, Object.defineProperty\"],\"source\":\"scripted\"}",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_14865c48-1853-4f1b-a31d-95951840f3e1",
+          "runtimeTraceId": "trace_b5f9ea3e-47ba-4350-946e-b00aab8d2057"
+        },
+        {
+          "nodeId": "typist",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-23T12:05:05.768Z",
+          "endedAt": "2026-12-23T12:05:05.780Z",
+          "input": {
+            "id": "run_14865c48-1853-4f1b-a31d-95951840f3e1",
+            "agentId": "ratchet-analyst",
+            "sessionId": "session_9763c176-24c4-4729-9263-9779b7738b04",
+            "traceId": "trace_b5f9ea3e-47ba-4350-946e-b00aab8d2057",
+            "content": "{\"plan\":\"Do not edit automatically.\",\"risk\":\"HIGH\",\"verdict\":\"NEEDS_HUMAN\",\"reasons\":[\"risk signal: Reflect, Object.defineProperty\"],\"source\":\"scripted\"}",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "output": {
+            "id": "tool_call_55c90a03-c140-4335-8a56-0048daf46ad7",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": true,
+              "changed": false,
+              "note": "analyst needs human"
+            },
+            "metadata": {
+              "durationMs": 12
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_55c90a03-c140-4335-8a56-0048daf46ad7",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": true,
+              "changed": false,
+              "note": "analyst needs human"
+            },
+            "metadata": {
+              "durationMs": 12
+            }
+          }
+        },
+        {
+          "nodeId": "court",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-23T12:05:05.783Z",
+          "endedAt": "2026-12-23T12:05:05.862Z",
+          "input": {
+            "id": "tool_call_55c90a03-c140-4335-8a56-0048daf46ad7",
+            "name": "typist",
+            "ok": true,
+            "content": {
+              "ok": true,
+              "skipped": true,
+              "changed": false,
+              "note": "analyst needs human"
+            },
+            "metadata": {
+              "durationMs": 12
+            }
+          },
+          "output": {
+            "id": "tool_call_285b8ee5-846f-44ee-a598-f36103047855",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "NEEDS_HUMAN",
+              "reasons": [
+                "risk signal: Reflect, Object.defineProperty"
+              ],
+              "cheat": [],
+              "receiptId": "ac3549ded10b7918"
+            },
+            "metadata": {
+              "durationMs": 78
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_285b8ee5-846f-44ee-a598-f36103047855",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "NEEDS_HUMAN",
+              "reasons": [
+                "risk signal: Reflect, Object.defineProperty"
+              ],
+              "cheat": [],
+              "receiptId": "ac3549ded10b7918"
+            },
+            "metadata": {
+              "durationMs": 78
+            }
+          }
+        },
+        {
+          "nodeId": "gate",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-23T12:05:05.865Z",
+          "endedAt": "2026-12-23T12:05:05.878Z",
+          "input": {
+            "id": "tool_call_285b8ee5-846f-44ee-a598-f36103047855",
+            "name": "court",
+            "ok": true,
+            "content": {
+              "verdict": "NEEDS_HUMAN",
+              "reasons": [
+                "risk signal: Reflect, Object.defineProperty"
+              ],
+              "cheat": [],
+              "receiptId": "ac3549ded10b7918"
+            },
+            "metadata": {
+              "durationMs": 78
+            }
+          },
+          "output": {
+            "id": "tool_call_66b9c4b4-8a47-42c9-bb7b-af56b4f75efa",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "NEEDS_HUMAN",
+              "reasons": [
+                "risk signal: Reflect, Object.defineProperty"
+              ],
+              "receiptId": "ac3549ded10b7918"
+            },
+            "metadata": {
+              "durationMs": 11
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_66b9c4b4-8a47-42c9-bb7b-af56b4f75efa",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "NEEDS_HUMAN",
+              "reasons": [
+                "risk signal: Reflect, Object.defineProperty"
+              ],
+              "receiptId": "ac3549ded10b7918"
+            },
+            "metadata": {
+              "durationMs": 11
+            }
+          }
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-23T12:05:05.881Z",
+          "endedAt": "2026-12-23T12:05:05.881Z",
+          "input": {
+            "id": "tool_call_66b9c4b4-8a47-42c9-bb7b-af56b4f75efa",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "NEEDS_HUMAN",
+              "reasons": [
+                "risk signal: Reflect, Object.defineProperty"
+              ],
+              "receiptId": "ac3549ded10b7918"
+            },
+            "metadata": {
+              "durationMs": 11
+            }
+          },
+          "output": {
+            "id": "tool_call_66b9c4b4-8a47-42c9-bb7b-af56b4f75efa",
+            "name": "gate",
+            "ok": true,
+            "content": {
+              "outcome": "NEEDS_HUMAN",
+              "reasons": [
+                "risk signal: Reflect, Object.defineProperty"
+              ],
+              "receiptId": "ac3549ded10b7918"
+            },
+            "metadata": {
+              "durationMs": 11
+            }
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "246a907eabfa806e91bd88e87a4b1cee645d3d73f85e38e60820b22573682e6b"
+  }
+}
