@@ -1,28 +1,28 @@
 {
-  "receiptId": "bd313047d9aa9ff1",
-  "ts": "2026-12-23T12:03:56.414Z",
-  "runId": "noImplicitAny-20261223115854",
+  "receiptId": "77c5baf37a89cb83",
+  "ts": "2026-12-23T14:49:57.946Z",
+  "runId": "noImplicitAny-20261223140656",
   "itemId": "lib/utils/enum.utils.ts",
   "file": "lib/utils/enum.utils.ts",
   "attempt": 1,
-  "verdict": "REJECT",
+  "verdict": "ACCEPT_RUNTIME_FLAGGED",
   "reasons": [
-    "ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)"
+    "runtime-affecting: emitted JavaScript differs from the original"
   ],
   "beforeHash": "db922dff79fcbeed393ec67de8de331549f06ec0a2d5f2519203e3d883b9dba7",
-  "afterHash": "f20de0d1f9b3a2841f2e912b12b6a83c5f039a87b25f115e40a19673e08ac2f7",
+  "afterHash": "947d95a94b48d27c570d99f3f508f7fbab5dc1f1ababf19d37c0db45cd505669",
   "emitHashBefore": "796758f0313c9242a33b0c0ffff5ed081108333009ff75070d03e88ddcc2e6d1",
-  "emitHashAfter": "796758f0313c9242a33b0c0ffff5ed081108333009ff75070d03e88ddcc2e6d1",
-  "emitIdentical": true,
+  "emitHashAfter": "9e8d97a0b263c71b60f85ef337d5292d1d70e33f90f27b91ef06731b7db63d06",
+  "emitIdentical": false,
   "tsc": {
     "fileBefore": 2,
-    "fileAfter": 2,
-    "projectBefore": 225,
-    "projectAfter": 225
+    "fileAfter": 0,
+    "projectBefore": 216,
+    "projectAfter": 214
   },
   "anyCount": {
     "before": 13,
-    "after": 13
+    "after": 12
   },
   "complexity": {
     "before": 17,
@@ -31,10 +31,10 @@
   "cheat": [],
   "tests": {
     "baselinePassed": true,
-    "ran": false,
-    "passed": false,
+    "ran": true,
+    "passed": true,
     "total": 0,
-    "durationMs": 0
+    "durationMs": 50960
   },
   "sonar": {
     "gate": "NONE",
@@ -42,10 +42,9 @@
   },
   "typist": {
     "provider": "tirion",
-    "exitCode": 1,
-    "durationMs": 2108,
-    "changed": false,
-    "note": "tirion exited 1"
+    "exitCode": 0,
+    "durationMs": 355313,
+    "changed": true
   },
   "analyst": {
     "source": "scripted",
@@ -53,5 +52,6 @@
     "risk": "LOW"
   },
   "model": "scripted-analyst (rules-based)",
-  "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac"
+  "baseSha": "0a1c7f6aeb972c71c596b129cd1871846658fda0",
+  "patch": "runs\\patches\\lib-utils-enum-utils-ts-a1.patch"
 }

@@ -138,8 +138,10 @@ export function runAudit(runDir: string, options: AuditOptions = {}): AuditResul
 
   // A5: heartbeat gaps and a finished run window.
   const heartbeats = readHeartbeats(runDir);
+  // A pause can end two ways: an in-flight attempt resumes (attempt/resumed), or the process died
+  // between items and only the run restarts (run/resumed). Both are recorded resumes (RUNBOOK A5).
   const resumeTimes = events
-    .filter((event) => event.stage === "attempt" && event.status === "resumed")
+    .filter((event) => (event.stage === "attempt" || event.stage === "run") && event.status === "resumed")
     .map((event) => Date.parse(event.ts))
     .filter((ms) => !Number.isNaN(ms));
   for (const gap of heartbeatGaps(heartbeats, meta.heartbeatSeconds, resumeTimes)) {

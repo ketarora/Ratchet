@@ -198,7 +198,7 @@ export function computeFacts(data: ReportData): ReportFacts {
     }
   }
   const resumeTimes = events
-    .filter((event) => event.stage === "attempt" && event.status === "resumed")
+    .filter((event) => (event.stage === "attempt" || event.stage === "run") && event.status === "resumed")
     .map((event) => Date.parse(event.ts))
     .filter((ms) => !Number.isNaN(ms));
   const gaps = heartbeatGaps(data.heartbeats, meta.heartbeatSeconds, resumeTimes);
@@ -290,7 +290,7 @@ export function computeFacts(data: ReportData): ReportFacts {
 
 function dossierViewFrom(data: ReportData, facts: ReportFacts): DossierFactsView {
   const resumeTimesMs = data.events
-    .filter((event) => event.stage === "attempt" && event.status === "resumed")
+    .filter((event) => (event.stage === "attempt" || event.stage === "run") && event.status === "resumed")
     .map((event) => Date.parse(event.ts))
     .filter((ms) => !Number.isNaN(ms));
   return {
@@ -485,6 +485,20 @@ ${dossier.script}
 export function buildPullRequestBody(runDir: string): string {
   const data = collectReportData(runDir);
   const facts = computeFacts(data);
+  // The gate updates this body before the runner records the final DONE event, so include the
+  // just-gated receipt here to keep the counts and stage errors accurate at update time.
+  const inFlightAccepted = data.receipts.filter(
+    (receipt) =>
+      receipt.verdict === "ACCEPT_TYPE_ONLY" &&
+      (receipt.sonar.gate === "OK" || receipt.sonar.gate === "SKIPPED_FIXTURE") &&
+      finalStatus(data.events, receipt.itemId) === null,
+  );
+  const acceptedCount = facts.accepted + inFlightAccepted.length;
+  const acceptedReceipts = [...facts.acceptedReceipts, ...inFlightAccepted];
+  const stageErrorsAfter =
+    inFlightAccepted.length > 0
+      ? Math.min(...inFlightAccepted.map((receipt) => receipt.tsc.projectAfter), facts.finalStageErrors)
+      : facts.finalStageErrors;
   const lines: string[] = [];
   lines.push("## Ratchet night shift — staging branch");
   lines.push("");
@@ -495,14 +509,14 @@ export function buildPullRequestBody(runDir: string): string {
   );
   lines.push("The crew never merges. A human approves in the morning.");
   lines.push("");
-  lines.push(`- Accepted files: ${facts.accepted} of ${facts.queued} queued`);
-  lines.push(`- Ratchet (${data.meta.stage}): ${facts.initialStageErrors} → ${facts.finalStageErrors} stage errors`);
+  lines.push(`- Accepted files: ${acceptedCount} of ${facts.queued} queued`);
+  lines.push(`- Ratchet (${data.meta.stage}): ${facts.initialStageErrors} → ${stageErrorsAfter} stage errors`);
   lines.push("- Read the morning report before merging: `runs/morning-report.md`");
   lines.push("");
-  if (facts.acceptedReceipts.length > 0) {
+  if (acceptedReceipts.length > 0) {
     lines.push("| File | Errors | Receipt | Gate |");
     lines.push("| --- | --- | --- | --- |");
-    for (const receipt of facts.acceptedReceipts) {
+    for (const receipt of acceptedReceipts) {
       lines.push(
         `| \`${receipt.file}\` | ${receipt.tsc.fileBefore} → ${receipt.tsc.fileAfter} | \`${receipt.receiptId}\` | ${receipt.sonar.gate} |`,
       );

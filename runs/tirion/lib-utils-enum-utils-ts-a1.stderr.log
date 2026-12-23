@@ -1,3 +1,17 @@
-error: no provider is configured
-  cause: choose primary credentials in this Provider profile's Authentication settings
-  next: store a key with `tirion auth set <provider>`, or select the variable that holds it in the profile's authentication.primary
+tirion: session sess_b95f8adf2a15bb11
+tool: read_slice, lib/utils/enum.utils.ts
+tirion: provider retry 1, server error, retrying in 0s, This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+tool: read_slice, lib/types/swagger-enum.type.ts
+tool: read_slice, lib/interfaces/schema-object-metadata.interface.ts
+tool: grep, items
+tool: grep, enum
+tirion: provider retry 1, provider at capacity, retrying in 2s, UNAVAILABLE: [503] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+tool: read_slice, lib/utils/enum.utils.ts
+tirion: provider retry 1, provider at capacity, retrying in 3s, UNAVAILABLE: [503] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+tool: grep, any
+tirion: provider retry 1, server error, retrying in 0s, This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+tool: grep, getEnumValues
+tool: read_slice, test/utils/enum-utils.spec.ts
+tool: apply_patch, lib/utils/enum.utils.ts
+tool: read_slice, lib/utils/enum.utils.ts
+tirion: completed in 5m 48s, 11 tool calls, 4 files, gemini-3.5-flash-lite, 491,914 input and 19,688 output tokens, $0.16, session sess_b95f8adf2a15bb11

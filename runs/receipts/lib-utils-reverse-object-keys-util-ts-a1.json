@@ -1,28 +1,26 @@
 {
-  "receiptId": "236b4ab7836765ef",
-  "ts": "2026-12-23T12:01:13.645Z",
-  "runId": "noImplicitAny-20261223115854",
+  "receiptId": "7ec63853a4f15a49",
+  "ts": "2026-12-23T14:14:23.284Z",
+  "runId": "noImplicitAny-20261223140656",
   "itemId": "lib/utils/reverse-object-keys.util.ts",
   "file": "lib/utils/reverse-object-keys.util.ts",
   "attempt": 1,
-  "verdict": "REJECT",
-  "reasons": [
-    "ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1)"
-  ],
+  "verdict": "ACCEPT_TYPE_ONLY",
+  "reasons": [],
   "beforeHash": "9c7be4200984c8689e1a291deff0e12aa1ffdea53c09589378706926e66ccda8",
-  "afterHash": "a18d7e220ade7ac86eac85867e233883809110239abd78e2e80f1ef92407123c",
+  "afterHash": "0ce10747253770bc5e39e275f8ba12ace9e7288cff4fdea55f7ef1c268a3ad93",
   "emitHashBefore": "60a987066816698ee109bfe807baf9cf5010faec24402da0f83dc05b57cff135",
   "emitHashAfter": "60a987066816698ee109bfe807baf9cf5010faec24402da0f83dc05b57cff135",
   "emitIdentical": true,
   "tsc": {
     "fileBefore": 1,
-    "fileAfter": 1,
-    "projectBefore": 225,
-    "projectAfter": 225
+    "fileAfter": 0,
+    "projectBefore": 224,
+    "projectAfter": 223
   },
   "anyCount": {
     "before": 2,
-    "after": 2
+    "after": 0
   },
   "complexity": {
     "before": 1,
@@ -31,21 +29,23 @@
   "cheat": [],
   "tests": {
     "baselinePassed": true,
-    "ran": false,
-    "passed": false,
+    "ran": true,
+    "passed": true,
     "total": 0,
-    "durationMs": 0
+    "durationMs": 67921
   },
   "sonar": {
-    "gate": "NONE",
-    "newIssues": 0
+    "gate": "OK",
+    "newIssues": 0,
+    "pr": 6,
+    "url": "https://github.com/ketarora/swagger/pull/6",
+    "analysisKey": "2026-12-23T15:27:23+0000|140d0b5883bad5e0f90840fe05ca82a5216fcd37"
   },
   "typist": {
     "provider": "tirion",
-    "exitCode": 1,
-    "durationMs": 3274,
-    "changed": false,
-    "note": "tirion exited 1"
+    "exitCode": 0,
+    "durationMs": 44729,
+    "changed": true
   },
   "analyst": {
     "source": "scripted",
@@ -53,5 +53,5 @@
     "risk": "LOW"
   },
   "model": "scripted-analyst (rules-based)",
-  "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac"
+  "baseSha": "d4bd72d9082eec0d095b78a4d189f03158ddc26d"
 }

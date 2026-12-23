@@ -1,8 +1,6 @@
 {
-  "verdict": "REJECT",
-  "reasons": [
-    "ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)"
-  ],
+  "verdict": "ACCEPT_TYPE_ONLY",
+  "reasons": [],
   "cheat": [],
-  "receiptId": "6cea4bbad0ca67f7"
+  "receiptId": "ee832f6d995c4bb9"
 }

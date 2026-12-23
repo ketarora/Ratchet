@@ -1,8 +1,6 @@
 {
-  "verdict": "REJECT",
-  "reasons": [
-    "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
-  ],
+  "verdict": "ACCEPT_TYPE_ONLY",
+  "reasons": [],
   "cheat": [],
-  "receiptId": "0e0f08419fbe5c71"
+  "receiptId": "6dbcdfb15ac813ad"
 }

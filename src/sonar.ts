@@ -159,6 +159,8 @@ export interface WaitForGateArgs extends SonarProjectArgs {
   timeoutMs: number;
   pollMs: number;
   previousAnalysisKey?: string;
+  /** When set, the PR gate passes only after Sonar has analyzed exactly this commit SHA. */
+  expectedRevision?: string;
   http?: HttpJson;
   sleep?: (ms: number) => Promise<void>;
   now?: () => number;
@@ -186,10 +188,10 @@ export async function sonarLatestPrAnalysis(
   http: HttpJson = fetchJson,
 ): Promise<SonarAnalysis> {
   if (args.pullRequest === undefined) return { available: false };
-  const url = buildUrl(args.hostUrl, "/api/project_analyses/search", {
+  // `/api/project_analyses/search?pullRequest=` ignores the pullRequest filter on SonarQube Cloud and
+  // returns the main-branch analysis, so read the PR's own analyzed commit from the pull-request list.
+  const url = buildUrl(args.hostUrl, "/api/project_pull_requests/list", {
     project: args.projectKey,
-    pullRequest: String(args.pullRequest),
-    ps: "1",
   });
   try {
     const response = await http(url, {
@@ -197,18 +199,16 @@ export async function sonarLatestPrAnalysis(
       headers: { Authorization: `Bearer ${args.token}`, Accept: "application/json" },
     });
     if (response.status < 200 || response.status >= 300) return { available: false };
-    const analyses = asRecord(response.data).analyses;
-    if (!Array.isArray(analyses)) return { available: false };
-    const latest = asRecord(analyses[0]);
-    const key = asString(latest.key);
-    const date = asString(latest.date);
-    const revision = asString(latest.revision);
-    return {
-      available: true,
-      ...(key !== undefined ? { key } : {}),
-      ...(date !== undefined ? { date } : {}),
-      ...(revision !== undefined ? { revision } : {}),
-    };
+    const pullRequests = asRecord(response.data).pullRequests;
+    if (!Array.isArray(pullRequests)) return { available: false };
+    const wanted = String(args.pullRequest);
+    const entry = pullRequests.map(asRecord).find((item) => asString(item.key) === wanted);
+    if (entry === undefined) return { available: false };
+    const date = asString(entry.analysisDate);
+    const commit = asRecord(entry.commit);
+    const revision = asString(commit.sha);
+    if (date === undefined || revision === undefined) return { available: false };
+    return { available: true, key: `${date}|${revision}`, date, revision };
   } catch {
     return { available: false };
   }
@@ -264,16 +264,19 @@ export async function waitForPullRequestGate(args: WaitForGateArgs): Promise<Wai
     last = await sonarProjectStatus(args, http);
     const shouldCheckAnalysis =
       args.pullRequest !== undefined &&
-      (args.previousAnalysisKey !== undefined ||
+      (args.expectedRevision !== undefined ||
+        args.previousAnalysisKey !== undefined ||
         last.status === "OK" ||
         last.status === "ERROR" ||
         last.status === "WARN");
     const analysis = shouldCheckAnalysis ? await sonarLatestPrAnalysis(args, http) : { available: false };
     const isStalePrevious =
-      args.previousAnalysisKey !== undefined &&
-      analysis.available &&
-      analysis.key === args.previousAnalysisKey &&
-      !sawPending;
+      args.expectedRevision !== undefined
+        ? !(analysis.available && analysis.revision === args.expectedRevision)
+        : args.previousAnalysisKey !== undefined &&
+          analysis.available &&
+          analysis.key === args.previousAnalysisKey &&
+          !sawPending;
     if (last.status === "NONE") sawPending = true;
     const effectiveStatus: SonarStatus = isStalePrevious ? "NONE" : last.status;
     args.onPoll?.(effectiveStatus);

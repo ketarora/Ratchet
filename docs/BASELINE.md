@@ -1,27 +1,29 @@
 # BASELINE
 
-Measured in this workspace on 21 Dec 2026 (Node v24.22.1, npm 11.19.1, TypeScript 6.0.3).
+Measured in this workspace on 21–23 Dec 2026 (Node v24.22.1, npm 11.19.1, TypeScript 6.0.3).
 
-## Target: `nestjs/swagger` (to be forked as `ketarora/swagger`)
+## Target: `ketarora/swagger` @ `03605a1b4ca621696e0705ae4096d28e243c90ac` (fork of `nestjs/swagger`)
 
-Upstream clone at `/tmp/nestcands/swagger` with `node_modules` installed (`npm ci`):
+Numbers recorded by the Ratchet mapper and baseline at the start of the real run (`runs/baseline.json`, `runs/queue.json`):
 
 | Measurement | Value |
 |---|---|
-| Test suite (`npx vitest run`) | 60 files, **927 tests passed**, ~88 s |
+| Files in scope (tsconfig) | **303** |
+| Test suite (`npm test --silent`) | 60 files, **929 tests passed**, ~56–80 s |
 | `tsc --noEmit` (tsconfig as shipped, `noImplicitAny: false`, `strictNullChecks: false`) | **283 errors**, all in test/e2e files |
-| `tsc --noEmit --noImplicitAny` | **508 errors total**, of which **223 are TS7xxx stage errors across 46 files** |
-| Stage errors split | lib: 91 errors (~21 files; top: `lib/services/schema-object-factory.ts` 22, `lib/plugin/visitors/model-class.visitor.ts` 17) · test+e2e: 132 errors |
+| `tsc --noEmit --noImplicitAny` stage | **225 TS7xxx stage errors across 46 queued files** |
+| Stage errors split | production (`lib/`): 24 files / 89 errors (10 files carry a runtime-risk signal) · tests + e2e: 22 files / 136 errors |
+| In scope | 725 explicit `any`, 7 suppression comments (both tracked by the Court so they can never rise) |
 | `tsconfig.json` includes | `lib/**`, `test/**`, `e2e/**` |
 
-Re-verify on the fork with `npm run preflight` (it re-runs `tsc` twice and the full test suite). Re-check these numbers on the exact fork commit and put the commit SHA in `runs/README.md` after the real run.
+An earlier measurement on the upstream clone (before the fork was cut) showed 223 stage errors; the fork at `03605a1b` measures 225, and that is the number the real run used. Re-verify on the fork with `npm run preflight` (it re-runs `tsc` twice and the full test suite). The real run's record lives in `runs/README.md` and `runs/morning-report.md`.
 
 ## Ratchet's own repo
 
 | Measurement | Value |
 |---|---|
 | `npm run typecheck` | clean (TypeScript 6.0.3, strict, noUnusedLocals) |
-| `npm test` | 47 tests in 3 files, coverage thresholds pass (95.2% lines, 81.4% branches, 95.8% functions, 93.5% statements) |
+| `npm test` | 49 tests in 3 files; v8 coverage thresholds enforced (lines ≥ 80%, functions ≥ 80%, branches ≥ 70%, statements ≥ 80%); CI uploads `lcov.info` to SonarQube Cloud |
 | `npm run demo:fixture` | 5 queued files: 2 accepted (`ACCEPT_TYPE_ONLY`), 1 runtime-flagged, 2 `NEEDS_HUMAN` (cheat ×3 attempts, `eval()` risk); stage errors 10 → 3; audit passes |
 | `npm run verify:fixture` | kill -9 during Typist → resume `from=typist`, Analyst ran once, audit passes |
 

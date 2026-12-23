@@ -1,7 +1,0 @@
-{
-  "plan": "Add explicit type annotations to remove the noImplicitAny errors (L1003: TS7034 Variable 'assignments' implicitly has type 'any[]' in some locations where its type cannot be determined.; L1012: TS7005 Variable 'assignments' implicitly has an 'any[]' type.; L1015: TS7034 Variable 'result' implicitly has type 'any[]' in some locations where its type cannot be determined.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments. Last attempt was rejected: ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17).",
-  "risk": "MEDIUM",
-  "verdict": "PROCEED",
-  "reasons": [],
-  "source": "scripted"
-}

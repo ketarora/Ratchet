@@ -71,6 +71,8 @@ export interface RunOptions {
   maxMinutes: number;
   maxTirionCalls: number;
   maxAttempts: number;
+  /** Set by the CLI when --max-minutes was passed explicitly; lets a resume raise the budget of a completed run. */
+  resumeLimits?: boolean;
   heartbeatSeconds: number;
   testCommand: string;
   testTimeoutMs: number;
@@ -215,7 +217,31 @@ export async function runNightShift(options: RunOptions): Promise<RunSummary> {
     log(line);
   };
 
-  const existingMeta = readMeta(runDir);
+  let existingMeta = readMeta(runDir);
+  if (
+    existingMeta !== null &&
+    existingMeta.completed === true &&
+    options.resumeLimits === true &&
+    options.maxMinutes > existingMeta.maxMinutes
+  ) {
+    // A completed run stopped on its time budget may be resumed with an explicitly larger
+    // --max-minutes (for example after a paused interval). The new cap is persisted in run-meta.json.
+    const oldMaxMinutes = existingMeta.maxMinutes;
+    const previousEnd = existingMeta.endedAt ?? "?";
+    const extended: RunMeta = {
+      ...existingMeta,
+      completed: false,
+      maxMinutes: options.maxMinutes,
+      maxTirionCalls: Math.max(existingMeta.maxTirionCalls, options.maxTirionCalls),
+      maxAttempts: Math.max(existingMeta.maxAttempts, options.maxAttempts),
+    };
+    delete extended.endedAt;
+    existingMeta = extended;
+    writeMeta(runDir, existingMeta);
+    emit(
+      `run_limit_extended max_minutes=${oldMaxMinutes}->${existingMeta.maxMinutes} max_tirion_calls=${existingMeta.maxTirionCalls} (previous end ${previousEnd})`,
+    );
+  }
   if (existingMeta !== null && existingMeta.completed === true) {
     emit(`run_already_completed run=${existingMeta.runId} ended=${existingMeta.endedAt ?? "?"}`);
     const events = readEvents(runDir);

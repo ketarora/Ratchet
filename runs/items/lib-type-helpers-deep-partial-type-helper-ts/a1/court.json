@@ -1,8 +1,6 @@
 {
-  "verdict": "REJECT",
-  "reasons": [
-    "ratchet: lib/type-helpers/deep-partial-type.helper.ts stage errors did not decrease (3 -> 3)"
-  ],
+  "verdict": "ACCEPT_TYPE_ONLY",
+  "reasons": [],
   "cheat": [],
-  "receiptId": "a0d2a74812c9b283"
+  "receiptId": "1ded5af0851b1eb0"
 }

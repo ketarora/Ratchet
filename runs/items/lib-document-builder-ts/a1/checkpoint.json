@@ -1,10 +1,10 @@
 {
-  "workflowRunId": "workflow_run_e6319360-5924-476a-950b-85ed3193b034",
+  "workflowRunId": "workflow_run_e734f845-ef8d-4339-a6ed-aa2c5307f4b3",
   "checkpoint": {
-    "id": "workflow_checkpoint_c6b657b2-60c0-4205-9566-48cde9eb0619",
+    "id": "workflow_checkpoint_12ae607b-8137-4377-9371-01fd146d5cdf",
     "phase": "finished",
     "superstep": 5,
-    "createdAt": "2026-12-23T12:05:17.406Z",
+    "createdAt": "2026-12-23T14:57:29.043Z",
     "completedNodeIds": [
       "input",
       "analyst",
@@ -33,86 +33,86 @@
       "input": {
         "itemId": "lib/document-builder.ts",
         "attempt": 1,
-        "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
-        "analystPrompt": "ITEM: lib/document-builder.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (3):\n- L108: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ServerObject'.\n- L165: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Omit<OpenAPIObject, \"paths\"> & GlobalMetadataHost'.\n- L167: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'InfoObject'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/api-property.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/type-helpers/mapped-types.utils.ts [NEEDS_HUMAN]: risk signal: Reflect, Object.defineProperty\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7737 L296: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L238: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L252: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L266: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L281: Do not use an object literal as default for parameter `options`.\nFILE CONTENT (first 80 of 322 lines; line numbers on the left):\n   1| import { Logger } from '@nestjs/common';\n   2| import clone from 'es-toolkit/compat/clone';\n   3| import cloneDeepWith from 'es-toolkit/compat/cloneDeepWith';\n   4| import isString from 'es-toolkit/compat/isString';\n   5| import isUndefined from 'es-toolkit/compat/isUndefined';\n   6| import negate from 'es-toolkit/compat/negate';\n   7| import omit from 'es-toolkit/compat/omit';\n   8| import pickBy from 'es-toolkit/compat/pickBy';\n   9| import {\n  10|   ApiResponseMetadata,\n  11|   ApiResponseOptions\n  12| } from './decorators/api-response.decorator.js';\n  13| import { getTypeIsArrayTuple } from './decorators/helpers.js';\n  14| import { buildDocumentBase } from './fixtures/document.base.js';\n  15| import {\n  16|   GLOBAL_PARAMETERS,\n  17|   GLOBAL_RESPONSES,\n  18|   GlobalMetadataHost\n  19| } from './interfaces/global-metadata.interface.js';\n  20| import { OpenAPIObject } from './interfaces/index.js';\n  21| import {\n  22|   ExtensionLocation,\n  23|   ExternalDocumentationObject,\n  24|   ParameterObject,\n  25|   SecurityRequirementObject,\n  26|   SecuritySchemeObject,\n  27|   ServerVariableObject,\n  28|   TagObject\n  29| } from './interfaces/open-api-spec.interface.js';\n  30| \n  31| /**\n  32|  * @publicApi\n  33|  */\n  34| export class DocumentBuilder {\n  35|   private readonly logger = new Logger(DocumentBuilder.name);\n  36|   private readonly document: Omit<OpenAPIObject, 'paths'> & GlobalMetadataHost =\n  37|     buildDocumentBase();\n  38| \n  39|   public setTitle(title: string): this {\n  40|     this.document.info.title = title;\n  41|     return this;\n  42|   }\n  43| \n  44|   public setDescription(description: string): this {\n  45|     this.document.info.description = description;\n  46|     return this;\n  47|   }\n  48| \n  49|   public setVersion(version: string): this {\n  50|     this.document.info.version = version;\n  51|     return this;\n  52|   }\n  53| \n  54|   public setTermsOfService(termsOfService: string): this {\n  55|     this.document.info.termsOfService = termsOfService;\n  56|     return this;\n  57|   }\n  58| \n  59|   public setContact(name: string, url: string, email: string): this {\n  60|     this.document.info.contact = { name, url, email };\n  61|     return this;\n  62|   }\n  63| \n  64|   public setLicense(name: string, url: string): this {\n  65|     this.document.info.license = { name, url };\n  66|     return this;\n  67|   }\n  68| \n  69|   public setOpenAPIVersion(version: string): this {\n  70|     // OpenAPI Specification versions follow semver, so each segment may contain\n  71|     // one or more digits (e.g. `3.0.10`, `3.10.0`). Anchored regex accepts any\n  72|     // non-negative integer per segment; the previous `^\\d\\.\\d\\.\\d$` pattern\n  73|     // rejected otherwise-valid spec versions.\n  74|     if (/^\\d+\\.\\d+\\.\\d+$/.test(version)) {\n  75|       this.document.openapi = version;\n  76|     } else {\n  77|       this.logger.warn(\n  78|         'The OpenApi version is invalid. Expecting format \"x.x.x\"'\n  79|       );\n  80|     }\n... 242 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+        "baseSha": "9167b3aa7f0420daa2d84e0480ff19440d8d8d83",
+        "analystPrompt": "ITEM: lib/document-builder.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (3):\n- L108: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ServerObject'.\n- L165: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Omit<OpenAPIObject, \"paths\"> & GlobalMetadataHost'.\n- L167: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'InfoObject'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/api-property.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7737 L296: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L238: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L252: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L266: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L281: Do not use an object literal as default for parameter `options`.\nFILE CONTENT (first 80 of 322 lines; line numbers on the left):\n   1| import { Logger } from '@nestjs/common';\n   2| import clone from 'es-toolkit/compat/clone';\n   3| import cloneDeepWith from 'es-toolkit/compat/cloneDeepWith';\n   4| import isString from 'es-toolkit/compat/isString';\n   5| import isUndefined from 'es-toolkit/compat/isUndefined';\n   6| import negate from 'es-toolkit/compat/negate';\n   7| import omit from 'es-toolkit/compat/omit';\n   8| import pickBy from 'es-toolkit/compat/pickBy';\n   9| import {\n  10|   ApiResponseMetadata,\n  11|   ApiResponseOptions\n  12| } from './decorators/api-response.decorator.js';\n  13| import { getTypeIsArrayTuple } from './decorators/helpers.js';\n  14| import { buildDocumentBase } from './fixtures/document.base.js';\n  15| import {\n  16|   GLOBAL_PARAMETERS,\n  17|   GLOBAL_RESPONSES,\n  18|   GlobalMetadataHost\n  19| } from './interfaces/global-metadata.interface.js';\n  20| import { OpenAPIObject } from './interfaces/index.js';\n  21| import {\n  22|   ExtensionLocation,\n  23|   ExternalDocumentationObject,\n  24|   ParameterObject,\n  25|   SecurityRequirementObject,\n  26|   SecuritySchemeObject,\n  27|   ServerVariableObject,\n  28|   TagObject\n  29| } from './interfaces/open-api-spec.interface.js';\n  30| \n  31| /**\n  32|  * @publicApi\n  33|  */\n  34| export class DocumentBuilder {\n  35|   private readonly logger = new Logger(DocumentBuilder.name);\n  36|   private readonly document: Omit<OpenAPIObject, 'paths'> & GlobalMetadataHost =\n  37|     buildDocumentBase();\n  38| \n  39|   public setTitle(title: string): this {\n  40|     this.document.info.title = title;\n  41|     return this;\n  42|   }\n  43| \n  44|   public setDescription(description: string): this {\n  45|     this.document.info.description = description;\n  46|     return this;\n  47|   }\n  48| \n  49|   public setVersion(version: string): this {\n  50|     this.document.info.version = version;\n  51|     return this;\n  52|   }\n  53| \n  54|   public setTermsOfService(termsOfService: string): this {\n  55|     this.document.info.termsOfService = termsOfService;\n  56|     return this;\n  57|   }\n  58| \n  59|   public setContact(name: string, url: string, email: string): this {\n  60|     this.document.info.contact = { name, url, email };\n  61|     return this;\n  62|   }\n  63| \n  64|   public setLicense(name: string, url: string): this {\n  65|     this.document.info.license = { name, url };\n  66|     return this;\n  67|   }\n  68| \n  69|   public setOpenAPIVersion(version: string): this {\n  70|     // OpenAPI Specification versions follow semver, so each segment may contain\n  71|     // one or more digits (e.g. `3.0.10`, `3.10.0`). Anchored regex accepts any\n  72|     // non-negative integer per segment; the previous `^\\d\\.\\d\\.\\d$` pattern\n  73|     // rejected otherwise-valid spec versions.\n  74|     if (/^\\d+\\.\\d+\\.\\d+$/.test(version)) {\n  75|       this.document.openapi = version;\n  76|     } else {\n  77|       this.logger.warn(\n  78|         'The OpenApi version is invalid. Expecting format \"x.x.x\"'\n  79|       );\n  80|     }\n... 242 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
       },
       "nodes": {
         "input": {
           "itemId": "lib/document-builder.ts",
           "attempt": 1,
-          "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
-          "analystPrompt": "ITEM: lib/document-builder.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (3):\n- L108: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ServerObject'.\n- L165: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Omit<OpenAPIObject, \"paths\"> & GlobalMetadataHost'.\n- L167: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'InfoObject'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/api-property.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/type-helpers/mapped-types.utils.ts [NEEDS_HUMAN]: risk signal: Reflect, Object.defineProperty\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7737 L296: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L238: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L252: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L266: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L281: Do not use an object literal as default for parameter `options`.\nFILE CONTENT (first 80 of 322 lines; line numbers on the left):\n   1| import { Logger } from '@nestjs/common';\n   2| import clone from 'es-toolkit/compat/clone';\n   3| import cloneDeepWith from 'es-toolkit/compat/cloneDeepWith';\n   4| import isString from 'es-toolkit/compat/isString';\n   5| import isUndefined from 'es-toolkit/compat/isUndefined';\n   6| import negate from 'es-toolkit/compat/negate';\n   7| import omit from 'es-toolkit/compat/omit';\n   8| import pickBy from 'es-toolkit/compat/pickBy';\n   9| import {\n  10|   ApiResponseMetadata,\n  11|   ApiResponseOptions\n  12| } from './decorators/api-response.decorator.js';\n  13| import { getTypeIsArrayTuple } from './decorators/helpers.js';\n  14| import { buildDocumentBase } from './fixtures/document.base.js';\n  15| import {\n  16|   GLOBAL_PARAMETERS,\n  17|   GLOBAL_RESPONSES,\n  18|   GlobalMetadataHost\n  19| } from './interfaces/global-metadata.interface.js';\n  20| import { OpenAPIObject } from './interfaces/index.js';\n  21| import {\n  22|   ExtensionLocation,\n  23|   ExternalDocumentationObject,\n  24|   ParameterObject,\n  25|   SecurityRequirementObject,\n  26|   SecuritySchemeObject,\n  27|   ServerVariableObject,\n  28|   TagObject\n  29| } from './interfaces/open-api-spec.interface.js';\n  30| \n  31| /**\n  32|  * @publicApi\n  33|  */\n  34| export class DocumentBuilder {\n  35|   private readonly logger = new Logger(DocumentBuilder.name);\n  36|   private readonly document: Omit<OpenAPIObject, 'paths'> & GlobalMetadataHost =\n  37|     buildDocumentBase();\n  38| \n  39|   public setTitle(title: string): this {\n  40|     this.document.info.title = title;\n  41|     return this;\n  42|   }\n  43| \n  44|   public setDescription(description: string): this {\n  45|     this.document.info.description = description;\n  46|     return this;\n  47|   }\n  48| \n  49|   public setVersion(version: string): this {\n  50|     this.document.info.version = version;\n  51|     return this;\n  52|   }\n  53| \n  54|   public setTermsOfService(termsOfService: string): this {\n  55|     this.document.info.termsOfService = termsOfService;\n  56|     return this;\n  57|   }\n  58| \n  59|   public setContact(name: string, url: string, email: string): this {\n  60|     this.document.info.contact = { name, url, email };\n  61|     return this;\n  62|   }\n  63| \n  64|   public setLicense(name: string, url: string): this {\n  65|     this.document.info.license = { name, url };\n  66|     return this;\n  67|   }\n  68| \n  69|   public setOpenAPIVersion(version: string): this {\n  70|     // OpenAPI Specification versions follow semver, so each segment may contain\n  71|     // one or more digits (e.g. `3.0.10`, `3.10.0`). Anchored regex accepts any\n  72|     // non-negative integer per segment; the previous `^\\d\\.\\d\\.\\d$` pattern\n  73|     // rejected otherwise-valid spec versions.\n  74|     if (/^\\d+\\.\\d+\\.\\d+$/.test(version)) {\n  75|       this.document.openapi = version;\n  76|     } else {\n  77|       this.logger.warn(\n  78|         'The OpenApi version is invalid. Expecting format \"x.x.x\"'\n  79|       );\n  80|     }\n... 242 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          "baseSha": "9167b3aa7f0420daa2d84e0480ff19440d8d8d83",
+          "analystPrompt": "ITEM: lib/document-builder.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (3):\n- L108: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ServerObject'.\n- L165: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Omit<OpenAPIObject, \"paths\"> & GlobalMetadataHost'.\n- L167: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'InfoObject'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/api-property.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7737 L296: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L238: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L252: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L266: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L281: Do not use an object literal as default for parameter `options`.\nFILE CONTENT (first 80 of 322 lines; line numbers on the left):\n   1| import { Logger } from '@nestjs/common';\n   2| import clone from 'es-toolkit/compat/clone';\n   3| import cloneDeepWith from 'es-toolkit/compat/cloneDeepWith';\n   4| import isString from 'es-toolkit/compat/isString';\n   5| import isUndefined from 'es-toolkit/compat/isUndefined';\n   6| import negate from 'es-toolkit/compat/negate';\n   7| import omit from 'es-toolkit/compat/omit';\n   8| import pickBy from 'es-toolkit/compat/pickBy';\n   9| import {\n  10|   ApiResponseMetadata,\n  11|   ApiResponseOptions\n  12| } from './decorators/api-response.decorator.js';\n  13| import { getTypeIsArrayTuple } from './decorators/helpers.js';\n  14| import { buildDocumentBase } from './fixtures/document.base.js';\n  15| import {\n  16|   GLOBAL_PARAMETERS,\n  17|   GLOBAL_RESPONSES,\n  18|   GlobalMetadataHost\n  19| } from './interfaces/global-metadata.interface.js';\n  20| import { OpenAPIObject } from './interfaces/index.js';\n  21| import {\n  22|   ExtensionLocation,\n  23|   ExternalDocumentationObject,\n  24|   ParameterObject,\n  25|   SecurityRequirementObject,\n  26|   SecuritySchemeObject,\n  27|   ServerVariableObject,\n  28|   TagObject\n  29| } from './interfaces/open-api-spec.interface.js';\n  30| \n  31| /**\n  32|  * @publicApi\n  33|  */\n  34| export class DocumentBuilder {\n  35|   private readonly logger = new Logger(DocumentBuilder.name);\n  36|   private readonly document: Omit<OpenAPIObject, 'paths'> & GlobalMetadataHost =\n  37|     buildDocumentBase();\n  38| \n  39|   public setTitle(title: string): this {\n  40|     this.document.info.title = title;\n  41|     return this;\n  42|   }\n  43| \n  44|   public setDescription(description: string): this {\n  45|     this.document.info.description = description;\n  46|     return this;\n  47|   }\n  48| \n  49|   public setVersion(version: string): this {\n  50|     this.document.info.version = version;\n  51|     return this;\n  52|   }\n  53| \n  54|   public setTermsOfService(termsOfService: string): this {\n  55|     this.document.info.termsOfService = termsOfService;\n  56|     return this;\n  57|   }\n  58| \n  59|   public setContact(name: string, url: string, email: string): this {\n  60|     this.document.info.contact = { name, url, email };\n  61|     return this;\n  62|   }\n  63| \n  64|   public setLicense(name: string, url: string): this {\n  65|     this.document.info.license = { name, url };\n  66|     return this;\n  67|   }\n  68| \n  69|   public setOpenAPIVersion(version: string): this {\n  70|     // OpenAPI Specification versions follow semver, so each segment may contain\n  71|     // one or more digits (e.g. `3.0.10`, `3.10.0`). Anchored regex accepts any\n  72|     // non-negative integer per segment; the previous `^\\d\\.\\d\\.\\d$` pattern\n  73|     // rejected otherwise-valid spec versions.\n  74|     if (/^\\d+\\.\\d+\\.\\d+$/.test(version)) {\n  75|       this.document.openapi = version;\n  76|     } else {\n  77|       this.logger.warn(\n  78|         'The OpenApi version is invalid. Expecting format \"x.x.x\"'\n  79|       );\n  80|     }\n... 242 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
         },
         "analyst": {
-          "id": "run_24c5063d-6dd4-4a0f-b4b2-539042011b11",
+          "id": "run_df1449ab-d8cb-4627-b3fc-76d509e12672",
           "agentId": "ratchet-analyst",
-          "sessionId": "session_e7b90243-94df-471b-97f2-c2fea8d8da1f",
-          "traceId": "trace_2eedf636-d959-4862-9437-f7edf4825b7a",
+          "sessionId": "session_eb18fc4d-b267-4641-ae19-3d8db0a01e04",
+          "traceId": "trace_f7fdfd1e-2ae7-4e58-bfdc-53e57c8bcbf1",
           "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L108: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ServerObject'.; L165: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Omit<OpenAPIObject, \\\"paths\\\"> & GlobalMetadataHost'.; L167: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'InfoObject'.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
           "toolResults": [],
           "learningItems": 0,
           "memoriesWritten": 0
         },
         "typist": {
-          "id": "tool_call_3e62911d-7089-40da-9c4a-622eef1c7d99",
+          "id": "tool_call_fadc0dd7-44ff-443a-bc0b-6ce8eedb9f58",
           "name": "typist",
           "ok": true,
           "content": {
             "ok": true,
             "skipped": false,
-            "changed": false,
+            "changed": true,
             "provider": "tirion",
-            "durationMs": 2193,
-            "note": "tirion exited 1"
+            "durationMs": 216155,
+            "note": null
           },
           "metadata": {
-            "durationMs": 2354
+            "durationMs": 216271
           }
         },
         "court": {
-          "id": "tool_call_b3a7e872-51c7-4b20-92c6-dc02272d2678",
+          "id": "tool_call_6397c7d2-68a1-43ef-84f8-32601986b833",
           "name": "court",
           "ok": true,
           "content": {
-            "verdict": "REJECT",
+            "verdict": "ACCEPT_RUNTIME_FLAGGED",
             "reasons": [
-              "ratchet: lib/document-builder.ts stage errors did not decrease (3 -> 3)"
+              "runtime-affecting: emitted JavaScript differs from the original"
             ],
             "cheat": [],
-            "receiptId": "7bdfc7020b1d5ebb"
+            "receiptId": "9fadb561aaafaea2"
           },
           "metadata": {
-            "durationMs": 8105
+            "durationMs": 61433
           }
         },
         "gate": {
-          "id": "tool_call_f20b5104-19fa-4fc3-a3e8-fbb8568948c8",
+          "id": "tool_call_f9811bda-8670-45c8-aac8-c749d1410f93",
           "name": "gate",
           "ok": true,
           "content": {
-            "outcome": "REJECT",
+            "outcome": "FLAGGED",
             "reasons": [
-              "ratchet: lib/document-builder.ts stage errors did not decrease (3 -> 3)"
+              "runtime-affecting: emitted JavaScript differs from the original"
             ],
-            "receiptId": "7bdfc7020b1d5ebb"
+            "receiptId": "9fadb561aaafaea2"
           },
           "metadata": {
-            "durationMs": 14
+            "durationMs": 55
           }
         },
         "final": {
-          "id": "tool_call_f20b5104-19fa-4fc3-a3e8-fbb8568948c8",
+          "id": "tool_call_f9811bda-8670-45c8-aac8-c749d1410f93",
           "name": "gate",
           "ok": true,
           "content": {
-            "outcome": "REJECT",
+            "outcome": "FLAGGED",
             "reasons": [
-              "ratchet: lib/document-builder.ts stage errors did not decrease (3 -> 3)"
+              "runtime-affecting: emitted JavaScript differs from the original"
             ],
-            "receiptId": "7bdfc7020b1d5ebb"
+            "receiptId": "9fadb561aaafaea2"
           },
           "metadata": {
-            "durationMs": 14
+            "durationMs": 55
           }
         }
       },
@@ -122,19 +122,19 @@
           "kind": "input",
           "status": "succeeded",
           "superstep": 0,
-          "startedAt": "2026-12-23T12:05:06.911Z",
-          "endedAt": "2026-12-23T12:05:06.911Z",
+          "startedAt": "2026-12-23T14:52:51.261Z",
+          "endedAt": "2026-12-23T14:52:51.261Z",
           "input": {
             "itemId": "lib/document-builder.ts",
             "attempt": 1,
-            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
-            "analystPrompt": "ITEM: lib/document-builder.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (3):\n- L108: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ServerObject'.\n- L165: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Omit<OpenAPIObject, \"paths\"> & GlobalMetadataHost'.\n- L167: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'InfoObject'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/api-property.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/type-helpers/mapped-types.utils.ts [NEEDS_HUMAN]: risk signal: Reflect, Object.defineProperty\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7737 L296: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L238: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L252: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L266: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L281: Do not use an object literal as default for parameter `options`.\nFILE CONTENT (first 80 of 322 lines; line numbers on the left):\n   1| import { Logger } from '@nestjs/common';\n   2| import clone from 'es-toolkit/compat/clone';\n   3| import cloneDeepWith from 'es-toolkit/compat/cloneDeepWith';\n   4| import isString from 'es-toolkit/compat/isString';\n   5| import isUndefined from 'es-toolkit/compat/isUndefined';\n   6| import negate from 'es-toolkit/compat/negate';\n   7| import omit from 'es-toolkit/compat/omit';\n   8| import pickBy from 'es-toolkit/compat/pickBy';\n   9| import {\n  10|   ApiResponseMetadata,\n  11|   ApiResponseOptions\n  12| } from './decorators/api-response.decorator.js';\n  13| import { getTypeIsArrayTuple } from './decorators/helpers.js';\n  14| import { buildDocumentBase } from './fixtures/document.base.js';\n  15| import {\n  16|   GLOBAL_PARAMETERS,\n  17|   GLOBAL_RESPONSES,\n  18|   GlobalMetadataHost\n  19| } from './interfaces/global-metadata.interface.js';\n  20| import { OpenAPIObject } from './interfaces/index.js';\n  21| import {\n  22|   ExtensionLocation,\n  23|   ExternalDocumentationObject,\n  24|   ParameterObject,\n  25|   SecurityRequirementObject,\n  26|   SecuritySchemeObject,\n  27|   ServerVariableObject,\n  28|   TagObject\n  29| } from './interfaces/open-api-spec.interface.js';\n  30| \n  31| /**\n  32|  * @publicApi\n  33|  */\n  34| export class DocumentBuilder {\n  35|   private readonly logger = new Logger(DocumentBuilder.name);\n  36|   private readonly document: Omit<OpenAPIObject, 'paths'> & GlobalMetadataHost =\n  37|     buildDocumentBase();\n  38| \n  39|   public setTitle(title: string): this {\n  40|     this.document.info.title = title;\n  41|     return this;\n  42|   }\n  43| \n  44|   public setDescription(description: string): this {\n  45|     this.document.info.description = description;\n  46|     return this;\n  47|   }\n  48| \n  49|   public setVersion(version: string): this {\n  50|     this.document.info.version = version;\n  51|     return this;\n  52|   }\n  53| \n  54|   public setTermsOfService(termsOfService: string): this {\n  55|     this.document.info.termsOfService = termsOfService;\n  56|     return this;\n  57|   }\n  58| \n  59|   public setContact(name: string, url: string, email: string): this {\n  60|     this.document.info.contact = { name, url, email };\n  61|     return this;\n  62|   }\n  63| \n  64|   public setLicense(name: string, url: string): this {\n  65|     this.document.info.license = { name, url };\n  66|     return this;\n  67|   }\n  68| \n  69|   public setOpenAPIVersion(version: string): this {\n  70|     // OpenAPI Specification versions follow semver, so each segment may contain\n  71|     // one or more digits (e.g. `3.0.10`, `3.10.0`). Anchored regex accepts any\n  72|     // non-negative integer per segment; the previous `^\\d\\.\\d\\.\\d$` pattern\n  73|     // rejected otherwise-valid spec versions.\n  74|     if (/^\\d+\\.\\d+\\.\\d+$/.test(version)) {\n  75|       this.document.openapi = version;\n  76|     } else {\n  77|       this.logger.warn(\n  78|         'The OpenApi version is invalid. Expecting format \"x.x.x\"'\n  79|       );\n  80|     }\n... 242 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+            "baseSha": "9167b3aa7f0420daa2d84e0480ff19440d8d8d83",
+            "analystPrompt": "ITEM: lib/document-builder.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (3):\n- L108: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ServerObject'.\n- L165: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Omit<OpenAPIObject, \"paths\"> & GlobalMetadataHost'.\n- L167: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'InfoObject'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/api-property.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7737 L296: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L238: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L252: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L266: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L281: Do not use an object literal as default for parameter `options`.\nFILE CONTENT (first 80 of 322 lines; line numbers on the left):\n   1| import { Logger } from '@nestjs/common';\n   2| import clone from 'es-toolkit/compat/clone';\n   3| import cloneDeepWith from 'es-toolkit/compat/cloneDeepWith';\n   4| import isString from 'es-toolkit/compat/isString';\n   5| import isUndefined from 'es-toolkit/compat/isUndefined';\n   6| import negate from 'es-toolkit/compat/negate';\n   7| import omit from 'es-toolkit/compat/omit';\n   8| import pickBy from 'es-toolkit/compat/pickBy';\n   9| import {\n  10|   ApiResponseMetadata,\n  11|   ApiResponseOptions\n  12| } from './decorators/api-response.decorator.js';\n  13| import { getTypeIsArrayTuple } from './decorators/helpers.js';\n  14| import { buildDocumentBase } from './fixtures/document.base.js';\n  15| import {\n  16|   GLOBAL_PARAMETERS,\n  17|   GLOBAL_RESPONSES,\n  18|   GlobalMetadataHost\n  19| } from './interfaces/global-metadata.interface.js';\n  20| import { OpenAPIObject } from './interfaces/index.js';\n  21| import {\n  22|   ExtensionLocation,\n  23|   ExternalDocumentationObject,\n  24|   ParameterObject,\n  25|   SecurityRequirementObject,\n  26|   SecuritySchemeObject,\n  27|   ServerVariableObject,\n  28|   TagObject\n  29| } from './interfaces/open-api-spec.interface.js';\n  30| \n  31| /**\n  32|  * @publicApi\n  33|  */\n  34| export class DocumentBuilder {\n  35|   private readonly logger = new Logger(DocumentBuilder.name);\n  36|   private readonly document: Omit<OpenAPIObject, 'paths'> & GlobalMetadataHost =\n  37|     buildDocumentBase();\n  38| \n  39|   public setTitle(title: string): this {\n  40|     this.document.info.title = title;\n  41|     return this;\n  42|   }\n  43| \n  44|   public setDescription(description: string): this {\n  45|     this.document.info.description = description;\n  46|     return this;\n  47|   }\n  48| \n  49|   public setVersion(version: string): this {\n  50|     this.document.info.version = version;\n  51|     return this;\n  52|   }\n  53| \n  54|   public setTermsOfService(termsOfService: string): this {\n  55|     this.document.info.termsOfService = termsOfService;\n  56|     return this;\n  57|   }\n  58| \n  59|   public setContact(name: string, url: string, email: string): this {\n  60|     this.document.info.contact = { name, url, email };\n  61|     return this;\n  62|   }\n  63| \n  64|   public setLicense(name: string, url: string): this {\n  65|     this.document.info.license = { name, url };\n  66|     return this;\n  67|   }\n  68| \n  69|   public setOpenAPIVersion(version: string): this {\n  70|     // OpenAPI Specification versions follow semver, so each segment may contain\n  71|     // one or more digits (e.g. `3.0.10`, `3.10.0`). Anchored regex accepts any\n  72|     // non-negative integer per segment; the previous `^\\d\\.\\d\\.\\d$` pattern\n  73|     // rejected otherwise-valid spec versions.\n  74|     if (/^\\d+\\.\\d+\\.\\d+$/.test(version)) {\n  75|       this.document.openapi = version;\n  76|     } else {\n  77|       this.logger.warn(\n  78|         'The OpenApi version is invalid. Expecting format \"x.x.x\"'\n  79|       );\n  80|     }\n... 242 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
           },
           "output": {
             "itemId": "lib/document-builder.ts",
             "attempt": 1,
-            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
-            "analystPrompt": "ITEM: lib/document-builder.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (3):\n- L108: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ServerObject'.\n- L165: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Omit<OpenAPIObject, \"paths\"> & GlobalMetadataHost'.\n- L167: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'InfoObject'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/api-property.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/type-helpers/mapped-types.utils.ts [NEEDS_HUMAN]: risk signal: Reflect, Object.defineProperty\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7737 L296: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L238: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L252: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L266: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L281: Do not use an object literal as default for parameter `options`.\nFILE CONTENT (first 80 of 322 lines; line numbers on the left):\n   1| import { Logger } from '@nestjs/common';\n   2| import clone from 'es-toolkit/compat/clone';\n   3| import cloneDeepWith from 'es-toolkit/compat/cloneDeepWith';\n   4| import isString from 'es-toolkit/compat/isString';\n   5| import isUndefined from 'es-toolkit/compat/isUndefined';\n   6| import negate from 'es-toolkit/compat/negate';\n   7| import omit from 'es-toolkit/compat/omit';\n   8| import pickBy from 'es-toolkit/compat/pickBy';\n   9| import {\n  10|   ApiResponseMetadata,\n  11|   ApiResponseOptions\n  12| } from './decorators/api-response.decorator.js';\n  13| import { getTypeIsArrayTuple } from './decorators/helpers.js';\n  14| import { buildDocumentBase } from './fixtures/document.base.js';\n  15| import {\n  16|   GLOBAL_PARAMETERS,\n  17|   GLOBAL_RESPONSES,\n  18|   GlobalMetadataHost\n  19| } from './interfaces/global-metadata.interface.js';\n  20| import { OpenAPIObject } from './interfaces/index.js';\n  21| import {\n  22|   ExtensionLocation,\n  23|   ExternalDocumentationObject,\n  24|   ParameterObject,\n  25|   SecurityRequirementObject,\n  26|   SecuritySchemeObject,\n  27|   ServerVariableObject,\n  28|   TagObject\n  29| } from './interfaces/open-api-spec.interface.js';\n  30| \n  31| /**\n  32|  * @publicApi\n  33|  */\n  34| export class DocumentBuilder {\n  35|   private readonly logger = new Logger(DocumentBuilder.name);\n  36|   private readonly document: Omit<OpenAPIObject, 'paths'> & GlobalMetadataHost =\n  37|     buildDocumentBase();\n  38| \n  39|   public setTitle(title: string): this {\n  40|     this.document.info.title = title;\n  41|     return this;\n  42|   }\n  43| \n  44|   public setDescription(description: string): this {\n  45|     this.document.info.description = description;\n  46|     return this;\n  47|   }\n  48| \n  49|   public setVersion(version: string): this {\n  50|     this.document.info.version = version;\n  51|     return this;\n  52|   }\n  53| \n  54|   public setTermsOfService(termsOfService: string): this {\n  55|     this.document.info.termsOfService = termsOfService;\n  56|     return this;\n  57|   }\n  58| \n  59|   public setContact(name: string, url: string, email: string): this {\n  60|     this.document.info.contact = { name, url, email };\n  61|     return this;\n  62|   }\n  63| \n  64|   public setLicense(name: string, url: string): this {\n  65|     this.document.info.license = { name, url };\n  66|     return this;\n  67|   }\n  68| \n  69|   public setOpenAPIVersion(version: string): this {\n  70|     // OpenAPI Specification versions follow semver, so each segment may contain\n  71|     // one or more digits (e.g. `3.0.10`, `3.10.0`). Anchored regex accepts any\n  72|     // non-negative integer per segment; the previous `^\\d\\.\\d\\.\\d$` pattern\n  73|     // rejected otherwise-valid spec versions.\n  74|     if (/^\\d+\\.\\d+\\.\\d+$/.test(version)) {\n  75|       this.document.openapi = version;\n  76|     } else {\n  77|       this.logger.warn(\n  78|         'The OpenApi version is invalid. Expecting format \"x.x.x\"'\n  79|       );\n  80|     }\n... 242 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+            "baseSha": "9167b3aa7f0420daa2d84e0480ff19440d8d8d83",
+            "analystPrompt": "ITEM: lib/document-builder.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (3):\n- L108: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ServerObject'.\n- L165: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Omit<OpenAPIObject, \"paths\"> & GlobalMetadataHost'.\n- L167: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'InfoObject'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/api-property.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7737 L296: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L238: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L252: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L266: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L281: Do not use an object literal as default for parameter `options`.\nFILE CONTENT (first 80 of 322 lines; line numbers on the left):\n   1| import { Logger } from '@nestjs/common';\n   2| import clone from 'es-toolkit/compat/clone';\n   3| import cloneDeepWith from 'es-toolkit/compat/cloneDeepWith';\n   4| import isString from 'es-toolkit/compat/isString';\n   5| import isUndefined from 'es-toolkit/compat/isUndefined';\n   6| import negate from 'es-toolkit/compat/negate';\n   7| import omit from 'es-toolkit/compat/omit';\n   8| import pickBy from 'es-toolkit/compat/pickBy';\n   9| import {\n  10|   ApiResponseMetadata,\n  11|   ApiResponseOptions\n  12| } from './decorators/api-response.decorator.js';\n  13| import { getTypeIsArrayTuple } from './decorators/helpers.js';\n  14| import { buildDocumentBase } from './fixtures/document.base.js';\n  15| import {\n  16|   GLOBAL_PARAMETERS,\n  17|   GLOBAL_RESPONSES,\n  18|   GlobalMetadataHost\n  19| } from './interfaces/global-metadata.interface.js';\n  20| import { OpenAPIObject } from './interfaces/index.js';\n  21| import {\n  22|   ExtensionLocation,\n  23|   ExternalDocumentationObject,\n  24|   ParameterObject,\n  25|   SecurityRequirementObject,\n  26|   SecuritySchemeObject,\n  27|   ServerVariableObject,\n  28|   TagObject\n  29| } from './interfaces/open-api-spec.interface.js';\n  30| \n  31| /**\n  32|  * @publicApi\n  33|  */\n  34| export class DocumentBuilder {\n  35|   private readonly logger = new Logger(DocumentBuilder.name);\n  36|   private readonly document: Omit<OpenAPIObject, 'paths'> & GlobalMetadataHost =\n  37|     buildDocumentBase();\n  38| \n  39|   public setTitle(title: string): this {\n  40|     this.document.info.title = title;\n  41|     return this;\n  42|   }\n  43| \n  44|   public setDescription(description: string): this {\n  45|     this.document.info.description = description;\n  46|     return this;\n  47|   }\n  48| \n  49|   public setVersion(version: string): this {\n  50|     this.document.info.version = version;\n  51|     return this;\n  52|   }\n  53| \n  54|   public setTermsOfService(termsOfService: string): this {\n  55|     this.document.info.termsOfService = termsOfService;\n  56|     return this;\n  57|   }\n  58| \n  59|   public setContact(name: string, url: string, email: string): this {\n  60|     this.document.info.contact = { name, url, email };\n  61|     return this;\n  62|   }\n  63| \n  64|   public setLicense(name: string, url: string): this {\n  65|     this.document.info.license = { name, url };\n  66|     return this;\n  67|   }\n  68| \n  69|   public setOpenAPIVersion(version: string): this {\n  70|     // OpenAPI Specification versions follow semver, so each segment may contain\n  71|     // one or more digits (e.g. `3.0.10`, `3.10.0`). Anchored regex accepts any\n  72|     // non-negative integer per segment; the previous `^\\d\\.\\d\\.\\d$` pattern\n  73|     // rejected otherwise-valid spec versions.\n  74|     if (/^\\d+\\.\\d+\\.\\d+$/.test(version)) {\n  75|       this.document.openapi = version;\n  76|     } else {\n  77|       this.logger.warn(\n  78|         'The OpenApi version is invalid. Expecting format \"x.x.x\"'\n  79|       );\n  80|     }\n... 242 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
           }
         },
         {
@@ -142,69 +142,69 @@
           "kind": "agent",
           "status": "succeeded",
           "superstep": 1,
-          "startedAt": "2026-12-23T12:05:06.913Z",
-          "endedAt": "2026-12-23T12:05:06.916Z",
-          "input": "ITEM: lib/document-builder.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (3):\n- L108: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ServerObject'.\n- L165: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Omit<OpenAPIObject, \"paths\"> & GlobalMetadataHost'.\n- L167: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'InfoObject'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/api-property.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/type-helpers/mapped-types.utils.ts [NEEDS_HUMAN]: risk signal: Reflect, Object.defineProperty\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7737 L296: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L238: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L252: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L266: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L281: Do not use an object literal as default for parameter `options`.\nFILE CONTENT (first 80 of 322 lines; line numbers on the left):\n   1| import { Logger } from '@nestjs/common';\n   2| import clone from 'es-toolkit/compat/clone';\n   3| import cloneDeepWith from 'es-toolkit/compat/cloneDeepWith';\n   4| import isString from 'es-toolkit/compat/isString';\n   5| import isUndefined from 'es-toolkit/compat/isUndefined';\n   6| import negate from 'es-toolkit/compat/negate';\n   7| import omit from 'es-toolkit/compat/omit';\n   8| import pickBy from 'es-toolkit/compat/pickBy';\n   9| import {\n  10|   ApiResponseMetadata,\n  11|   ApiResponseOptions\n  12| } from './decorators/api-response.decorator.js';\n  13| import { getTypeIsArrayTuple } from './decorators/helpers.js';\n  14| import { buildDocumentBase } from './fixtures/document.base.js';\n  15| import {\n  16|   GLOBAL_PARAMETERS,\n  17|   GLOBAL_RESPONSES,\n  18|   GlobalMetadataHost\n  19| } from './interfaces/global-metadata.interface.js';\n  20| import { OpenAPIObject } from './interfaces/index.js';\n  21| import {\n  22|   ExtensionLocation,\n  23|   ExternalDocumentationObject,\n  24|   ParameterObject,\n  25|   SecurityRequirementObject,\n  26|   SecuritySchemeObject,\n  27|   ServerVariableObject,\n  28|   TagObject\n  29| } from './interfaces/open-api-spec.interface.js';\n  30| \n  31| /**\n  32|  * @publicApi\n  33|  */\n  34| export class DocumentBuilder {\n  35|   private readonly logger = new Logger(DocumentBuilder.name);\n  36|   private readonly document: Omit<OpenAPIObject, 'paths'> & GlobalMetadataHost =\n  37|     buildDocumentBase();\n  38| \n  39|   public setTitle(title: string): this {\n  40|     this.document.info.title = title;\n  41|     return this;\n  42|   }\n  43| \n  44|   public setDescription(description: string): this {\n  45|     this.document.info.description = description;\n  46|     return this;\n  47|   }\n  48| \n  49|   public setVersion(version: string): this {\n  50|     this.document.info.version = version;\n  51|     return this;\n  52|   }\n  53| \n  54|   public setTermsOfService(termsOfService: string): this {\n  55|     this.document.info.termsOfService = termsOfService;\n  56|     return this;\n  57|   }\n  58| \n  59|   public setContact(name: string, url: string, email: string): this {\n  60|     this.document.info.contact = { name, url, email };\n  61|     return this;\n  62|   }\n  63| \n  64|   public setLicense(name: string, url: string): this {\n  65|     this.document.info.license = { name, url };\n  66|     return this;\n  67|   }\n  68| \n  69|   public setOpenAPIVersion(version: string): this {\n  70|     // OpenAPI Specification versions follow semver, so each segment may contain\n  71|     // one or more digits (e.g. `3.0.10`, `3.10.0`). Anchored regex accepts any\n  72|     // non-negative integer per segment; the previous `^\\d\\.\\d\\.\\d$` pattern\n  73|     // rejected otherwise-valid spec versions.\n  74|     if (/^\\d+\\.\\d+\\.\\d+$/.test(version)) {\n  75|       this.document.openapi = version;\n  76|     } else {\n  77|       this.logger.warn(\n  78|         'The OpenApi version is invalid. Expecting format \"x.x.x\"'\n  79|       );\n  80|     }\n... 242 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
+          "startedAt": "2026-12-23T14:52:51.262Z",
+          "endedAt": "2026-12-23T14:52:51.266Z",
+          "input": "ITEM: lib/document-builder.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (3):\n- L108: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ServerObject'.\n- L165: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Omit<OpenAPIObject, \"paths\"> & GlobalMetadataHost'.\n- L167: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'InfoObject'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/api-property.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7737 L296: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L238: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L252: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L266: Do not use an object literal as default for parameter `options`.\n- typescript:S7737 L281: Do not use an object literal as default for parameter `options`.\nFILE CONTENT (first 80 of 322 lines; line numbers on the left):\n   1| import { Logger } from '@nestjs/common';\n   2| import clone from 'es-toolkit/compat/clone';\n   3| import cloneDeepWith from 'es-toolkit/compat/cloneDeepWith';\n   4| import isString from 'es-toolkit/compat/isString';\n   5| import isUndefined from 'es-toolkit/compat/isUndefined';\n   6| import negate from 'es-toolkit/compat/negate';\n   7| import omit from 'es-toolkit/compat/omit';\n   8| import pickBy from 'es-toolkit/compat/pickBy';\n   9| import {\n  10|   ApiResponseMetadata,\n  11|   ApiResponseOptions\n  12| } from './decorators/api-response.decorator.js';\n  13| import { getTypeIsArrayTuple } from './decorators/helpers.js';\n  14| import { buildDocumentBase } from './fixtures/document.base.js';\n  15| import {\n  16|   GLOBAL_PARAMETERS,\n  17|   GLOBAL_RESPONSES,\n  18|   GlobalMetadataHost\n  19| } from './interfaces/global-metadata.interface.js';\n  20| import { OpenAPIObject } from './interfaces/index.js';\n  21| import {\n  22|   ExtensionLocation,\n  23|   ExternalDocumentationObject,\n  24|   ParameterObject,\n  25|   SecurityRequirementObject,\n  26|   SecuritySchemeObject,\n  27|   ServerVariableObject,\n  28|   TagObject\n  29| } from './interfaces/open-api-spec.interface.js';\n  30| \n  31| /**\n  32|  * @publicApi\n  33|  */\n  34| export class DocumentBuilder {\n  35|   private readonly logger = new Logger(DocumentBuilder.name);\n  36|   private readonly document: Omit<OpenAPIObject, 'paths'> & GlobalMetadataHost =\n  37|     buildDocumentBase();\n  38| \n  39|   public setTitle(title: string): this {\n  40|     this.document.info.title = title;\n  41|     return this;\n  42|   }\n  43| \n  44|   public setDescription(description: string): this {\n  45|     this.document.info.description = description;\n  46|     return this;\n  47|   }\n  48| \n  49|   public setVersion(version: string): this {\n  50|     this.document.info.version = version;\n  51|     return this;\n  52|   }\n  53| \n  54|   public setTermsOfService(termsOfService: string): this {\n  55|     this.document.info.termsOfService = termsOfService;\n  56|     return this;\n  57|   }\n  58| \n  59|   public setContact(name: string, url: string, email: string): this {\n  60|     this.document.info.contact = { name, url, email };\n  61|     return this;\n  62|   }\n  63| \n  64|   public setLicense(name: string, url: string): this {\n  65|     this.document.info.license = { name, url };\n  66|     return this;\n  67|   }\n  68| \n  69|   public setOpenAPIVersion(version: string): this {\n  70|     // OpenAPI Specification versions follow semver, so each segment may contain\n  71|     // one or more digits (e.g. `3.0.10`, `3.10.0`). Anchored regex accepts any\n  72|     // non-negative integer per segment; the previous `^\\d\\.\\d\\.\\d$` pattern\n  73|     // rejected otherwise-valid spec versions.\n  74|     if (/^\\d+\\.\\d+\\.\\d+$/.test(version)) {\n  75|       this.document.openapi = version;\n  76|     } else {\n  77|       this.logger.warn(\n  78|         'The OpenApi version is invalid. Expecting format \"x.x.x\"'\n  79|       );\n  80|     }\n... 242 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
           "output": {
-            "id": "run_24c5063d-6dd4-4a0f-b4b2-539042011b11",
+            "id": "run_df1449ab-d8cb-4627-b3fc-76d509e12672",
             "agentId": "ratchet-analyst",
-            "sessionId": "session_e7b90243-94df-471b-97f2-c2fea8d8da1f",
-            "traceId": "trace_2eedf636-d959-4862-9437-f7edf4825b7a",
+            "sessionId": "session_eb18fc4d-b267-4641-ae19-3d8db0a01e04",
+            "traceId": "trace_f7fdfd1e-2ae7-4e58-bfdc-53e57c8bcbf1",
             "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L108: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ServerObject'.; L165: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Omit<OpenAPIObject, \\\"paths\\\"> & GlobalMetadataHost'.; L167: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'InfoObject'.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
             "toolResults": [],
             "learningItems": 0,
             "memoriesWritten": 0
           },
-          "runtimeRunId": "run_24c5063d-6dd4-4a0f-b4b2-539042011b11",
-          "runtimeTraceId": "trace_2eedf636-d959-4862-9437-f7edf4825b7a"
+          "runtimeRunId": "run_df1449ab-d8cb-4627-b3fc-76d509e12672",
+          "runtimeTraceId": "trace_f7fdfd1e-2ae7-4e58-bfdc-53e57c8bcbf1"
         },
         {
           "nodeId": "typist",
           "kind": "tool",
           "status": "succeeded",
           "superstep": 2,
-          "startedAt": "2026-12-23T12:05:06.917Z",
-          "endedAt": "2026-12-23T12:05:09.272Z",
+          "startedAt": "2026-12-23T14:52:51.268Z",
+          "endedAt": "2026-12-23T14:56:27.539Z",
           "input": {
-            "id": "run_24c5063d-6dd4-4a0f-b4b2-539042011b11",
+            "id": "run_df1449ab-d8cb-4627-b3fc-76d509e12672",
             "agentId": "ratchet-analyst",
-            "sessionId": "session_e7b90243-94df-471b-97f2-c2fea8d8da1f",
-            "traceId": "trace_2eedf636-d959-4862-9437-f7edf4825b7a",
+            "sessionId": "session_eb18fc4d-b267-4641-ae19-3d8db0a01e04",
+            "traceId": "trace_f7fdfd1e-2ae7-4e58-bfdc-53e57c8bcbf1",
             "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L108: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'ServerObject'.; L165: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Omit<OpenAPIObject, \\\"paths\\\"> & GlobalMetadataHost'.; L167: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'InfoObject'.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
             "toolResults": [],
             "learningItems": 0,
             "memoriesWritten": 0
           },
           "output": {
-            "id": "tool_call_3e62911d-7089-40da-9c4a-622eef1c7d99",
+            "id": "tool_call_fadc0dd7-44ff-443a-bc0b-6ce8eedb9f58",
             "name": "typist",
             "ok": true,
             "content": {
               "ok": true,
               "skipped": false,
-              "changed": false,
+              "changed": true,
               "provider": "tirion",
-              "durationMs": 2193,
-              "note": "tirion exited 1"
+              "durationMs": 216155,
+              "note": null
             },
             "metadata": {
-              "durationMs": 2354
+              "durationMs": 216271
             }
           },
           "toolResult": {
-            "id": "tool_call_3e62911d-7089-40da-9c4a-622eef1c7d99",
+            "id": "tool_call_fadc0dd7-44ff-443a-bc0b-6ce8eedb9f58",
             "name": "typist",
             "ok": true,
             "content": {
               "ok": true,
               "skipped": false,
-              "changed": false,
+              "changed": true,
               "provider": "tirion",
-              "durationMs": 2193,
-              "note": "tirion exited 1"
+              "durationMs": 216155,
+              "note": null
             },
             "metadata": {
-              "durationMs": 2354
+              "durationMs": 216271
             }
           }
         },
@@ -213,54 +213,54 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 3,
-          "startedAt": "2026-12-23T12:05:09.274Z",
-          "endedAt": "2026-12-23T12:05:17.380Z",
+          "startedAt": "2026-12-23T14:56:27.542Z",
+          "endedAt": "2026-12-23T14:57:28.978Z",
           "input": {
-            "id": "tool_call_3e62911d-7089-40da-9c4a-622eef1c7d99",
+            "id": "tool_call_fadc0dd7-44ff-443a-bc0b-6ce8eedb9f58",
             "name": "typist",
             "ok": true,
             "content": {
               "ok": true,
               "skipped": false,
-              "changed": false,
+              "changed": true,
               "provider": "tirion",
-              "durationMs": 2193,
-              "note": "tirion exited 1"
+              "durationMs": 216155,
+              "note": null
             },
             "metadata": {
-              "durationMs": 2354
+              "durationMs": 216271
             }
           },
           "output": {
-            "id": "tool_call_b3a7e872-51c7-4b20-92c6-dc02272d2678",
+            "id": "tool_call_6397c7d2-68a1-43ef-84f8-32601986b833",
             "name": "court",
             "ok": true,
             "content": {
-              "verdict": "REJECT",
+              "verdict": "ACCEPT_RUNTIME_FLAGGED",
               "reasons": [
-                "ratchet: lib/document-builder.ts stage errors did not decrease (3 -> 3)"
+                "runtime-affecting: emitted JavaScript differs from the original"
               ],
               "cheat": [],
-              "receiptId": "7bdfc7020b1d5ebb"
+              "receiptId": "9fadb561aaafaea2"
             },
             "metadata": {
-              "durationMs": 8105
+              "durationMs": 61433
             }
           },
           "toolResult": {
-            "id": "tool_call_b3a7e872-51c7-4b20-92c6-dc02272d2678",
+            "id": "tool_call_6397c7d2-68a1-43ef-84f8-32601986b833",
             "name": "court",
             "ok": true,
             "content": {
-              "verdict": "REJECT",
+              "verdict": "ACCEPT_RUNTIME_FLAGGED",
               "reasons": [
-                "ratchet: lib/document-builder.ts stage errors did not decrease (3 -> 3)"
+                "runtime-affecting: emitted JavaScript differs from the original"
               ],
               "cheat": [],
-              "receiptId": "7bdfc7020b1d5ebb"
+              "receiptId": "9fadb561aaafaea2"
             },
             "metadata": {
-              "durationMs": 8105
+              "durationMs": 61433
             }
           }
         },
@@ -269,52 +269,52 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 4,
-          "startedAt": "2026-12-23T12:05:17.383Z",
-          "endedAt": "2026-12-23T12:05:17.398Z",
+          "startedAt": "2026-12-23T14:57:28.981Z",
+          "endedAt": "2026-12-23T14:57:29.038Z",
           "input": {
-            "id": "tool_call_b3a7e872-51c7-4b20-92c6-dc02272d2678",
+            "id": "tool_call_6397c7d2-68a1-43ef-84f8-32601986b833",
             "name": "court",
             "ok": true,
             "content": {
-              "verdict": "REJECT",
+              "verdict": "ACCEPT_RUNTIME_FLAGGED",
               "reasons": [
-                "ratchet: lib/document-builder.ts stage errors did not decrease (3 -> 3)"
+                "runtime-affecting: emitted JavaScript differs from the original"
               ],
               "cheat": [],
-              "receiptId": "7bdfc7020b1d5ebb"
+              "receiptId": "9fadb561aaafaea2"
             },
             "metadata": {
-              "durationMs": 8105
+              "durationMs": 61433
             }
           },
           "output": {
-            "id": "tool_call_f20b5104-19fa-4fc3-a3e8-fbb8568948c8",
+            "id": "tool_call_f9811bda-8670-45c8-aac8-c749d1410f93",
             "name": "gate",
             "ok": true,
             "content": {
-              "outcome": "REJECT",
+              "outcome": "FLAGGED",
               "reasons": [
-                "ratchet: lib/document-builder.ts stage errors did not decrease (3 -> 3)"
+                "runtime-affecting: emitted JavaScript differs from the original"
               ],
-              "receiptId": "7bdfc7020b1d5ebb"
+              "receiptId": "9fadb561aaafaea2"
             },
             "metadata": {
-              "durationMs": 14
+              "durationMs": 55
             }
           },
           "toolResult": {
-            "id": "tool_call_f20b5104-19fa-4fc3-a3e8-fbb8568948c8",
+            "id": "tool_call_f9811bda-8670-45c8-aac8-c749d1410f93",
             "name": "gate",
             "ok": true,
             "content": {
-              "outcome": "REJECT",
+              "outcome": "FLAGGED",
               "reasons": [
-                "ratchet: lib/document-builder.ts stage errors did not decrease (3 -> 3)"
+                "runtime-affecting: emitted JavaScript differs from the original"
               ],
-              "receiptId": "7bdfc7020b1d5ebb"
+              "receiptId": "9fadb561aaafaea2"
             },
             "metadata": {
-              "durationMs": 14
+              "durationMs": 55
             }
           }
         },
@@ -323,36 +323,36 @@
           "kind": "output",
           "status": "succeeded",
           "superstep": 5,
-          "startedAt": "2026-12-23T12:05:17.402Z",
-          "endedAt": "2026-12-23T12:05:17.403Z",
+          "startedAt": "2026-12-23T14:57:29.040Z",
+          "endedAt": "2026-12-23T14:57:29.041Z",
           "input": {
-            "id": "tool_call_f20b5104-19fa-4fc3-a3e8-fbb8568948c8",
+            "id": "tool_call_f9811bda-8670-45c8-aac8-c749d1410f93",
             "name": "gate",
             "ok": true,
             "content": {
-              "outcome": "REJECT",
+              "outcome": "FLAGGED",
               "reasons": [
-                "ratchet: lib/document-builder.ts stage errors did not decrease (3 -> 3)"
+                "runtime-affecting: emitted JavaScript differs from the original"
               ],
-              "receiptId": "7bdfc7020b1d5ebb"
+              "receiptId": "9fadb561aaafaea2"
             },
             "metadata": {
-              "durationMs": 14
+              "durationMs": 55
             }
           },
           "output": {
-            "id": "tool_call_f20b5104-19fa-4fc3-a3e8-fbb8568948c8",
+            "id": "tool_call_f9811bda-8670-45c8-aac8-c749d1410f93",
             "name": "gate",
             "ok": true,
             "content": {
-              "outcome": "REJECT",
+              "outcome": "FLAGGED",
               "reasons": [
-                "ratchet: lib/document-builder.ts stage errors did not decrease (3 -> 3)"
+                "runtime-affecting: emitted JavaScript differs from the original"
               ],
-              "receiptId": "7bdfc7020b1d5ebb"
+              "receiptId": "9fadb561aaafaea2"
             },
             "metadata": {
-              "durationMs": 14
+              "durationMs": 55
             }
           }
         }

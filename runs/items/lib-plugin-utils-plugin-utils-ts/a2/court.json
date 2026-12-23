@@ -1,8 +1,0 @@
-{
-  "verdict": "REJECT",
-  "reasons": [
-    "ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)"
-  ],
-  "cheat": [],
-  "receiptId": "8fa18c420c0f0abd"
-}

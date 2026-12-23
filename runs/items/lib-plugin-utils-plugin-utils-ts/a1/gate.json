@@ -1,7 +1,8 @@
 {
-  "outcome": "REJECT",
-  "reasons": [
-    "ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)"
-  ],
-  "receiptId": "d41ce3b72cc4da67"
+  "outcome": "DONE",
+  "reasons": [],
+  "receiptId": "83a51260d7bd5c0c",
+  "sonar": "OK",
+  "pr": 6,
+  "url": "https://github.com/ketarora/swagger/pull/6"
 }

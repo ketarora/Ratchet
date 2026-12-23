@@ -1,3 +1,8 @@
-error: no provider is configured
-  cause: choose primary credentials in this Provider profile's Authentication settings
-  next: store a key with `tirion auth set <provider>`, or select the variable that holds it in the profile's authentication.primary
+tirion: session sess_df3fda27ad88bbe7
+tool: read_slice, lib/plugin/utils/plugin-utils.ts
+tool: read_slice, lib/plugin/utils/plugin-utils.ts
+tool: read_slice, lib/plugin/utils/plugin-utils.ts
+tool: apply_patch, lib/plugin/utils/plugin-utils.ts
+tool: read_slice, lib/plugin/utils/plugin-utils.ts
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 27s, 5 tool calls, 1 file, gemini-3.5-flash-lite, 81,708 input and 1,623 output tokens, $0.01, session sess_df3fda27ad88bbe7

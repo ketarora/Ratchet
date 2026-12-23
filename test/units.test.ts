@@ -916,11 +916,19 @@ describe("sonar", () => {
     let stalePolls = 0;
     let staleClock = 0;
     const staleHttp: HttpJson = async (url) => {
-      if (url.includes("/api/project_analyses/search")) {
+      if (url.includes("/api/project_pull_requests/list")) {
         stalePolls += 1;
         return {
           status: 200,
-          data: { analyses: [{ key: stalePolls < 3 ? "A1" : "A2", date: "2026-12-22T00:00:00Z", revision: "sha2" }] },
+          data: {
+            pullRequests: [
+              {
+                key: "5",
+                analysisDate: "2026-12-22T00:00:00Z",
+                commit: { sha: stalePolls < 3 ? "sha1" : "sha2" },
+              },
+            ],
+          },
         };
       }
       if (url.includes("/api/qualitygates/project_status")) {
@@ -934,7 +942,7 @@ describe("sonar", () => {
       token: "t",
       projectKey: "p",
       pullRequest: 5,
-      previousAnalysisKey: "A1",
+      previousAnalysisKey: "2026-12-22T00:00:00Z|sha1",
       timeoutMs: 1000,
       pollMs: 50,
       http: staleHttp,
@@ -943,10 +951,47 @@ describe("sonar", () => {
       onPoll: (s) => stalePolled.push(s),
     });
     expect(freshGate.status).toBe("OK");
-    expect(freshGate.analysisKey).toBe("A2");
+    expect(freshGate.analysisKey).toBe("2026-12-22T00:00:00Z|sha2");
     expect(freshGate.polls).toBe(3);
     expect(stalePolled).toEqual(["NONE", "NONE", "OK"]);
-    expect((await sonarLatestPrAnalysis({ hostUrl: "https://x", token: "t", projectKey: "p", pullRequest: 5 }, staleHttp)).key).toBe("A2");
+    expect((await sonarLatestPrAnalysis({ hostUrl: "https://x", token: "t", projectKey: "p", pullRequest: 5 }, staleHttp)).key).toBe("2026-12-22T00:00:00Z|sha2");
+
+    // Expected-revision guard: a cached OK for an older commit does not pass the gate.
+    let revPolls = 0;
+    let revClock = 0;
+    const revHttp: HttpJson = async (url) => {
+      if (url.includes("/api/project_pull_requests/list")) {
+        revPolls += 1;
+        return {
+          status: 200,
+          data: {
+            pullRequests: [
+              {
+                key: "5",
+                analysisDate: "2026-12-22T00:01:00Z",
+                commit: { sha: revPolls < 2 ? "oldsha" : "newsha" },
+              },
+            ],
+          },
+        };
+      }
+      return { status: 200, data: { projectStatus: { status: "OK", conditions: [] } } };
+    };
+    const revGate = await waitForPullRequestGate({
+      hostUrl: "https://x",
+      token: "t",
+      projectKey: "p",
+      pullRequest: 5,
+      expectedRevision: "newsha",
+      timeoutMs: 1000,
+      pollMs: 50,
+      http: revHttp,
+      sleep: async () => { revClock += 50; },
+      now: () => revClock,
+    });
+    expect(revGate.status).toBe("OK");
+    expect(revGate.polls).toBe(2);
+    expect(revGate.analysisKey).toBe("2026-12-22T00:01:00Z|newsha");
     expect(await sonarFileIssues({ hostUrl: "https://x", token: "t", projectKey: "p", file: "src/a.ts" }, staleHttp)).toHaveLength(1);
     expect(await sonarFileIssues({ hostUrl: "https://x", token: "", projectKey: "p", file: "src/a.ts" }, staleHttp)).toEqual([]);
   });

@@ -1,3 +1,16 @@
-error: no provider is configured
-  cause: choose primary credentials in this Provider profile's Authentication settings
-  next: store a key with `tirion auth set <provider>`, or select the variable that holds it in the profile's authentication.primary
+tirion: session sess_af14d2d49ce153dc
+tool: read_slice, lib/plugin/visitors/model-class.visitor.ts
+tool: read_slice, lib/plugin/visitors/model-class.visitor.ts
+tool: grep, addPropertiesByValidationDecorator
+tool: read_slice, lib/plugin/visitors/model-class.visitor.ts
+tirion: provider retry 1, server error, retrying in 0s, This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+tool: read_slice, lib/plugin/visitors/model-class.visitor.ts
+tool: grep, assignments\b
+tool: grep, result\b
+tool: read_slice, lib/plugin/visitors/model-class.visitor.ts
+tool: read_slice, lib/plugin/visitors/model-class.visitor.ts
+tool: read_slice, lib/plugin/visitors/model-class.visitor.ts
+tirion: provider retry 1, server error, retrying in 0s, This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+tool: apply_patch, lib/plugin/visitors/model-class.visitor.ts
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 35s, 11 tool calls, 1 file, gemini-3.5-flash-lite, 215,103 input and 2,591 output tokens, $0.03, session sess_af14d2d49ce153dc

@@ -1,3 +1,14 @@
-error: no provider is configured
-  cause: choose primary credentials in this Provider profile's Authentication settings
-  next: store a key with `tirion auth set <provider>`, or select the variable that holds it in the profile's authentication.primary
+tirion: session sess_e38e708614a89328
+tool: read_slice, lib/plugin/utils/ast-utils.ts
+tool: read_slice, lib/plugin/utils/ast-utils.ts
+tool: grep, getDecoratorArguments
+tool: read_slice, lib/plugin/utils/ast-utils.ts
+tirion: provider retry 1, server error, retrying in 0s, This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+tool: read_slice, lib/plugin/utils/ast-utils.ts
+tirion: provider retry 1, provider at capacity, retrying in 2s, UNAVAILABLE: [503] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+tool: read_slice, lib/plugin/utils/ast-utils.ts
+tool: read_slice, lib/plugin/utils/ast-utils.ts
+tool: apply_patch, lib/plugin/utils/ast-utils.ts
+tool: read_slice, lib/plugin/utils/ast-utils.ts
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 39s, 9 tool calls, 1 file, gemini-3.5-flash-lite, 173,656 input and 4,786 output tokens, $0.03, session sess_e38e708614a89328

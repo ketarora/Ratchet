@@ -1,10 +1,9 @@
 {
   "provider": "tirion",
-  "exitCode": 1,
-  "durationMs": 1946,
-  "changed": false,
+  "exitCode": 0,
+  "durationMs": 45554,
+  "changed": true,
   "timedOut": false,
-  "note": "tirion exited 1",
   "stdoutLog": "runs\\tirion\\lib-plugin-utils-ast-utils-ts-a1.stdout.log",
   "stderrLog": "runs\\tirion\\lib-plugin-utils-ast-utils-ts-a1.stderr.log"
 }

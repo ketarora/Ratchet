@@ -29,6 +29,8 @@ export function buildTypistPrompt(input: TypistPromptInput): string {
     "Goal: remove the TypeScript noImplicitAny errors listed below by adding explicit, correct type annotations.",
     "Keep runtime behaviour identical: annotations are erased when TypeScript compiles, so the emitted JavaScript must stay the same.",
     "Add no new branches or runtime checks. Do not add new dependencies.",
+    "Work fast: read only the target file and at most one imported type file if you must. Do not run npm test, tsc, builds, installs, or git. Do not explore the rest of the repository. Apply one small edit and finish.",
+    "If the errors cannot be fixed by type-only annotations, make no change and reply with the reason.",
     "",
     "Forbidden in your change (the Court rejects all of these):",
     "- the word `any` in any type position (`: any`, `as any`, `any[]`, `Array<any>`, `Record<..., any>`)",

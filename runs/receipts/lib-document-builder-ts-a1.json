@@ -1,28 +1,28 @@
 {
-  "receiptId": "7bdfc7020b1d5ebb",
-  "ts": "2026-12-23T12:05:17.369Z",
-  "runId": "noImplicitAny-20261223115854",
+  "receiptId": "9fadb561aaafaea2",
+  "ts": "2026-12-23T14:57:28.966Z",
+  "runId": "noImplicitAny-20261223140656",
   "itemId": "lib/document-builder.ts",
   "file": "lib/document-builder.ts",
   "attempt": 1,
-  "verdict": "REJECT",
+  "verdict": "ACCEPT_RUNTIME_FLAGGED",
   "reasons": [
-    "ratchet: lib/document-builder.ts stage errors did not decrease (3 -> 3)"
+    "runtime-affecting: emitted JavaScript differs from the original"
   ],
   "beforeHash": "45a6b0cb948c430d0d43dcdcaafa940b548ea5fb948f5579d95b96d26c571cba",
-  "afterHash": "db7f829a98e39cf607ca1df66711cc0caa392720817307df2145f0fc87ac7412",
+  "afterHash": "337f74a2922397990d5b7998b277bb6c12f7de8518fefe90c3cadd8495e031e5",
   "emitHashBefore": "58ccaa8dfc1891e91c7fccf2aeb8fcbfcc9f014adb4f56182c56da8cedb46fec",
-  "emitHashAfter": "58ccaa8dfc1891e91c7fccf2aeb8fcbfcc9f014adb4f56182c56da8cedb46fec",
-  "emitIdentical": true,
+  "emitHashAfter": "75fa72fb44e77ab702def5b708e53231be31cc6eddca325a4ec3ff0ac96212e9",
+  "emitIdentical": false,
   "tsc": {
     "fileBefore": 3,
-    "fileAfter": 3,
-    "projectBefore": 225,
-    "projectAfter": 225
+    "fileAfter": 0,
+    "projectBefore": 199,
+    "projectAfter": 196
   },
   "anyCount": {
     "before": 4,
-    "after": 4
+    "after": 2
   },
   "complexity": {
     "before": 14,
@@ -31,10 +31,10 @@
   "cheat": [],
   "tests": {
     "baselinePassed": true,
-    "ran": false,
-    "passed": false,
+    "ran": true,
+    "passed": true,
     "total": 0,
-    "durationMs": 0
+    "durationMs": 53787
   },
   "sonar": {
     "gate": "NONE",
@@ -42,10 +42,9 @@
   },
   "typist": {
     "provider": "tirion",
-    "exitCode": 1,
-    "durationMs": 2193,
-    "changed": false,
-    "note": "tirion exited 1"
+    "exitCode": 0,
+    "durationMs": 216155,
+    "changed": true
   },
   "analyst": {
     "source": "scripted",
@@ -53,5 +52,6 @@
     "risk": "LOW"
   },
   "model": "scripted-analyst (rules-based)",
-  "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac"
+  "baseSha": "9167b3aa7f0420daa2d84e0480ff19440d8d8d83",
+  "patch": "runs\\patches\\lib-document-builder-ts-a1.patch"
 }

@@ -1,7 +1,7 @@
 {
-  "receiptId": "ac3549ded10b7918",
-  "ts": "2026-12-23T12:05:05.854Z",
-  "runId": "noImplicitAny-20261223115854",
+  "receiptId": "8ca6276c75c3dfed",
+  "ts": "2026-12-23T14:52:50.289Z",
+  "runId": "noImplicitAny-20261223140656",
   "itemId": "lib/type-helpers/mapped-types.utils.ts",
   "file": "lib/type-helpers/mapped-types.utils.ts",
   "attempt": 1,
@@ -17,8 +17,8 @@
   "tsc": {
     "fileBefore": 5,
     "fileAfter": 5,
-    "projectBefore": 225,
-    "projectAfter": 225
+    "projectBefore": 199,
+    "projectAfter": 199
   },
   "anyCount": {
     "before": 3,
@@ -53,5 +53,5 @@
     "risk": "HIGH"
   },
   "model": "scripted-analyst (rules-based)",
-  "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac"
+  "baseSha": "9167b3aa7f0420daa2d84e0480ff19440d8d8d83"
 }

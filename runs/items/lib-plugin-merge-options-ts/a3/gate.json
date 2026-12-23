@@ -1,7 +1,0 @@
-{
-  "outcome": "REJECT",
-  "reasons": [
-    "ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)"
-  ],
-  "receiptId": "659c4339f46704a0"
-}

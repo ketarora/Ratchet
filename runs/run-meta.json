@@ -1,13 +1,13 @@
 {
   "mode": "real",
-  "runId": "noImplicitAny-20261223115854",
-  "startedAt": "2026-12-23T11:58:54.873Z",
+  "runId": "noImplicitAny-20261223140656",
+  "startedAt": "2026-12-23T14:06:56.744Z",
   "target": "D:/Download/HACK NIGHTS/HACK NIGHTS/swagger",
   "targetLabel": "swagger",
   "stage": "noImplicitAny",
-  "maxMinutes": 370,
-  "maxTirionCalls": 180,
-  "maxAttempts": 3,
+  "maxMinutes": 89,
+  "maxTirionCalls": 60,
+  "maxAttempts": 2,
   "heartbeatSeconds": 60,
   "sonarGate": true,
   "testCommand": "npm test --silent",
@@ -15,5 +15,7 @@
   "analystModel": "scripted-analyst (rules-based)",
   "tirionBin": "C:/Users/User/AppData/Local/Programs/tirion/tirion.exe",
   "baseBranch": "master",
-  "stagingBranch": "night-shift/staging"
+  "stagingBranch": "night-shift/staging",
+  "completed": true,
+  "endedAt": "2026-12-23T15:36:44.853Z"
 }

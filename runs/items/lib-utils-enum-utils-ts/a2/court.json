@@ -1,8 +1,0 @@
-{
-  "verdict": "REJECT",
-  "reasons": [
-    "ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)"
-  ],
-  "cheat": [],
-  "receiptId": "d76e8e84984365ce"
-}

@@ -1,7 +1,8 @@
 {
-  "outcome": "REJECT",
-  "reasons": [
-    "ratchet: lib/plugin/visitors/controller-class.visitor.ts stage errors did not decrease (2 -> 2)"
-  ],
-  "receiptId": "19365d3466b7c02d"
+  "outcome": "DONE",
+  "reasons": [],
+  "receiptId": "c934f7154b29fe3d",
+  "sonar": "OK",
+  "pr": 6,
+  "url": "https://github.com/ketarora/swagger/pull/6"
 }

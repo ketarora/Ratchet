@@ -1,0 +1,29 @@
+diff --git a/lib/utils/enum.utils.ts b/lib/utils/enum.utils.ts
+index f76d5cf4..647e5bea 100644
+--- a/lib/utils/enum.utils.ts
++++ b/lib/utils/enum.utils.ts
+@@ -28,13 +28,13 @@ export function getEnumValues(
+   //     "SMALL": 1,
+   //     "BIG": 2,
+   //   }
+-  const numericValues = Object.values(enumType)
+-    .filter((value) => typeof value === 'number')
+-    .map((value: any) => value.toString());
++  const numericValues = Object.values(enumType as Record<string, string | number | boolean>)
++    .filter((value): value is number => typeof value === 'number')
++    .map((value) => value.toString());
+ 
+-  return Object.keys(enumType)
++  return Object.keys(enumType as Record<string, string | number | boolean>)
+     .filter((key) => !numericValues.includes(key))
+-    .map((key) => enumType[key]);
++    .map((key) => (enumType as Record<string, string | number | boolean>)[key]) as string[] | number[] | boolean[];
+ }
+ 
+ /**
+@@ -152,4 +152,4 @@ export const isEnumDefined = <T extends Partial<Record<'enum', any>>>(
+ ): obj is T => obj.enum;
+ 
+ export const isEnumMetadata = (metadata: SchemaObjectMetadata) =>
+-  metadata.enum || (metadata.isArray && metadata.items?.['enum']);
++  metadata.enum || (metadata.isArray && (metadata.items as SchemaObject)?.enum);

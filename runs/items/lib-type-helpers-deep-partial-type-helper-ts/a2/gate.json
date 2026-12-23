@@ -1,7 +1,0 @@
-{
-  "outcome": "REJECT",
-  "reasons": [
-    "ratchet: lib/type-helpers/deep-partial-type.helper.ts stage errors did not decrease (3 -> 3)"
-  ],
-  "receiptId": "8d8ff479cb4119a7"
-}

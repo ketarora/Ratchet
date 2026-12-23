@@ -1,8 +1,8 @@
 {
-  "verdict": "REJECT",
+  "verdict": "ACCEPT_RUNTIME_FLAGGED",
   "reasons": [
-    "ratchet: lib/document-builder.ts stage errors did not decrease (3 -> 3)"
+    "runtime-affecting: emitted JavaScript differs from the original"
   ],
   "cheat": [],
-  "receiptId": "7bdfc7020b1d5ebb"
+  "receiptId": "9fadb561aaafaea2"
 }

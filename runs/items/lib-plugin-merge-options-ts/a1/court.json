@@ -1,8 +1,6 @@
 {
-  "verdict": "REJECT",
-  "reasons": [
-    "ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)"
-  ],
+  "verdict": "ACCEPT_TYPE_ONLY",
+  "reasons": [],
   "cheat": [],
-  "receiptId": "e30ee6184134e952"
+  "receiptId": "9ad50958415bd6cc"
 }

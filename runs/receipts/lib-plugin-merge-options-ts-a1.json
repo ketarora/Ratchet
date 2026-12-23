@@ -1,24 +1,22 @@
 {
-  "receiptId": "e30ee6184134e952",
-  "ts": "2026-12-23T12:01:55.846Z",
-  "runId": "noImplicitAny-20261223115854",
+  "receiptId": "9ad50958415bd6cc",
+  "ts": "2026-12-23T14:37:12.605Z",
+  "runId": "noImplicitAny-20261223140656",
   "itemId": "lib/plugin/merge-options.ts",
   "file": "lib/plugin/merge-options.ts",
   "attempt": 1,
-  "verdict": "REJECT",
-  "reasons": [
-    "ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)"
-  ],
+  "verdict": "ACCEPT_TYPE_ONLY",
+  "reasons": [],
   "beforeHash": "d7a90f6cb8280386cf80ad0549ae267358385995e1f0ba98c7ccb2cdf6080178",
-  "afterHash": "82329dc17be5b0a093288483609ac280d16c6584d17930f1eec4c0faa9ec5ff7",
+  "afterHash": "002df2d99cef1f5ca8f1d173fa00d43feb7047f853a9c9e3e27bef9bcf6995eb",
   "emitHashBefore": "89820e455b44be03bd5d81633720b898f4ad04d6faa950b0435eef79de978309",
   "emitHashAfter": "89820e455b44be03bd5d81633720b898f4ad04d6faa950b0435eef79de978309",
   "emitIdentical": true,
   "tsc": {
     "fileBefore": 1,
-    "fileAfter": 1,
-    "projectBefore": 225,
-    "projectAfter": 225
+    "fileAfter": 0,
+    "projectBefore": 223,
+    "projectAfter": 222
   },
   "anyCount": {
     "before": 1,
@@ -31,21 +29,23 @@
   "cheat": [],
   "tests": {
     "baselinePassed": true,
-    "ran": false,
-    "passed": false,
+    "ran": true,
+    "passed": true,
     "total": 0,
-    "durationMs": 0
+    "durationMs": 60537
   },
   "sonar": {
-    "gate": "NONE",
-    "newIssues": 0
+    "gate": "OK",
+    "newIssues": 0,
+    "pr": 6,
+    "url": "https://github.com/ketarora/swagger/pull/6",
+    "analysisKey": "2026-12-23T15:50:12+0000|df68097917f0d78f39ed2745037932b9624aab81"
   },
   "typist": {
     "provider": "tirion",
-    "exitCode": 1,
-    "durationMs": 2639,
-    "changed": false,
-    "note": "tirion exited 1"
+    "exitCode": 0,
+    "durationMs": 71665,
+    "changed": true
   },
   "analyst": {
     "source": "scripted",
@@ -53,5 +53,5 @@
     "risk": "LOW"
   },
   "model": "scripted-analyst (rules-based)",
-  "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac"
+  "baseSha": "140d0b5883bad5e0f90840fe05ca82a5216fcd37"
 }

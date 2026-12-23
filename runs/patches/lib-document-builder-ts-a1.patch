@@ -1,0 +1,43 @@
+diff --git a/lib/document-builder.ts b/lib/document-builder.ts
+index 550c6285..0c56e2fc 100644
+--- a/lib/document-builder.ts
++++ b/lib/document-builder.ts
+@@ -89,7 +89,7 @@ export class DocumentBuilder {
+      * Any other property other than `url`, `description`, and `variables`
+      * to be added to this 'server' entry.
+      */
+-    serverExtraProperties?: Record<string, any>
++    serverExtraProperties?: Record<string, unknown>
+   ): this {
+     const serverObjDef: OpenAPIObject['servers'][number] = {
+       url,
+@@ -105,7 +105,7 @@ export class DocumentBuilder {
+         if (alreadyDefinedKeysForServerEntry.includes(key)) continue;
+ 
+         const extraFieldValue = serverExtraProperties[key];
+-        serverObjDef[key] = extraFieldValue;
++        Object.assign(serverObjDef, { [key]: extraFieldValue });
+       }
+     }
+ 
+@@ -152,7 +152,7 @@ export class DocumentBuilder {
+ 
+   public addExtension(
+     extensionKey: string,
+-    extensionProperties: any,
++    extensionProperties: unknown,
+     location: ExtensionLocation = 'root'
+   ): this {
+     if (!extensionKey.startsWith('x-')) {
+@@ -162,9 +162,9 @@ export class DocumentBuilder {
+     }
+ 
+     if (location === 'root') {
+-      this.document[extensionKey] = clone(extensionProperties);
++      Object.assign(this.document, { [extensionKey]: clone(extensionProperties) });
+     } else {
+-      this.document[location][extensionKey] = clone(extensionProperties);
++      Object.assign(this.document[location], { [extensionKey]: clone(extensionProperties) });
+     }
+ 
+     return this;

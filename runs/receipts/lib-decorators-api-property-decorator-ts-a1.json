@@ -1,7 +1,7 @@
 {
-  "receiptId": "16099f789a112748",
-  "ts": "2026-12-23T12:04:26.906Z",
-  "runId": "noImplicitAny-20261223115854",
+  "receiptId": "4123d89a4a8e8892",
+  "ts": "2026-12-23T14:50:17.195Z",
+  "runId": "noImplicitAny-20261223140656",
   "itemId": "lib/decorators/api-property.decorator.ts",
   "file": "lib/decorators/api-property.decorator.ts",
   "attempt": 1,
@@ -17,8 +17,8 @@
   "tsc": {
     "fileBefore": 1,
     "fileAfter": 1,
-    "projectBefore": 225,
-    "projectAfter": 225
+    "projectBefore": 216,
+    "projectAfter": 216
   },
   "anyCount": {
     "before": 4,
@@ -53,5 +53,5 @@
     "risk": "HIGH"
   },
   "model": "scripted-analyst (rules-based)",
-  "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac"
+  "baseSha": "0a1c7f6aeb972c71c596b129cd1871846658fda0"
 }

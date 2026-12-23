@@ -1,7 +1,0 @@
-{
-  "plan": "Add explicit type annotations to remove the noImplicitAny errors (L7: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments. Last attempt was rejected: ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1).",
-  "risk": "LOW",
-  "verdict": "PROCEED",
-  "reasons": [],
-  "source": "scripted"
-}

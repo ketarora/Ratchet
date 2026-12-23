@@ -1,3 +1,20 @@
-error: no provider is configured
-  cause: choose primary credentials in this Provider profile's Authentication settings
-  next: store a key with `tirion auth set <provider>`, or select the variable that holds it in the profile's authentication.primary
+tirion: session sess_e19e36d029bed304
+tool: read_slice, lib/type-helpers/deep-partial-type.helper.ts
+tool: grep, METADATA_FACTORY_NAME
+tool: read_slice, lib/type-helpers/partial-type.helper.ts
+tool: read_slice, lib/services/model-properties-accessor.spec.ts
+tool: read_slice, lib/services/model-properties-accessor.spec.ts, failed: path does not exist or is inaccessible: lib/services/model-properties-accessor.spec.ts (did you mean: test/services/model-properties-accessor.spec.ts, lib/services/model-properties-accessor.ts?)
+tool: read_slice, lib/services/model-properties-accessor.ts
+tool: grep, METADATA_FACTORY_NAME
+tool: read_slice, lib/type-helpers/intersection-type.helper.ts
+tool: read_slice, lib/type-helpers/mapped-types.utils.ts
+tool: read_slice, lib/type-helpers/omit-type.helper.ts
+tool: read_slice, lib/type-helpers/omit-type.helper.ts
+tirion: provider retry 1, provider at capacity, retrying in 2s, UNAVAILABLE: [503] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+tool: apply_patch, lib/type-helpers/deep-partial-type.helper.ts
+tool: shell, git diff
+warning: Credential variables are withheld because this sandbox cannot block network access. Hiding variables does not isolate files: credential files may still be accessible without a working read sandbox. Explicitly allowlisted variables still pass through.; Cause (windows-restricted-token): This command's Windows sandbox tier cannot block network access; the process container, on Windows 11 24H2 and later, can.
+warning: declined request_user_input (shell_credentials: How should commands use your credentials without network isolation? A choice for this session applies to this session, including its workers; an Always choice is saved in your User settings. — Credential variables are withheld because this sandbox cannot block network access. Hiding variables does not isolate files: credential files may still be accessible without a working read sandbox. Explicitly allowlisted variables still pass through.; Cause (windows-restricted-token): This command's Windows sandbox tier cannot block network access; the process container, on Windows 11 24H2 and later, can.); a headless run has nobody to answer it
+warning: No one could answer the credential question. Automatically inherited credential variables stay hidden; this is not a missing sign-in. Explicitly allowlisted variables and credential files remain accessible where no read sandbox blocks them. An explicit credential-sharing setting in User or Local settings, or Full Access, can authorize sharing before an unattended run.; Cause (windows-restricted-token): This command's Windows sandbox tier cannot block network access; the process container, on Windows 11 24H2 and later, can.
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 1m 50s, 12 tool calls, 1 failed, 6 files, gemini-3.5-flash-lite, 296,289 input and 17,319 output tokens, $0.07, session sess_e19e36d029bed304

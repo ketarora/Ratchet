@@ -28,14 +28,37 @@ Everything here is produced by `npm run run` (or `npm run demo:fixture` for `.ra
 ## This repo
 
 - `runs/fixture-demo/` — a saved **FIXTURE / DEMO** run (`npm run verify:fixture`): scripted typist, Sonar gate labelled `SKIPPED_FIXTURE`, produced to show the artifact format. It is **not** a real night shift. Audit it with `npm run audit -- --run-dir runs/fixture-demo` (git trailer checks are skipped because the demo target is not committed).
-- The **real** overnight run on the target fork will be committed here as `runs/` (ledger, heartbeat, receipts, patches, report, night log) with its commit SHA, start time and headline numbers noted below. Until then this file makes no claim about a real run.
+- The **real** overnight run on `ketarora/swagger` lives in this folder; its record is below.
 
-### Real run record (to fill after the run)
+### Real run record — 23 Dec 2026 (this `runs/` folder)
 
-- Target fork: `ketarora/swagger` @ commit `<sha>`
-- Started / ended (IST):
-- Duration / Tirion calls used:
-- Result: stage errors `<X> → <Y>`, accepted `<n>`, runtime-flagged `<n>`, needs human `<n>`, held by Sonar `<n>`
-- Staging PR:
-- SonarQube Cloud PR gate result:
-- Audit: `npm run audit` → `AUDIT PASS (A1–A7)`
+- Target fork: `ketarora/swagger` @ base `03605a1b4ca621696e0705ae4096d28e243c90ac` (fork of `nestjs/swagger`)
+- Runner clock (IST, from `run-meta.json`): started 23 Dec 19:36 IST, ended 23 Dec 21:06 IST
+- Duration / Tirion calls: **1h 30m** wall clock (cap 89 min) / **10** Tirion calls (cap 60)
+- Scope: 46 queued files (303 in scope), 225 `noImplicitAny` stage errors at baseline, 929 target tests green
+- Result: stage errors **225 → 194**, **8 accepted**, 2 runtime-flagged, 6 needs human, 0 held by Sonar, 30 still queued at the budget stop
+- Staging PR: **[#6 https://github.com/ketarora/swagger/pull/6](https://github.com/ketarora/swagger/pull/6)** · SonarQube Cloud PR quality gate: **PASSED** (the PR is open; the crew never merges)
+- Audit: `npm run audit` → **AUDIT PASS (A1–A7)**
+- Memory & traces: 16 Omega Memory records, 64 SDK spans
+
+**Resume on 23 Dec:** the run was stopped once while item 2 was waiting in the gate, after discovering that Sonar's `/api/project_analyses/search?pullRequest=N` returns the main-branch analysis for every PR. The gate was fixed to require the PR's analyzed commit SHA to match the pushed HEAD (`expectedRevision`, read from `/api/project_pull_requests/list`). The same command was restarted and Ratchet resumed item 2 **from=gate** (Analyst, Typist, Court kept) and passed in 6 seconds. The wall-clock cap in `run-meta.json` was raised from 60 to 82 minutes at resume to cover the stopped interval.
+
+**Accepted files on `night-shift/staging`:**
+
+| File | Errors | Receipt | Emit |
+| --- | --- | --- | --- |
+| `lib/extra/swagger-shim.ts` | 1 → 0 | `6dbcdfb15ac813ad` | byte-identical |
+| `lib/utils/reverse-object-keys.util.ts` | 1 → 0 | `7ec63853a4f15a49` | byte-identical |
+| `lib/plugin/merge-options.ts` | 1 → 0 | `9ad50958415bd6cc` | byte-identical |
+| `lib/plugin/utils/plugin-utils.ts` | 3 → 0 | `83a51260d7bd5c0c` | byte-identical |
+| `lib/plugin/utils/ast-utils.ts` | 3 → 0 | `ee832f6d995c4bb9` | byte-identical |
+| `lib/plugin/visitors/model-class.visitor.ts` | 17 → 0 | `c8efe51bb540e3ec` | byte-identical |
+| `lib/plugin/visitors/controller-class.visitor.ts` | 2 → 0 | `c934f7154b29fe3d` | byte-identical |
+| `lib/type-helpers/deep-partial-type.helper.ts` | 3 → 0 | `1ded5af0851b1eb0` | byte-identical |
+
+**Runtime-flagged (patch quarantined in `runs/patches/`, never staged):**
+
+- `lib/utils/enum.utils.ts` — runtime-affecting: emitted JavaScript differs from the original
+- `lib/document-builder.ts` — runtime-affecting: emitted JavaScript differs from the original
+
+Numbers above are computed from `runs/ledger.jsonl`, `runs/receipts/` and `runs/morning-report.md`. Earlier stopped attempts before this run are kept outside git in `runs-archive/` (see the repo `.gitignore`).

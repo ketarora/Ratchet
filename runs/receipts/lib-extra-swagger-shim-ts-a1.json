@@ -1,24 +1,22 @@
 {
-  "receiptId": "0e0f08419fbe5c71",
-  "ts": "2026-12-23T12:00:17.076Z",
-  "runId": "noImplicitAny-20261223115854",
+  "receiptId": "6dbcdfb15ac813ad",
+  "ts": "2026-12-23T14:11:38.092Z",
+  "runId": "noImplicitAny-20261223140656",
   "itemId": "lib/extra/swagger-shim.ts",
   "file": "lib/extra/swagger-shim.ts",
   "attempt": 1,
-  "verdict": "REJECT",
-  "reasons": [
-    "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
-  ],
+  "verdict": "ACCEPT_TYPE_ONLY",
+  "reasons": [],
   "beforeHash": "d8aa0da1ec1ae18e0a7662978baed8c8ab47b679396208df12c0ae8a0d3c8b1a",
-  "afterHash": "7914b5e21c305a4095fd76e137808ac67b20d111804819b13260e8c62ef72d96",
+  "afterHash": "59cf1d9f86d4e7ba06f828a19604a5b182f4f52f043b93ecb5c7c4accb13d867",
   "emitHashBefore": "6f4af0538e1ad5baa4698d2b16094e10521f87e454bc904bed1230013f7a1a38",
   "emitHashAfter": "6f4af0538e1ad5baa4698d2b16094e10521f87e454bc904bed1230013f7a1a38",
   "emitIdentical": true,
   "tsc": {
     "fileBefore": 1,
-    "fileAfter": 1,
+    "fileAfter": 0,
     "projectBefore": 225,
-    "projectAfter": 225
+    "projectAfter": 224
   },
   "anyCount": {
     "before": 0,
@@ -31,21 +29,23 @@
   "cheat": [],
   "tests": {
     "baselinePassed": true,
-    "ran": false,
-    "passed": false,
+    "ran": true,
+    "passed": true,
     "total": 0,
-    "durationMs": 0
+    "durationMs": 68662
   },
   "sonar": {
-    "gate": "NONE",
-    "newIssues": 0
+    "gate": "OK",
+    "newIssues": 0,
+    "pr": 6,
+    "url": "https://github.com/ketarora/swagger/pull/6",
+    "analysisKey": "0c7a53f0-d195-4054-8550-87d5ae4f5b5b"
   },
   "typist": {
     "provider": "tirion",
-    "exitCode": 1,
-    "durationMs": 2954,
-    "changed": false,
-    "note": "tirion exited 1"
+    "exitCode": 0,
+    "durationMs": 117589,
+    "changed": true
   },
   "analyst": {
     "source": "scripted",

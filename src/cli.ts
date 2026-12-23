@@ -98,6 +98,7 @@ async function main(): Promise<void> {
   if (command === "run") {
     const { runNightShift } = await import("./runner");
     const options = runOptionsFromEnv({ flags, env: process.env, mode: "real" });
+    if (flagNumber(flags, "max-minutes", 0) > 0) options.resumeLimits = true;
     if (!options.sonar.enabled) {
       process.stdout.write("WARNING: SonarQube gate is disabled (--no-sonar-gate or SONAR_TOKEN unset). Receipts will say so.\n");
     }

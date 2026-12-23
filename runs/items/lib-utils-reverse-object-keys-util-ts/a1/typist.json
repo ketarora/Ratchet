@@ -1,10 +1,9 @@
 {
   "provider": "tirion",
-  "exitCode": 1,
-  "durationMs": 3274,
-  "changed": false,
+  "exitCode": 0,
+  "durationMs": 44729,
+  "changed": true,
   "timedOut": false,
-  "note": "tirion exited 1",
   "stdoutLog": "runs\\tirion\\lib-utils-reverse-object-keys-util-ts-a1.stdout.log",
   "stderrLog": "runs\\tirion\\lib-utils-reverse-object-keys-util-ts-a1.stderr.log"
 }

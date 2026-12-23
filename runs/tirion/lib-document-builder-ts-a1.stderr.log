@@ -1,3 +1,28 @@
-error: no provider is configured
-  cause: choose primary credentials in this Provider profile's Authentication settings
-  next: store a key with `tirion auth set <provider>`, or select the variable that holds it in the profile's authentication.primary
+tirion: session sess_5b51235ea5e8cb5b
+tool: read_slice, lib/document-builder.ts
+tool: read_slice, lib/document-builder.ts
+tool: grep, ExtensionLocation
+tool: read_slice, lib/interfaces/open-api-spec.interface.ts
+tirion: provider retry 1, server error, retrying in 0s, This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+tool: grep, interface ServerObject|interface InfoObject|interface OpenAPIObject
+tool: read_slice, lib/interfaces/open-api-spec.interface.ts
+tirion: provider retry 1, server error, retrying in 0s, This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+tool: read_slice, lib/document-builder.ts
+tool: grep, any
+tirion: provider retry 1, server error, retrying in 0s, This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+tool: read_slice, package.json
+tool: read_slice, lib/document-builder.ts
+tirion: provider retry 1, server error, retrying in 0s, This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+tool: apply_patch, lib/document-builder.ts
+tool: shell, npm run build
+warning: Credential variables are withheld because this sandbox cannot block network access. Hiding variables does not isolate files: credential files may still be accessible without a working read sandbox. Explicitly allowlisted variables still pass through.; Cause (windows-restricted-token): This command's Windows sandbox tier cannot block network access; the process container, on Windows 11 24H2 and later, can.
+warning: declined request_user_input (shell_credentials: How should commands use your credentials without network isolation? A choice for this session applies to this session, including its workers; an Always choice is saved in your User settings. — Credential variables are withheld because this sandbox cannot block network access. Hiding variables does not isolate files: credential files may still be accessible without a working read sandbox. Explicitly allowlisted variables still pass through.; Cause (windows-restricted-token): This command's Windows sandbox tier cannot block network access; the process container, on Windows 11 24H2 and later, can.); a headless run has nobody to answer it
+warning: No one could answer the credential question. Automatically inherited credential variables stay hidden; this is not a missing sign-in. Explicitly allowlisted variables and credential files remain accessible where no read sandbox blocks them. An explicit credential-sharing setting in User or Local settings, or Full Access, can authorize sharing before an unattended run.; Cause (windows-restricted-token): This command's Windows sandbox tier cannot block network access; the process container, on Windows 11 24H2 and later, can.
+tool: shell, npm run build, failed: exit 2
+tirion: provider retry 1, server error, retrying in 0s, This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.
+tool: apply_patch, lib/document-builder.ts
+tool: shell, npm run build
+tool: shell, npm run lint
+tool: diff_context
+tool: diff_context
+tirion: completed in 3m 24s, 17 tool calls, 3 files, gemini-3.5-flash-lite, 463,153 input and 13,202 output tokens, $0.11, session sess_5b51235ea5e8cb5b

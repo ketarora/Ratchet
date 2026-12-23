@@ -1,7 +1,0 @@
-{
-  "plan": "Add explicit type annotations to remove the noImplicitAny errors (L304: TS7034 Variable 'tagResults' implicitly has type 'any[]' in some locations where its type cannot be determined.; L338: TS7005 Variable 'tagResults' implicitly has an 'any[]' type.; L341: TS7010 'getDecoratorArguments', which lacks return-type annotation, implicitly has an 'any[] | NodeArray<Expression>' return type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments. Last attempt was rejected: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3).",
-  "risk": "LOW",
-  "verdict": "PROCEED",
-  "reasons": [],
-  "source": "scripted"
-}

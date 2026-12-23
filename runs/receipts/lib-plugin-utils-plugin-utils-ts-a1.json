@@ -1,24 +1,22 @@
 {
-  "receiptId": "d41ce3b72cc4da67",
-  "ts": "2026-12-23T12:02:36.958Z",
-  "runId": "noImplicitAny-20261223115854",
+  "receiptId": "83a51260d7bd5c0c",
+  "ts": "2026-12-23T14:39:42.651Z",
+  "runId": "noImplicitAny-20261223140656",
   "itemId": "lib/plugin/utils/plugin-utils.ts",
   "file": "lib/plugin/utils/plugin-utils.ts",
   "attempt": 1,
-  "verdict": "REJECT",
-  "reasons": [
-    "ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)"
-  ],
+  "verdict": "ACCEPT_TYPE_ONLY",
+  "reasons": [],
   "beforeHash": "d142aeae98609094c4619522c99522d962ea9f2983aa6e9d1259d60809610283",
-  "afterHash": "03c4ab0cce598d0ad42e9c28b646b16577aae175ebe147208e2854136a7ed197",
+  "afterHash": "76ecbcd109a4f914a577af90fe7c4b64cedf794f1280570453c9262efb21294d",
   "emitHashBefore": "94d288cb243c05159108a8eb2874d60cc57b9be86e30a4b0ae6921edb5cc4a91",
   "emitHashAfter": "94d288cb243c05159108a8eb2874d60cc57b9be86e30a4b0ae6921edb5cc4a91",
   "emitIdentical": true,
   "tsc": {
     "fileBefore": 3,
-    "fileAfter": 3,
-    "projectBefore": 225,
-    "projectAfter": 225
+    "fileAfter": 0,
+    "projectBefore": 222,
+    "projectAfter": 219
   },
   "anyCount": {
     "before": 8,
@@ -31,21 +29,23 @@
   "cheat": [],
   "tests": {
     "baselinePassed": true,
-    "ran": false,
-    "passed": false,
+    "ran": true,
+    "passed": true,
     "total": 0,
-    "durationMs": 0
+    "durationMs": 55820
   },
   "sonar": {
-    "gate": "NONE",
-    "newIssues": 0
+    "gate": "OK",
+    "newIssues": 0,
+    "pr": 6,
+    "url": "https://github.com/ketarora/swagger/pull/6",
+    "analysisKey": "2026-12-23T15:52:43+0000|d6f14fa112e90c7f9418c5c2a1c481467eac9a06"
   },
   "typist": {
     "provider": "tirion",
-    "exitCode": 1,
-    "durationMs": 2153,
-    "changed": false,
-    "note": "tirion exited 1"
+    "exitCode": 0,
+    "durationMs": 38046,
+    "changed": true
   },
   "analyst": {
     "source": "scripted",
@@ -53,5 +53,5 @@
     "risk": "LOW"
   },
   "model": "scripted-analyst (rules-based)",
-  "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac"
+  "baseSha": "df68097917f0d78f39ed2745037932b9624aab81"
 }

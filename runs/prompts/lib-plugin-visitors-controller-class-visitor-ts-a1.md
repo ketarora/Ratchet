@@ -8,6 +8,8 @@ Do not run git commands, do not commit, do not push, do not change tsconfig, pac
 Goal: remove the TypeScript noImplicitAny errors listed below by adding explicit, correct type annotations.
 Keep runtime behaviour identical: annotations are erased when TypeScript compiles, so the emitted JavaScript must stay the same.
 Add no new branches or runtime checks. Do not add new dependencies.
+Work fast: read only the target file and at most one imported type file if you must. Do not run npm test, tsc, builds, installs, or git. Do not explore the rest of the repository. Apply one small edit and finish.
+If the errors cannot be fixed by type-only annotations, make no change and reply with the reason.
 
 Forbidden in your change (the Court rejects all of these):
 - the word `any` in any type position (`: any`, `as any`, `any[]`, `Array<any>`, `Record<..., any>`)
@@ -22,10 +24,10 @@ TypeScript errors (verbatim, most relevant first):
 - L792: TS7005 Variable 'properties' implicitly has an 'any[]' type.
 
 Project context from Omega Memory (earlier accepted files and lessons):
-- [episodic] lib/plugin/visitors/model-class.visitor.ts [REJECT]: ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17)
-- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)
-- [episodic] lib/plugin/utils/ast-utils.ts [REJECT]: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)
-- [episodic] lib/type-helpers/mapped-types.utils.ts [NEEDS_HUMAN]: risk signal: Reflect, Object.defineProperty
+- [semantic] lib/plugin/utils/ast-utils.ts (3->0 errors): export function renderDocNode(docNode: DocNode) | export function isArray(type: Type) | export function isTuple(type: Type) | export function getTypeArgum…
+- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…
+- [semantic] lib/plugin/visitors/model-class.visitor.ts (17->0 errors): export class ModelClassVisitor extends AbstractFileVisitor
+- [semantic] lib/plugin/merge-options.ts (1->0 errors): export interface PluginOptions | export const mergePluginOptions = ( options: Record<string, any> =
 
 Existing SonarQube issues on this file (keep these clean, do not introduce new ones):
 - typescript:S7773 L206: Prefer `Number.isNaN` over `isNaN`.

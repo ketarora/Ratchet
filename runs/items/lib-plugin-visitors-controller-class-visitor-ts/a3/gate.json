@@ -1,7 +1,0 @@
-{
-  "outcome": "REJECT",
-  "reasons": [
-    "ratchet: lib/plugin/visitors/controller-class.visitor.ts stage errors did not decrease (2 -> 2)"
-  ],
-  "receiptId": "78141a2d01d1bb60"
-}

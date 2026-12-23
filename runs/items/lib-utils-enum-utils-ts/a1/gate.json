@@ -1,7 +1,7 @@
 {
-  "outcome": "REJECT",
+  "outcome": "FLAGGED",
   "reasons": [
-    "ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)"
+    "runtime-affecting: emitted JavaScript differs from the original"
   ],
-  "receiptId": "bd313047d9aa9ff1"
+  "receiptId": "77c5baf37a89cb83"
 }

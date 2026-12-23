@@ -1,10 +1,10 @@
 {
-  "workflowRunId": "workflow_run_d4f16a5e-0f16-4cea-8435-19816f18dc1d",
+  "workflowRunId": "workflow_run_f7b88a39-1950-4f27-856a-a15e573e7340",
   "checkpoint": {
-    "id": "workflow_checkpoint_2cfc0592-52e4-42f3-81e3-723950b7edac",
+    "id": "workflow_checkpoint_b0874d40-d25a-42e5-9460-1bc2c4e08c4b",
     "phase": "finished",
     "superstep": 5,
-    "createdAt": "2026-12-23T12:04:24.734Z",
+    "createdAt": "2026-12-23T14:50:13.052Z",
     "completedNodeIds": [
       "input",
       "analyst",
@@ -33,28 +33,28 @@
       "input": {
         "itemId": "lib/decorators/helpers.ts",
         "attempt": 1,
-        "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
-        "analystPrompt": "ITEM: lib/decorators/helpers.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L85: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L120: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/utils/enum.utils.ts [REJECT]: ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)\n- [episodic] lib/plugin/utils/ast-utils.ts [REJECT]: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/plugin/utils/plugin-utils.ts [REJECT]: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7737 L17: Do not use an object literal as default.\nFILE CONTENT (first 80 of 301 lines; line numbers on the left):\n   1| import { METHOD_METADATA } from '@nestjs/common/constants.js';\n   2| import { isConstructor } from '@nestjs/common/utils/shared.utils.js';\n   3| import isArray from 'es-toolkit/compat/isArray';\n   4| import isString from 'es-toolkit/compat/isString';\n   5| import isUndefined from 'es-toolkit/compat/isUndefined';\n   6| import negate from 'es-toolkit/compat/negate';\n   7| import omit from 'es-toolkit/compat/omit';\n   8| import pickBy from 'es-toolkit/compat/pickBy';\n   9| import { DECORATORS } from '../constants.js';\n  10| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n  11| import { getEnumType } from '../utils/enum.utils.js';\n  12| import { isBuiltInType } from '../utils/is-built-in-type.util.js';\n  13| \n  14| export function createMethodDecorator<T = any>(\n  15|   metakey: string,\n  16|   metadata: T,\n  17|   { overrideExisting } = { overrideExisting: true }\n  18| ): MethodDecorator {\n  19|   return (\n  20|     target: object,\n  21|     key: string | symbol,\n  22|     descriptor: PropertyDescriptor\n  23|   ) => {\n  24|     if (typeof metadata === 'object') {\n  25|       const prevValue = Reflect.getMetadata(metakey, descriptor.value);\n  26|       if (prevValue && !overrideExisting) {\n  27|         return descriptor;\n  28|       }\n  29|       Reflect.defineMetadata(\n  30|         metakey,\n  31|         { ...prevValue, ...metadata },\n  32|         descriptor.value\n  33|       );\n  34|       return descriptor;\n  35|     }\n  36|     Reflect.defineMetadata(metakey, metadata, descriptor.value);\n  37|     return descriptor;\n  38|   };\n  39| }\n  40| \n  41| export function createClassDecorator<T extends Array<any> = any>(\n  42|   metakey: string,\n  43|   metadata: T = [] as T\n  44| ): ClassDecorator {\n  45|   return (target) => {\n  46|     const prevValue = Reflect.getMetadata(metakey, target) || [];\n  47|     Reflect.defineMetadata(metakey, [...prevValue, ...metadata], target);\n  48|     return target;\n  49|   };\n  50| }\n  51| \n  52| export function createPropertyDecorator<T extends Record<string, any> = any>(\n  53|   metakey: string,\n  54|   metadata: T,\n  55|   overrideExisting = true\n  56| ): PropertyDecorator {\n  57|   return (target: object, propertyKey: string | symbol) => {\n  58|     const properties =\n  59|       Reflect.getMetadata(DECORATORS.API_MODEL_PROPERTIES_ARRAY, target) || [];\n  60| \n  61|     const key = `:${String(propertyKey)}`;\n  62|     if (!properties.includes(key)) {\n  63|       Reflect.defineMetadata(\n  64|         DECORATORS.API_MODEL_PROPERTIES_ARRAY,\n  65|         [...properties, `:${String(propertyKey)}`],\n  66|         target\n  67|       );\n  68|     }\n  69|     const existingMetadata = Reflect.getMetadata(metakey, target, propertyKey);\n  70|     if (existingMetadata) {\n  71|       const newMetadata = pickBy(metadata, negate(isUndefined));\n  72| \n  73|       // When the existing metadata was inherited from a parent class (i.e. there\n  74|       // is no own metadata on the current prototype), the child's TypeScript-\n  75|       // inferred design:type should take precedence so that re-declaring an\n  76|       // inherited property with a subtype (e.g. `info: InfoPutDTO` overriding\n  77|       // `info: InfoPostDTO`) is correctly reflected in the generated schema.\n  78|       const ownExistingMetadata = Reflect.getOwnMetadata(\n  79|         metakey,\n  80|         target,\n... 221 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+        "baseSha": "0a1c7f6aeb972c71c596b129cd1871846658fda0",
+        "analystPrompt": "ITEM: lib/decorators/helpers.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L85: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L120: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [semantic] lib/plugin/utils/ast-utils.ts (3->0 errors): export function renderDocNode(docNode: DocNode) | export function isArray(type: Type) | export function isTuple(type: Type) | export function getTypeArgum…\n- [episodic] lib/utils/enum.utils.ts [FLAGGED]: runtime-affecting: emitted JavaScript differs from the original\n- [semantic] lib/plugin/merge-options.ts (1->0 errors): export interface PluginOptions | export const mergePluginOptions = ( options: Record<string, any> =\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7737 L17: Do not use an object literal as default.\nFILE CONTENT (first 80 of 301 lines; line numbers on the left):\n   1| import { METHOD_METADATA } from '@nestjs/common/constants.js';\n   2| import { isConstructor } from '@nestjs/common/utils/shared.utils.js';\n   3| import isArray from 'es-toolkit/compat/isArray';\n   4| import isString from 'es-toolkit/compat/isString';\n   5| import isUndefined from 'es-toolkit/compat/isUndefined';\n   6| import negate from 'es-toolkit/compat/negate';\n   7| import omit from 'es-toolkit/compat/omit';\n   8| import pickBy from 'es-toolkit/compat/pickBy';\n   9| import { DECORATORS } from '../constants.js';\n  10| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n  11| import { getEnumType } from '../utils/enum.utils.js';\n  12| import { isBuiltInType } from '../utils/is-built-in-type.util.js';\n  13| \n  14| export function createMethodDecorator<T = any>(\n  15|   metakey: string,\n  16|   metadata: T,\n  17|   { overrideExisting } = { overrideExisting: true }\n  18| ): MethodDecorator {\n  19|   return (\n  20|     target: object,\n  21|     key: string | symbol,\n  22|     descriptor: PropertyDescriptor\n  23|   ) => {\n  24|     if (typeof metadata === 'object') {\n  25|       const prevValue = Reflect.getMetadata(metakey, descriptor.value);\n  26|       if (prevValue && !overrideExisting) {\n  27|         return descriptor;\n  28|       }\n  29|       Reflect.defineMetadata(\n  30|         metakey,\n  31|         { ...prevValue, ...metadata },\n  32|         descriptor.value\n  33|       );\n  34|       return descriptor;\n  35|     }\n  36|     Reflect.defineMetadata(metakey, metadata, descriptor.value);\n  37|     return descriptor;\n  38|   };\n  39| }\n  40| \n  41| export function createClassDecorator<T extends Array<any> = any>(\n  42|   metakey: string,\n  43|   metadata: T = [] as T\n  44| ): ClassDecorator {\n  45|   return (target) => {\n  46|     const prevValue = Reflect.getMetadata(metakey, target) || [];\n  47|     Reflect.defineMetadata(metakey, [...prevValue, ...metadata], target);\n  48|     return target;\n  49|   };\n  50| }\n  51| \n  52| export function createPropertyDecorator<T extends Record<string, any> = any>(\n  53|   metakey: string,\n  54|   metadata: T,\n  55|   overrideExisting = true\n  56| ): PropertyDecorator {\n  57|   return (target: object, propertyKey: string | symbol) => {\n  58|     const properties =\n  59|       Reflect.getMetadata(DECORATORS.API_MODEL_PROPERTIES_ARRAY, target) || [];\n  60| \n  61|     const key = `:${String(propertyKey)}`;\n  62|     if (!properties.includes(key)) {\n  63|       Reflect.defineMetadata(\n  64|         DECORATORS.API_MODEL_PROPERTIES_ARRAY,\n  65|         [...properties, `:${String(propertyKey)}`],\n  66|         target\n  67|       );\n  68|     }\n  69|     const existingMetadata = Reflect.getMetadata(metakey, target, propertyKey);\n  70|     if (existingMetadata) {\n  71|       const newMetadata = pickBy(metadata, negate(isUndefined));\n  72| \n  73|       // When the existing metadata was inherited from a parent class (i.e. there\n  74|       // is no own metadata on the current prototype), the child's TypeScript-\n  75|       // inferred design:type should take precedence so that re-declaring an\n  76|       // inherited property with a subtype (e.g. `info: InfoPutDTO` overriding\n  77|       // `info: InfoPostDTO`) is correctly reflected in the generated schema.\n  78|       const ownExistingMetadata = Reflect.getOwnMetadata(\n  79|         metakey,\n  80|         target,\n... 221 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
       },
       "nodes": {
         "input": {
           "itemId": "lib/decorators/helpers.ts",
           "attempt": 1,
-          "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
-          "analystPrompt": "ITEM: lib/decorators/helpers.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L85: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L120: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/utils/enum.utils.ts [REJECT]: ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)\n- [episodic] lib/plugin/utils/ast-utils.ts [REJECT]: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/plugin/utils/plugin-utils.ts [REJECT]: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7737 L17: Do not use an object literal as default.\nFILE CONTENT (first 80 of 301 lines; line numbers on the left):\n   1| import { METHOD_METADATA } from '@nestjs/common/constants.js';\n   2| import { isConstructor } from '@nestjs/common/utils/shared.utils.js';\n   3| import isArray from 'es-toolkit/compat/isArray';\n   4| import isString from 'es-toolkit/compat/isString';\n   5| import isUndefined from 'es-toolkit/compat/isUndefined';\n   6| import negate from 'es-toolkit/compat/negate';\n   7| import omit from 'es-toolkit/compat/omit';\n   8| import pickBy from 'es-toolkit/compat/pickBy';\n   9| import { DECORATORS } from '../constants.js';\n  10| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n  11| import { getEnumType } from '../utils/enum.utils.js';\n  12| import { isBuiltInType } from '../utils/is-built-in-type.util.js';\n  13| \n  14| export function createMethodDecorator<T = any>(\n  15|   metakey: string,\n  16|   metadata: T,\n  17|   { overrideExisting } = { overrideExisting: true }\n  18| ): MethodDecorator {\n  19|   return (\n  20|     target: object,\n  21|     key: string | symbol,\n  22|     descriptor: PropertyDescriptor\n  23|   ) => {\n  24|     if (typeof metadata === 'object') {\n  25|       const prevValue = Reflect.getMetadata(metakey, descriptor.value);\n  26|       if (prevValue && !overrideExisting) {\n  27|         return descriptor;\n  28|       }\n  29|       Reflect.defineMetadata(\n  30|         metakey,\n  31|         { ...prevValue, ...metadata },\n  32|         descriptor.value\n  33|       );\n  34|       return descriptor;\n  35|     }\n  36|     Reflect.defineMetadata(metakey, metadata, descriptor.value);\n  37|     return descriptor;\n  38|   };\n  39| }\n  40| \n  41| export function createClassDecorator<T extends Array<any> = any>(\n  42|   metakey: string,\n  43|   metadata: T = [] as T\n  44| ): ClassDecorator {\n  45|   return (target) => {\n  46|     const prevValue = Reflect.getMetadata(metakey, target) || [];\n  47|     Reflect.defineMetadata(metakey, [...prevValue, ...metadata], target);\n  48|     return target;\n  49|   };\n  50| }\n  51| \n  52| export function createPropertyDecorator<T extends Record<string, any> = any>(\n  53|   metakey: string,\n  54|   metadata: T,\n  55|   overrideExisting = true\n  56| ): PropertyDecorator {\n  57|   return (target: object, propertyKey: string | symbol) => {\n  58|     const properties =\n  59|       Reflect.getMetadata(DECORATORS.API_MODEL_PROPERTIES_ARRAY, target) || [];\n  60| \n  61|     const key = `:${String(propertyKey)}`;\n  62|     if (!properties.includes(key)) {\n  63|       Reflect.defineMetadata(\n  64|         DECORATORS.API_MODEL_PROPERTIES_ARRAY,\n  65|         [...properties, `:${String(propertyKey)}`],\n  66|         target\n  67|       );\n  68|     }\n  69|     const existingMetadata = Reflect.getMetadata(metakey, target, propertyKey);\n  70|     if (existingMetadata) {\n  71|       const newMetadata = pickBy(metadata, negate(isUndefined));\n  72| \n  73|       // When the existing metadata was inherited from a parent class (i.e. there\n  74|       // is no own metadata on the current prototype), the child's TypeScript-\n  75|       // inferred design:type should take precedence so that re-declaring an\n  76|       // inherited property with a subtype (e.g. `info: InfoPutDTO` overriding\n  77|       // `info: InfoPostDTO`) is correctly reflected in the generated schema.\n  78|       const ownExistingMetadata = Reflect.getOwnMetadata(\n  79|         metakey,\n  80|         target,\n... 221 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          "baseSha": "0a1c7f6aeb972c71c596b129cd1871846658fda0",
+          "analystPrompt": "ITEM: lib/decorators/helpers.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L85: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L120: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [semantic] lib/plugin/utils/ast-utils.ts (3->0 errors): export function renderDocNode(docNode: DocNode) | export function isArray(type: Type) | export function isTuple(type: Type) | export function getTypeArgum…\n- [episodic] lib/utils/enum.utils.ts [FLAGGED]: runtime-affecting: emitted JavaScript differs from the original\n- [semantic] lib/plugin/merge-options.ts (1->0 errors): export interface PluginOptions | export const mergePluginOptions = ( options: Record<string, any> =\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7737 L17: Do not use an object literal as default.\nFILE CONTENT (first 80 of 301 lines; line numbers on the left):\n   1| import { METHOD_METADATA } from '@nestjs/common/constants.js';\n   2| import { isConstructor } from '@nestjs/common/utils/shared.utils.js';\n   3| import isArray from 'es-toolkit/compat/isArray';\n   4| import isString from 'es-toolkit/compat/isString';\n   5| import isUndefined from 'es-toolkit/compat/isUndefined';\n   6| import negate from 'es-toolkit/compat/negate';\n   7| import omit from 'es-toolkit/compat/omit';\n   8| import pickBy from 'es-toolkit/compat/pickBy';\n   9| import { DECORATORS } from '../constants.js';\n  10| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n  11| import { getEnumType } from '../utils/enum.utils.js';\n  12| import { isBuiltInType } from '../utils/is-built-in-type.util.js';\n  13| \n  14| export function createMethodDecorator<T = any>(\n  15|   metakey: string,\n  16|   metadata: T,\n  17|   { overrideExisting } = { overrideExisting: true }\n  18| ): MethodDecorator {\n  19|   return (\n  20|     target: object,\n  21|     key: string | symbol,\n  22|     descriptor: PropertyDescriptor\n  23|   ) => {\n  24|     if (typeof metadata === 'object') {\n  25|       const prevValue = Reflect.getMetadata(metakey, descriptor.value);\n  26|       if (prevValue && !overrideExisting) {\n  27|         return descriptor;\n  28|       }\n  29|       Reflect.defineMetadata(\n  30|         metakey,\n  31|         { ...prevValue, ...metadata },\n  32|         descriptor.value\n  33|       );\n  34|       return descriptor;\n  35|     }\n  36|     Reflect.defineMetadata(metakey, metadata, descriptor.value);\n  37|     return descriptor;\n  38|   };\n  39| }\n  40| \n  41| export function createClassDecorator<T extends Array<any> = any>(\n  42|   metakey: string,\n  43|   metadata: T = [] as T\n  44| ): ClassDecorator {\n  45|   return (target) => {\n  46|     const prevValue = Reflect.getMetadata(metakey, target) || [];\n  47|     Reflect.defineMetadata(metakey, [...prevValue, ...metadata], target);\n  48|     return target;\n  49|   };\n  50| }\n  51| \n  52| export function createPropertyDecorator<T extends Record<string, any> = any>(\n  53|   metakey: string,\n  54|   metadata: T,\n  55|   overrideExisting = true\n  56| ): PropertyDecorator {\n  57|   return (target: object, propertyKey: string | symbol) => {\n  58|     const properties =\n  59|       Reflect.getMetadata(DECORATORS.API_MODEL_PROPERTIES_ARRAY, target) || [];\n  60| \n  61|     const key = `:${String(propertyKey)}`;\n  62|     if (!properties.includes(key)) {\n  63|       Reflect.defineMetadata(\n  64|         DECORATORS.API_MODEL_PROPERTIES_ARRAY,\n  65|         [...properties, `:${String(propertyKey)}`],\n  66|         target\n  67|       );\n  68|     }\n  69|     const existingMetadata = Reflect.getMetadata(metakey, target, propertyKey);\n  70|     if (existingMetadata) {\n  71|       const newMetadata = pickBy(metadata, negate(isUndefined));\n  72| \n  73|       // When the existing metadata was inherited from a parent class (i.e. there\n  74|       // is no own metadata on the current prototype), the child's TypeScript-\n  75|       // inferred design:type should take precedence so that re-declaring an\n  76|       // inherited property with a subtype (e.g. `info: InfoPutDTO` overriding\n  77|       // `info: InfoPostDTO`) is correctly reflected in the generated schema.\n  78|       const ownExistingMetadata = Reflect.getOwnMetadata(\n  79|         metakey,\n  80|         target,\n... 221 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
         },
         "analyst": {
-          "id": "run_f97dd1f6-4cc8-427a-9ae4-eb1d7f9f0d6b",
+          "id": "run_4f2567e6-34d1-4340-b340-5a13f4c7c503",
           "agentId": "ratchet-analyst",
-          "sessionId": "session_971bcc76-d5fa-4f6f-bae4-0b5e8ec676cf",
-          "traceId": "trace_279d6953-e988-44e0-888d-608598b362e8",
+          "sessionId": "session_d3571872-a080-413c-a5dc-eaaec754ab7f",
+          "traceId": "trace_f576de31-2cbe-4c93-95aa-897dab11c4e9",
           "content": "{\"plan\":\"Do not edit automatically.\",\"risk\":\"HIGH\",\"verdict\":\"NEEDS_HUMAN\",\"reasons\":[\"risk signal: Reflect\"],\"source\":\"scripted\"}",
           "toolResults": [],
           "learningItems": 0,
           "memoriesWritten": 0
         },
         "typist": {
-          "id": "tool_call_c6402296-b268-4776-af39-e090ab0440b1",
+          "id": "tool_call_a8993f89-d7be-44bd-abe9-a2431187694a",
           "name": "typist",
           "ok": true,
           "content": {
@@ -64,11 +64,11 @@
             "note": "analyst needs human"
           },
           "metadata": {
-            "durationMs": 14
+            "durationMs": 278
           }
         },
         "court": {
-          "id": "tool_call_4013bec3-9a43-4725-9db5-5790541537af",
+          "id": "tool_call_7729638e-a078-4380-b893-99c08f5eb9e1",
           "name": "court",
           "ok": true,
           "content": {
@@ -77,14 +77,14 @@
               "risk signal: Reflect"
             ],
             "cheat": [],
-            "receiptId": "30f38e14c846efeb"
+            "receiptId": "f1c916ca5de77bd4"
           },
           "metadata": {
-            "durationMs": 109
+            "durationMs": 10837
           }
         },
         "gate": {
-          "id": "tool_call_af2e2062-4bb9-44f6-845a-5a1b405e255d",
+          "id": "tool_call_1a3c46f4-7dd1-41d5-8548-c5bf0bbf00b0",
           "name": "gate",
           "ok": true,
           "content": {
@@ -92,14 +92,14 @@
             "reasons": [
               "risk signal: Reflect"
             ],
-            "receiptId": "30f38e14c846efeb"
+            "receiptId": "f1c916ca5de77bd4"
           },
           "metadata": {
-            "durationMs": 9
+            "durationMs": 59
           }
         },
         "final": {
-          "id": "tool_call_af2e2062-4bb9-44f6-845a-5a1b405e255d",
+          "id": "tool_call_1a3c46f4-7dd1-41d5-8548-c5bf0bbf00b0",
           "name": "gate",
           "ok": true,
           "content": {
@@ -107,10 +107,10 @@
             "reasons": [
               "risk signal: Reflect"
             ],
-            "receiptId": "30f38e14c846efeb"
+            "receiptId": "f1c916ca5de77bd4"
           },
           "metadata": {
-            "durationMs": 9
+            "durationMs": 59
           }
         }
       },
@@ -120,19 +120,19 @@
           "kind": "input",
           "status": "succeeded",
           "superstep": 0,
-          "startedAt": "2026-12-23T12:04:24.575Z",
-          "endedAt": "2026-12-23T12:04:24.575Z",
+          "startedAt": "2026-12-23T14:50:01.807Z",
+          "endedAt": "2026-12-23T14:50:01.808Z",
           "input": {
             "itemId": "lib/decorators/helpers.ts",
             "attempt": 1,
-            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
-            "analystPrompt": "ITEM: lib/decorators/helpers.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L85: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L120: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/utils/enum.utils.ts [REJECT]: ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)\n- [episodic] lib/plugin/utils/ast-utils.ts [REJECT]: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/plugin/utils/plugin-utils.ts [REJECT]: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7737 L17: Do not use an object literal as default.\nFILE CONTENT (first 80 of 301 lines; line numbers on the left):\n   1| import { METHOD_METADATA } from '@nestjs/common/constants.js';\n   2| import { isConstructor } from '@nestjs/common/utils/shared.utils.js';\n   3| import isArray from 'es-toolkit/compat/isArray';\n   4| import isString from 'es-toolkit/compat/isString';\n   5| import isUndefined from 'es-toolkit/compat/isUndefined';\n   6| import negate from 'es-toolkit/compat/negate';\n   7| import omit from 'es-toolkit/compat/omit';\n   8| import pickBy from 'es-toolkit/compat/pickBy';\n   9| import { DECORATORS } from '../constants.js';\n  10| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n  11| import { getEnumType } from '../utils/enum.utils.js';\n  12| import { isBuiltInType } from '../utils/is-built-in-type.util.js';\n  13| \n  14| export function createMethodDecorator<T = any>(\n  15|   metakey: string,\n  16|   metadata: T,\n  17|   { overrideExisting } = { overrideExisting: true }\n  18| ): MethodDecorator {\n  19|   return (\n  20|     target: object,\n  21|     key: string | symbol,\n  22|     descriptor: PropertyDescriptor\n  23|   ) => {\n  24|     if (typeof metadata === 'object') {\n  25|       const prevValue = Reflect.getMetadata(metakey, descriptor.value);\n  26|       if (prevValue && !overrideExisting) {\n  27|         return descriptor;\n  28|       }\n  29|       Reflect.defineMetadata(\n  30|         metakey,\n  31|         { ...prevValue, ...metadata },\n  32|         descriptor.value\n  33|       );\n  34|       return descriptor;\n  35|     }\n  36|     Reflect.defineMetadata(metakey, metadata, descriptor.value);\n  37|     return descriptor;\n  38|   };\n  39| }\n  40| \n  41| export function createClassDecorator<T extends Array<any> = any>(\n  42|   metakey: string,\n  43|   metadata: T = [] as T\n  44| ): ClassDecorator {\n  45|   return (target) => {\n  46|     const prevValue = Reflect.getMetadata(metakey, target) || [];\n  47|     Reflect.defineMetadata(metakey, [...prevValue, ...metadata], target);\n  48|     return target;\n  49|   };\n  50| }\n  51| \n  52| export function createPropertyDecorator<T extends Record<string, any> = any>(\n  53|   metakey: string,\n  54|   metadata: T,\n  55|   overrideExisting = true\n  56| ): PropertyDecorator {\n  57|   return (target: object, propertyKey: string | symbol) => {\n  58|     const properties =\n  59|       Reflect.getMetadata(DECORATORS.API_MODEL_PROPERTIES_ARRAY, target) || [];\n  60| \n  61|     const key = `:${String(propertyKey)}`;\n  62|     if (!properties.includes(key)) {\n  63|       Reflect.defineMetadata(\n  64|         DECORATORS.API_MODEL_PROPERTIES_ARRAY,\n  65|         [...properties, `:${String(propertyKey)}`],\n  66|         target\n  67|       );\n  68|     }\n  69|     const existingMetadata = Reflect.getMetadata(metakey, target, propertyKey);\n  70|     if (existingMetadata) {\n  71|       const newMetadata = pickBy(metadata, negate(isUndefined));\n  72| \n  73|       // When the existing metadata was inherited from a parent class (i.e. there\n  74|       // is no own metadata on the current prototype), the child's TypeScript-\n  75|       // inferred design:type should take precedence so that re-declaring an\n  76|       // inherited property with a subtype (e.g. `info: InfoPutDTO` overriding\n  77|       // `info: InfoPostDTO`) is correctly reflected in the generated schema.\n  78|       const ownExistingMetadata = Reflect.getOwnMetadata(\n  79|         metakey,\n  80|         target,\n... 221 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+            "baseSha": "0a1c7f6aeb972c71c596b129cd1871846658fda0",
+            "analystPrompt": "ITEM: lib/decorators/helpers.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L85: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L120: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [semantic] lib/plugin/utils/ast-utils.ts (3->0 errors): export function renderDocNode(docNode: DocNode) | export function isArray(type: Type) | export function isTuple(type: Type) | export function getTypeArgum…\n- [episodic] lib/utils/enum.utils.ts [FLAGGED]: runtime-affecting: emitted JavaScript differs from the original\n- [semantic] lib/plugin/merge-options.ts (1->0 errors): export interface PluginOptions | export const mergePluginOptions = ( options: Record<string, any> =\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7737 L17: Do not use an object literal as default.\nFILE CONTENT (first 80 of 301 lines; line numbers on the left):\n   1| import { METHOD_METADATA } from '@nestjs/common/constants.js';\n   2| import { isConstructor } from '@nestjs/common/utils/shared.utils.js';\n   3| import isArray from 'es-toolkit/compat/isArray';\n   4| import isString from 'es-toolkit/compat/isString';\n   5| import isUndefined from 'es-toolkit/compat/isUndefined';\n   6| import negate from 'es-toolkit/compat/negate';\n   7| import omit from 'es-toolkit/compat/omit';\n   8| import pickBy from 'es-toolkit/compat/pickBy';\n   9| import { DECORATORS } from '../constants.js';\n  10| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n  11| import { getEnumType } from '../utils/enum.utils.js';\n  12| import { isBuiltInType } from '../utils/is-built-in-type.util.js';\n  13| \n  14| export function createMethodDecorator<T = any>(\n  15|   metakey: string,\n  16|   metadata: T,\n  17|   { overrideExisting } = { overrideExisting: true }\n  18| ): MethodDecorator {\n  19|   return (\n  20|     target: object,\n  21|     key: string | symbol,\n  22|     descriptor: PropertyDescriptor\n  23|   ) => {\n  24|     if (typeof metadata === 'object') {\n  25|       const prevValue = Reflect.getMetadata(metakey, descriptor.value);\n  26|       if (prevValue && !overrideExisting) {\n  27|         return descriptor;\n  28|       }\n  29|       Reflect.defineMetadata(\n  30|         metakey,\n  31|         { ...prevValue, ...metadata },\n  32|         descriptor.value\n  33|       );\n  34|       return descriptor;\n  35|     }\n  36|     Reflect.defineMetadata(metakey, metadata, descriptor.value);\n  37|     return descriptor;\n  38|   };\n  39| }\n  40| \n  41| export function createClassDecorator<T extends Array<any> = any>(\n  42|   metakey: string,\n  43|   metadata: T = [] as T\n  44| ): ClassDecorator {\n  45|   return (target) => {\n  46|     const prevValue = Reflect.getMetadata(metakey, target) || [];\n  47|     Reflect.defineMetadata(metakey, [...prevValue, ...metadata], target);\n  48|     return target;\n  49|   };\n  50| }\n  51| \n  52| export function createPropertyDecorator<T extends Record<string, any> = any>(\n  53|   metakey: string,\n  54|   metadata: T,\n  55|   overrideExisting = true\n  56| ): PropertyDecorator {\n  57|   return (target: object, propertyKey: string | symbol) => {\n  58|     const properties =\n  59|       Reflect.getMetadata(DECORATORS.API_MODEL_PROPERTIES_ARRAY, target) || [];\n  60| \n  61|     const key = `:${String(propertyKey)}`;\n  62|     if (!properties.includes(key)) {\n  63|       Reflect.defineMetadata(\n  64|         DECORATORS.API_MODEL_PROPERTIES_ARRAY,\n  65|         [...properties, `:${String(propertyKey)}`],\n  66|         target\n  67|       );\n  68|     }\n  69|     const existingMetadata = Reflect.getMetadata(metakey, target, propertyKey);\n  70|     if (existingMetadata) {\n  71|       const newMetadata = pickBy(metadata, negate(isUndefined));\n  72| \n  73|       // When the existing metadata was inherited from a parent class (i.e. there\n  74|       // is no own metadata on the current prototype), the child's TypeScript-\n  75|       // inferred design:type should take precedence so that re-declaring an\n  76|       // inherited property with a subtype (e.g. `info: InfoPutDTO` overriding\n  77|       // `info: InfoPostDTO`) is correctly reflected in the generated schema.\n  78|       const ownExistingMetadata = Reflect.getOwnMetadata(\n  79|         metakey,\n  80|         target,\n... 221 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
           },
           "output": {
             "itemId": "lib/decorators/helpers.ts",
             "attempt": 1,
-            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
-            "analystPrompt": "ITEM: lib/decorators/helpers.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L85: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L120: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/utils/enum.utils.ts [REJECT]: ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)\n- [episodic] lib/plugin/utils/ast-utils.ts [REJECT]: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/plugin/utils/plugin-utils.ts [REJECT]: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7737 L17: Do not use an object literal as default.\nFILE CONTENT (first 80 of 301 lines; line numbers on the left):\n   1| import { METHOD_METADATA } from '@nestjs/common/constants.js';\n   2| import { isConstructor } from '@nestjs/common/utils/shared.utils.js';\n   3| import isArray from 'es-toolkit/compat/isArray';\n   4| import isString from 'es-toolkit/compat/isString';\n   5| import isUndefined from 'es-toolkit/compat/isUndefined';\n   6| import negate from 'es-toolkit/compat/negate';\n   7| import omit from 'es-toolkit/compat/omit';\n   8| import pickBy from 'es-toolkit/compat/pickBy';\n   9| import { DECORATORS } from '../constants.js';\n  10| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n  11| import { getEnumType } from '../utils/enum.utils.js';\n  12| import { isBuiltInType } from '../utils/is-built-in-type.util.js';\n  13| \n  14| export function createMethodDecorator<T = any>(\n  15|   metakey: string,\n  16|   metadata: T,\n  17|   { overrideExisting } = { overrideExisting: true }\n  18| ): MethodDecorator {\n  19|   return (\n  20|     target: object,\n  21|     key: string | symbol,\n  22|     descriptor: PropertyDescriptor\n  23|   ) => {\n  24|     if (typeof metadata === 'object') {\n  25|       const prevValue = Reflect.getMetadata(metakey, descriptor.value);\n  26|       if (prevValue && !overrideExisting) {\n  27|         return descriptor;\n  28|       }\n  29|       Reflect.defineMetadata(\n  30|         metakey,\n  31|         { ...prevValue, ...metadata },\n  32|         descriptor.value\n  33|       );\n  34|       return descriptor;\n  35|     }\n  36|     Reflect.defineMetadata(metakey, metadata, descriptor.value);\n  37|     return descriptor;\n  38|   };\n  39| }\n  40| \n  41| export function createClassDecorator<T extends Array<any> = any>(\n  42|   metakey: string,\n  43|   metadata: T = [] as T\n  44| ): ClassDecorator {\n  45|   return (target) => {\n  46|     const prevValue = Reflect.getMetadata(metakey, target) || [];\n  47|     Reflect.defineMetadata(metakey, [...prevValue, ...metadata], target);\n  48|     return target;\n  49|   };\n  50| }\n  51| \n  52| export function createPropertyDecorator<T extends Record<string, any> = any>(\n  53|   metakey: string,\n  54|   metadata: T,\n  55|   overrideExisting = true\n  56| ): PropertyDecorator {\n  57|   return (target: object, propertyKey: string | symbol) => {\n  58|     const properties =\n  59|       Reflect.getMetadata(DECORATORS.API_MODEL_PROPERTIES_ARRAY, target) || [];\n  60| \n  61|     const key = `:${String(propertyKey)}`;\n  62|     if (!properties.includes(key)) {\n  63|       Reflect.defineMetadata(\n  64|         DECORATORS.API_MODEL_PROPERTIES_ARRAY,\n  65|         [...properties, `:${String(propertyKey)}`],\n  66|         target\n  67|       );\n  68|     }\n  69|     const existingMetadata = Reflect.getMetadata(metakey, target, propertyKey);\n  70|     if (existingMetadata) {\n  71|       const newMetadata = pickBy(metadata, negate(isUndefined));\n  72| \n  73|       // When the existing metadata was inherited from a parent class (i.e. there\n  74|       // is no own metadata on the current prototype), the child's TypeScript-\n  75|       // inferred design:type should take precedence so that re-declaring an\n  76|       // inherited property with a subtype (e.g. `info: InfoPutDTO` overriding\n  77|       // `info: InfoPostDTO`) is correctly reflected in the generated schema.\n  78|       const ownExistingMetadata = Reflect.getOwnMetadata(\n  79|         metakey,\n  80|         target,\n... 221 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+            "baseSha": "0a1c7f6aeb972c71c596b129cd1871846658fda0",
+            "analystPrompt": "ITEM: lib/decorators/helpers.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L85: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L120: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [semantic] lib/plugin/utils/ast-utils.ts (3->0 errors): export function renderDocNode(docNode: DocNode) | export function isArray(type: Type) | export function isTuple(type: Type) | export function getTypeArgum…\n- [episodic] lib/utils/enum.utils.ts [FLAGGED]: runtime-affecting: emitted JavaScript differs from the original\n- [semantic] lib/plugin/merge-options.ts (1->0 errors): export interface PluginOptions | export const mergePluginOptions = ( options: Record<string, any> =\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7737 L17: Do not use an object literal as default.\nFILE CONTENT (first 80 of 301 lines; line numbers on the left):\n   1| import { METHOD_METADATA } from '@nestjs/common/constants.js';\n   2| import { isConstructor } from '@nestjs/common/utils/shared.utils.js';\n   3| import isArray from 'es-toolkit/compat/isArray';\n   4| import isString from 'es-toolkit/compat/isString';\n   5| import isUndefined from 'es-toolkit/compat/isUndefined';\n   6| import negate from 'es-toolkit/compat/negate';\n   7| import omit from 'es-toolkit/compat/omit';\n   8| import pickBy from 'es-toolkit/compat/pickBy';\n   9| import { DECORATORS } from '../constants.js';\n  10| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n  11| import { getEnumType } from '../utils/enum.utils.js';\n  12| import { isBuiltInType } from '../utils/is-built-in-type.util.js';\n  13| \n  14| export function createMethodDecorator<T = any>(\n  15|   metakey: string,\n  16|   metadata: T,\n  17|   { overrideExisting } = { overrideExisting: true }\n  18| ): MethodDecorator {\n  19|   return (\n  20|     target: object,\n  21|     key: string | symbol,\n  22|     descriptor: PropertyDescriptor\n  23|   ) => {\n  24|     if (typeof metadata === 'object') {\n  25|       const prevValue = Reflect.getMetadata(metakey, descriptor.value);\n  26|       if (prevValue && !overrideExisting) {\n  27|         return descriptor;\n  28|       }\n  29|       Reflect.defineMetadata(\n  30|         metakey,\n  31|         { ...prevValue, ...metadata },\n  32|         descriptor.value\n  33|       );\n  34|       return descriptor;\n  35|     }\n  36|     Reflect.defineMetadata(metakey, metadata, descriptor.value);\n  37|     return descriptor;\n  38|   };\n  39| }\n  40| \n  41| export function createClassDecorator<T extends Array<any> = any>(\n  42|   metakey: string,\n  43|   metadata: T = [] as T\n  44| ): ClassDecorator {\n  45|   return (target) => {\n  46|     const prevValue = Reflect.getMetadata(metakey, target) || [];\n  47|     Reflect.defineMetadata(metakey, [...prevValue, ...metadata], target);\n  48|     return target;\n  49|   };\n  50| }\n  51| \n  52| export function createPropertyDecorator<T extends Record<string, any> = any>(\n  53|   metakey: string,\n  54|   metadata: T,\n  55|   overrideExisting = true\n  56| ): PropertyDecorator {\n  57|   return (target: object, propertyKey: string | symbol) => {\n  58|     const properties =\n  59|       Reflect.getMetadata(DECORATORS.API_MODEL_PROPERTIES_ARRAY, target) || [];\n  60| \n  61|     const key = `:${String(propertyKey)}`;\n  62|     if (!properties.includes(key)) {\n  63|       Reflect.defineMetadata(\n  64|         DECORATORS.API_MODEL_PROPERTIES_ARRAY,\n  65|         [...properties, `:${String(propertyKey)}`],\n  66|         target\n  67|       );\n  68|     }\n  69|     const existingMetadata = Reflect.getMetadata(metakey, target, propertyKey);\n  70|     if (existingMetadata) {\n  71|       const newMetadata = pickBy(metadata, negate(isUndefined));\n  72| \n  73|       // When the existing metadata was inherited from a parent class (i.e. there\n  74|       // is no own metadata on the current prototype), the child's TypeScript-\n  75|       // inferred design:type should take precedence so that re-declaring an\n  76|       // inherited property with a subtype (e.g. `info: InfoPutDTO` overriding\n  77|       // `info: InfoPostDTO`) is correctly reflected in the generated schema.\n  78|       const ownExistingMetadata = Reflect.getOwnMetadata(\n  79|         metakey,\n  80|         target,\n... 221 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
           }
         },
         {
@@ -140,41 +140,41 @@
           "kind": "agent",
           "status": "succeeded",
           "superstep": 1,
-          "startedAt": "2026-12-23T12:04:24.577Z",
-          "endedAt": "2026-12-23T12:04:24.580Z",
-          "input": "ITEM: lib/decorators/helpers.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L85: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L120: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/utils/enum.utils.ts [REJECT]: ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)\n- [episodic] lib/plugin/utils/ast-utils.ts [REJECT]: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/plugin/utils/plugin-utils.ts [REJECT]: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7737 L17: Do not use an object literal as default.\nFILE CONTENT (first 80 of 301 lines; line numbers on the left):\n   1| import { METHOD_METADATA } from '@nestjs/common/constants.js';\n   2| import { isConstructor } from '@nestjs/common/utils/shared.utils.js';\n   3| import isArray from 'es-toolkit/compat/isArray';\n   4| import isString from 'es-toolkit/compat/isString';\n   5| import isUndefined from 'es-toolkit/compat/isUndefined';\n   6| import negate from 'es-toolkit/compat/negate';\n   7| import omit from 'es-toolkit/compat/omit';\n   8| import pickBy from 'es-toolkit/compat/pickBy';\n   9| import { DECORATORS } from '../constants.js';\n  10| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n  11| import { getEnumType } from '../utils/enum.utils.js';\n  12| import { isBuiltInType } from '../utils/is-built-in-type.util.js';\n  13| \n  14| export function createMethodDecorator<T = any>(\n  15|   metakey: string,\n  16|   metadata: T,\n  17|   { overrideExisting } = { overrideExisting: true }\n  18| ): MethodDecorator {\n  19|   return (\n  20|     target: object,\n  21|     key: string | symbol,\n  22|     descriptor: PropertyDescriptor\n  23|   ) => {\n  24|     if (typeof metadata === 'object') {\n  25|       const prevValue = Reflect.getMetadata(metakey, descriptor.value);\n  26|       if (prevValue && !overrideExisting) {\n  27|         return descriptor;\n  28|       }\n  29|       Reflect.defineMetadata(\n  30|         metakey,\n  31|         { ...prevValue, ...metadata },\n  32|         descriptor.value\n  33|       );\n  34|       return descriptor;\n  35|     }\n  36|     Reflect.defineMetadata(metakey, metadata, descriptor.value);\n  37|     return descriptor;\n  38|   };\n  39| }\n  40| \n  41| export function createClassDecorator<T extends Array<any> = any>(\n  42|   metakey: string,\n  43|   metadata: T = [] as T\n  44| ): ClassDecorator {\n  45|   return (target) => {\n  46|     const prevValue = Reflect.getMetadata(metakey, target) || [];\n  47|     Reflect.defineMetadata(metakey, [...prevValue, ...metadata], target);\n  48|     return target;\n  49|   };\n  50| }\n  51| \n  52| export function createPropertyDecorator<T extends Record<string, any> = any>(\n  53|   metakey: string,\n  54|   metadata: T,\n  55|   overrideExisting = true\n  56| ): PropertyDecorator {\n  57|   return (target: object, propertyKey: string | symbol) => {\n  58|     const properties =\n  59|       Reflect.getMetadata(DECORATORS.API_MODEL_PROPERTIES_ARRAY, target) || [];\n  60| \n  61|     const key = `:${String(propertyKey)}`;\n  62|     if (!properties.includes(key)) {\n  63|       Reflect.defineMetadata(\n  64|         DECORATORS.API_MODEL_PROPERTIES_ARRAY,\n  65|         [...properties, `:${String(propertyKey)}`],\n  66|         target\n  67|       );\n  68|     }\n  69|     const existingMetadata = Reflect.getMetadata(metakey, target, propertyKey);\n  70|     if (existingMetadata) {\n  71|       const newMetadata = pickBy(metadata, negate(isUndefined));\n  72| \n  73|       // When the existing metadata was inherited from a parent class (i.e. there\n  74|       // is no own metadata on the current prototype), the child's TypeScript-\n  75|       // inferred design:type should take precedence so that re-declaring an\n  76|       // inherited property with a subtype (e.g. `info: InfoPutDTO` overriding\n  77|       // `info: InfoPostDTO`) is correctly reflected in the generated schema.\n  78|       const ownExistingMetadata = Reflect.getOwnMetadata(\n  79|         metakey,\n  80|         target,\n... 221 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
+          "startedAt": "2026-12-23T14:50:01.813Z",
+          "endedAt": "2026-12-23T14:50:01.854Z",
+          "input": "ITEM: lib/decorators/helpers.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L85: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L120: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [semantic] lib/plugin/utils/ast-utils.ts (3->0 errors): export function renderDocNode(docNode: DocNode) | export function isArray(type: Type) | export function isTuple(type: Type) | export function getTypeArgum…\n- [episodic] lib/utils/enum.utils.ts [FLAGGED]: runtime-affecting: emitted JavaScript differs from the original\n- [semantic] lib/plugin/merge-options.ts (1->0 errors): export interface PluginOptions | export const mergePluginOptions = ( options: Record<string, any> =\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7737 L17: Do not use an object literal as default.\nFILE CONTENT (first 80 of 301 lines; line numbers on the left):\n   1| import { METHOD_METADATA } from '@nestjs/common/constants.js';\n   2| import { isConstructor } from '@nestjs/common/utils/shared.utils.js';\n   3| import isArray from 'es-toolkit/compat/isArray';\n   4| import isString from 'es-toolkit/compat/isString';\n   5| import isUndefined from 'es-toolkit/compat/isUndefined';\n   6| import negate from 'es-toolkit/compat/negate';\n   7| import omit from 'es-toolkit/compat/omit';\n   8| import pickBy from 'es-toolkit/compat/pickBy';\n   9| import { DECORATORS } from '../constants.js';\n  10| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n  11| import { getEnumType } from '../utils/enum.utils.js';\n  12| import { isBuiltInType } from '../utils/is-built-in-type.util.js';\n  13| \n  14| export function createMethodDecorator<T = any>(\n  15|   metakey: string,\n  16|   metadata: T,\n  17|   { overrideExisting } = { overrideExisting: true }\n  18| ): MethodDecorator {\n  19|   return (\n  20|     target: object,\n  21|     key: string | symbol,\n  22|     descriptor: PropertyDescriptor\n  23|   ) => {\n  24|     if (typeof metadata === 'object') {\n  25|       const prevValue = Reflect.getMetadata(metakey, descriptor.value);\n  26|       if (prevValue && !overrideExisting) {\n  27|         return descriptor;\n  28|       }\n  29|       Reflect.defineMetadata(\n  30|         metakey,\n  31|         { ...prevValue, ...metadata },\n  32|         descriptor.value\n  33|       );\n  34|       return descriptor;\n  35|     }\n  36|     Reflect.defineMetadata(metakey, metadata, descriptor.value);\n  37|     return descriptor;\n  38|   };\n  39| }\n  40| \n  41| export function createClassDecorator<T extends Array<any> = any>(\n  42|   metakey: string,\n  43|   metadata: T = [] as T\n  44| ): ClassDecorator {\n  45|   return (target) => {\n  46|     const prevValue = Reflect.getMetadata(metakey, target) || [];\n  47|     Reflect.defineMetadata(metakey, [...prevValue, ...metadata], target);\n  48|     return target;\n  49|   };\n  50| }\n  51| \n  52| export function createPropertyDecorator<T extends Record<string, any> = any>(\n  53|   metakey: string,\n  54|   metadata: T,\n  55|   overrideExisting = true\n  56| ): PropertyDecorator {\n  57|   return (target: object, propertyKey: string | symbol) => {\n  58|     const properties =\n  59|       Reflect.getMetadata(DECORATORS.API_MODEL_PROPERTIES_ARRAY, target) || [];\n  60| \n  61|     const key = `:${String(propertyKey)}`;\n  62|     if (!properties.includes(key)) {\n  63|       Reflect.defineMetadata(\n  64|         DECORATORS.API_MODEL_PROPERTIES_ARRAY,\n  65|         [...properties, `:${String(propertyKey)}`],\n  66|         target\n  67|       );\n  68|     }\n  69|     const existingMetadata = Reflect.getMetadata(metakey, target, propertyKey);\n  70|     if (existingMetadata) {\n  71|       const newMetadata = pickBy(metadata, negate(isUndefined));\n  72| \n  73|       // When the existing metadata was inherited from a parent class (i.e. there\n  74|       // is no own metadata on the current prototype), the child's TypeScript-\n  75|       // inferred design:type should take precedence so that re-declaring an\n  76|       // inherited property with a subtype (e.g. `info: InfoPutDTO` overriding\n  77|       // `info: InfoPostDTO`) is correctly reflected in the generated schema.\n  78|       const ownExistingMetadata = Reflect.getOwnMetadata(\n  79|         metakey,\n  80|         target,\n... 221 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
           "output": {
-            "id": "run_f97dd1f6-4cc8-427a-9ae4-eb1d7f9f0d6b",
+            "id": "run_4f2567e6-34d1-4340-b340-5a13f4c7c503",
             "agentId": "ratchet-analyst",
-            "sessionId": "session_971bcc76-d5fa-4f6f-bae4-0b5e8ec676cf",
-            "traceId": "trace_279d6953-e988-44e0-888d-608598b362e8",
+            "sessionId": "session_d3571872-a080-413c-a5dc-eaaec754ab7f",
+            "traceId": "trace_f576de31-2cbe-4c93-95aa-897dab11c4e9",
             "content": "{\"plan\":\"Do not edit automatically.\",\"risk\":\"HIGH\",\"verdict\":\"NEEDS_HUMAN\",\"reasons\":[\"risk signal: Reflect\"],\"source\":\"scripted\"}",
             "toolResults": [],
             "learningItems": 0,
             "memoriesWritten": 0
           },
-          "runtimeRunId": "run_f97dd1f6-4cc8-427a-9ae4-eb1d7f9f0d6b",
-          "runtimeTraceId": "trace_279d6953-e988-44e0-888d-608598b362e8"
+          "runtimeRunId": "run_4f2567e6-34d1-4340-b340-5a13f4c7c503",
+          "runtimeTraceId": "trace_f576de31-2cbe-4c93-95aa-897dab11c4e9"
         },
         {
           "nodeId": "typist",
           "kind": "tool",
           "status": "succeeded",
           "superstep": 2,
-          "startedAt": "2026-12-23T12:04:24.582Z",
-          "endedAt": "2026-12-23T12:04:24.597Z",
+          "startedAt": "2026-12-23T14:50:01.856Z",
+          "endedAt": "2026-12-23T14:50:02.135Z",
           "input": {
-            "id": "run_f97dd1f6-4cc8-427a-9ae4-eb1d7f9f0d6b",
+            "id": "run_4f2567e6-34d1-4340-b340-5a13f4c7c503",
             "agentId": "ratchet-analyst",
-            "sessionId": "session_971bcc76-d5fa-4f6f-bae4-0b5e8ec676cf",
-            "traceId": "trace_279d6953-e988-44e0-888d-608598b362e8",
+            "sessionId": "session_d3571872-a080-413c-a5dc-eaaec754ab7f",
+            "traceId": "trace_f576de31-2cbe-4c93-95aa-897dab11c4e9",
             "content": "{\"plan\":\"Do not edit automatically.\",\"risk\":\"HIGH\",\"verdict\":\"NEEDS_HUMAN\",\"reasons\":[\"risk signal: Reflect\"],\"source\":\"scripted\"}",
             "toolResults": [],
             "learningItems": 0,
             "memoriesWritten": 0
           },
           "output": {
-            "id": "tool_call_c6402296-b268-4776-af39-e090ab0440b1",
+            "id": "tool_call_a8993f89-d7be-44bd-abe9-a2431187694a",
             "name": "typist",
             "ok": true,
             "content": {
@@ -184,11 +184,11 @@
               "note": "analyst needs human"
             },
             "metadata": {
-              "durationMs": 14
+              "durationMs": 278
             }
           },
           "toolResult": {
-            "id": "tool_call_c6402296-b268-4776-af39-e090ab0440b1",
+            "id": "tool_call_a8993f89-d7be-44bd-abe9-a2431187694a",
             "name": "typist",
             "ok": true,
             "content": {
@@ -198,7 +198,7 @@
               "note": "analyst needs human"
             },
             "metadata": {
-              "durationMs": 14
+              "durationMs": 278
             }
           }
         },
@@ -207,10 +207,10 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 3,
-          "startedAt": "2026-12-23T12:04:24.600Z",
-          "endedAt": "2026-12-23T12:04:24.710Z",
+          "startedAt": "2026-12-23T14:50:02.137Z",
+          "endedAt": "2026-12-23T14:50:12.981Z",
           "input": {
-            "id": "tool_call_c6402296-b268-4776-af39-e090ab0440b1",
+            "id": "tool_call_a8993f89-d7be-44bd-abe9-a2431187694a",
             "name": "typist",
             "ok": true,
             "content": {
@@ -220,11 +220,11 @@
               "note": "analyst needs human"
             },
             "metadata": {
-              "durationMs": 14
+              "durationMs": 278
             }
           },
           "output": {
-            "id": "tool_call_4013bec3-9a43-4725-9db5-5790541537af",
+            "id": "tool_call_7729638e-a078-4380-b893-99c08f5eb9e1",
             "name": "court",
             "ok": true,
             "content": {
@@ -233,14 +233,14 @@
                 "risk signal: Reflect"
               ],
               "cheat": [],
-              "receiptId": "30f38e14c846efeb"
+              "receiptId": "f1c916ca5de77bd4"
             },
             "metadata": {
-              "durationMs": 109
+              "durationMs": 10837
             }
           },
           "toolResult": {
-            "id": "tool_call_4013bec3-9a43-4725-9db5-5790541537af",
+            "id": "tool_call_7729638e-a078-4380-b893-99c08f5eb9e1",
             "name": "court",
             "ok": true,
             "content": {
@@ -249,10 +249,10 @@
                 "risk signal: Reflect"
               ],
               "cheat": [],
-              "receiptId": "30f38e14c846efeb"
+              "receiptId": "f1c916ca5de77bd4"
             },
             "metadata": {
-              "durationMs": 109
+              "durationMs": 10837
             }
           }
         },
@@ -261,10 +261,10 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 4,
-          "startedAt": "2026-12-23T12:04:24.713Z",
-          "endedAt": "2026-12-23T12:04:24.727Z",
+          "startedAt": "2026-12-23T14:50:12.985Z",
+          "endedAt": "2026-12-23T14:50:13.047Z",
           "input": {
-            "id": "tool_call_4013bec3-9a43-4725-9db5-5790541537af",
+            "id": "tool_call_7729638e-a078-4380-b893-99c08f5eb9e1",
             "name": "court",
             "ok": true,
             "content": {
@@ -273,14 +273,14 @@
                 "risk signal: Reflect"
               ],
               "cheat": [],
-              "receiptId": "30f38e14c846efeb"
+              "receiptId": "f1c916ca5de77bd4"
             },
             "metadata": {
-              "durationMs": 109
+              "durationMs": 10837
             }
           },
           "output": {
-            "id": "tool_call_af2e2062-4bb9-44f6-845a-5a1b405e255d",
+            "id": "tool_call_1a3c46f4-7dd1-41d5-8548-c5bf0bbf00b0",
             "name": "gate",
             "ok": true,
             "content": {
@@ -288,14 +288,14 @@
               "reasons": [
                 "risk signal: Reflect"
               ],
-              "receiptId": "30f38e14c846efeb"
+              "receiptId": "f1c916ca5de77bd4"
             },
             "metadata": {
-              "durationMs": 9
+              "durationMs": 59
             }
           },
           "toolResult": {
-            "id": "tool_call_af2e2062-4bb9-44f6-845a-5a1b405e255d",
+            "id": "tool_call_1a3c46f4-7dd1-41d5-8548-c5bf0bbf00b0",
             "name": "gate",
             "ok": true,
             "content": {
@@ -303,10 +303,10 @@
               "reasons": [
                 "risk signal: Reflect"
               ],
-              "receiptId": "30f38e14c846efeb"
+              "receiptId": "f1c916ca5de77bd4"
             },
             "metadata": {
-              "durationMs": 9
+              "durationMs": 59
             }
           }
         },
@@ -315,10 +315,10 @@
           "kind": "output",
           "status": "succeeded",
           "superstep": 5,
-          "startedAt": "2026-12-23T12:04:24.730Z",
-          "endedAt": "2026-12-23T12:04:24.731Z",
+          "startedAt": "2026-12-23T14:50:13.049Z",
+          "endedAt": "2026-12-23T14:50:13.050Z",
           "input": {
-            "id": "tool_call_af2e2062-4bb9-44f6-845a-5a1b405e255d",
+            "id": "tool_call_1a3c46f4-7dd1-41d5-8548-c5bf0bbf00b0",
             "name": "gate",
             "ok": true,
             "content": {
@@ -326,14 +326,14 @@
               "reasons": [
                 "risk signal: Reflect"
               ],
-              "receiptId": "30f38e14c846efeb"
+              "receiptId": "f1c916ca5de77bd4"
             },
             "metadata": {
-              "durationMs": 9
+              "durationMs": 59
             }
           },
           "output": {
-            "id": "tool_call_af2e2062-4bb9-44f6-845a-5a1b405e255d",
+            "id": "tool_call_1a3c46f4-7dd1-41d5-8548-c5bf0bbf00b0",
             "name": "gate",
             "ok": true,
             "content": {
@@ -341,10 +341,10 @@
               "reasons": [
                 "risk signal: Reflect"
               ],
-              "receiptId": "30f38e14c846efeb"
+              "receiptId": "f1c916ca5de77bd4"
             },
             "metadata": {
-              "durationMs": 9
+              "durationMs": 59
             }
           }
         }

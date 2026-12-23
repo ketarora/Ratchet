@@ -1,28 +1,26 @@
 {
-  "receiptId": "a0d2a74812c9b283",
-  "ts": "2026-12-23T12:06:41.204Z",
-  "runId": "noImplicitAny-20261223115854",
+  "receiptId": "1ded5af0851b1eb0",
+  "ts": "2026-12-23T15:35:53.341Z",
+  "runId": "noImplicitAny-20261223140656",
   "itemId": "lib/type-helpers/deep-partial-type.helper.ts",
   "file": "lib/type-helpers/deep-partial-type.helper.ts",
   "attempt": 1,
-  "verdict": "REJECT",
-  "reasons": [
-    "ratchet: lib/type-helpers/deep-partial-type.helper.ts stage errors did not decrease (3 -> 3)"
-  ],
+  "verdict": "ACCEPT_TYPE_ONLY",
+  "reasons": [],
   "beforeHash": "8a9b396428771ae584b57560007235c147540027f53f1c5492cff41cf6160591",
-  "afterHash": "918fc8e2f6d1dd53f94d2fe9b09da7cca7c96a468c20ade527d0ea91b3f77901",
+  "afterHash": "cc14f88ce4a6ec23d1d9688ddf37134c2165b874a5e41c8edf55896e39e28c43",
   "emitHashBefore": "73f70546d463287cb0c7dc1ed66ad60f08af0f755f4cea12ca30b899a1132092",
   "emitHashAfter": "73f70546d463287cb0c7dc1ed66ad60f08af0f755f4cea12ca30b899a1132092",
   "emitIdentical": true,
   "tsc": {
     "fileBefore": 3,
-    "fileAfter": 3,
-    "projectBefore": 225,
-    "projectAfter": 225
+    "fileAfter": 0,
+    "projectBefore": 197,
+    "projectAfter": 194
   },
   "anyCount": {
     "before": 3,
-    "after": 3
+    "after": 2
   },
   "complexity": {
     "before": 24,
@@ -31,21 +29,23 @@
   "cheat": [],
   "tests": {
     "baselinePassed": true,
-    "ran": false,
-    "passed": false,
+    "ran": true,
+    "passed": true,
     "total": 0,
-    "durationMs": 0
+    "durationMs": 63980
   },
   "sonar": {
-    "gate": "NONE",
-    "newIssues": 0
+    "gate": "OK",
+    "newIssues": 0,
+    "pr": 6,
+    "url": "https://github.com/ketarora/swagger/pull/6",
+    "analysisKey": "2026-12-23T16:48:51+0000|bd363ca6a28b82304128f05b591af6ca9a952cea"
   },
   "typist": {
     "provider": "tirion",
-    "exitCode": 1,
-    "durationMs": 2028,
-    "changed": false,
-    "note": "tirion exited 1"
+    "exitCode": 0,
+    "durationMs": 119006,
+    "changed": true
   },
   "analyst": {
     "source": "scripted",
@@ -53,5 +53,5 @@
     "risk": "LOW"
   },
   "model": "scripted-analyst (rules-based)",
-  "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac"
+  "baseSha": "092451a5e4f56d17403d2215ad8698aad61fae81"
 }

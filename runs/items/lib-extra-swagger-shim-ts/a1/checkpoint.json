@@ -1,10 +1,10 @@
 {
-  "workflowRunId": "workflow_run_a646b6ce-a69b-4e8b-b4c6-636560d71691",
+  "workflowRunId": "workflow_run_37bfb719-e8cb-47bf-a2d6-98412f006835",
   "checkpoint": {
-    "id": "workflow_checkpoint_baa504f4-bf3f-4526-9bac-31c8ef52da1c",
+    "id": "workflow_checkpoint_b3fbe536-177a-46e8-98d0-9e23c5bf2468",
     "phase": "finished",
     "superstep": 5,
-    "createdAt": "2026-12-23T12:00:17.109Z",
+    "createdAt": "2026-12-23T14:12:19.035Z",
     "completedNodeIds": [
       "input",
       "analyst",
@@ -44,75 +44,75 @@
           "analystPrompt": "ITEM: lib/extra/swagger-shim.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L262: TS7010 'refs', which lacks return-type annotation, implicitly has an 'any[]' return type.\nFILE CONTENT (first 80 of 278 lines; line numbers on the left):\n   1| export function ApiProperty() {\n   2|   return () => {};\n   3| }\n   4| export function ApiPropertyOptional() {\n   5|   return () => {};\n   6| }\n   7| export function ApiResponseProperty() {\n   8|   return () => {};\n   9| }\n  10| export function ApiBasicAuth() {\n  11|   return () => {};\n  12| }\n  13| export function ApiBearerAuth() {\n  14|   return () => {};\n  15| }\n  16| export function ApiBody() {\n  17|   return () => {};\n  18| }\n  19| export function ApiConsumes() {\n  20|   return () => {};\n  21| }\n  22| export function ApiCookieAuth() {\n  23|   return () => {};\n  24| }\n  25| export function ApiExcludeEndpoint() {\n  26|   return () => {};\n  27| }\n  28| export function ApiIncludeEndpoint() {\n  29|   return () => {};\n  30| }\n  31| export function ApiExcludeController() {\n  32|   return () => {};\n  33| }\n  34| export function ApiExtraModels() {\n  35|   return () => {};\n  36| }\n  37| export function ApiHeader() {\n  38|   return () => {};\n  39| }\n  40| export function ApiHeaders() {\n  41|   return () => {};\n  42| }\n  43| export function ApiHideProperty() {\n  44|   return () => {};\n  45| }\n  46| export function ApiOAuth2() {\n  47|   return () => {};\n  48| }\n  49| export function ApiOperation() {\n  50|   return () => {};\n  51| }\n  52| export function ApiParam() {\n  53|   return () => {};\n  54| }\n  55| export function ApiProduces() {\n  56|   return () => {};\n  57| }\n  58| export function ApiQuery() {\n  59|   return () => {};\n  60| }\n  61| export function ApiResponse() {\n  62|   return () => {};\n  63| }\n  64| export function ApiContinueResponse() {\n  65|   return () => {};\n  66| }\n  67| export function ApiSwitchingProtocolsResponse() {\n  68|   return () => {};\n  69| }\n  70| export function ApiProcessingResponse() {\n  71|   return () => {};\n  72| }\n  73| export function ApiEarlyhintsResponse() {\n  74|   return () => {};\n  75| }\n  76| export function ApiOkResponse() {\n  77|   return () => {};\n  78| }\n  79| export function ApiCreatedResponse() {\n  80|   return () => {};\n... 198 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
         },
         "analyst": {
-          "id": "run_1bb082f8-496f-4354-ac18-d7575aed2088",
+          "id": "run_39cbc458-5222-4288-b3e5-10940401571d",
           "agentId": "ratchet-analyst",
-          "sessionId": "session_185032b3-49f0-43b5-948b-5259989e0965",
-          "traceId": "trace_26c89c5f-b283-4e48-8a63-490881b0aed8",
+          "sessionId": "session_3d6572aa-2c87-4d0a-94ac-9e89c13486b1",
+          "traceId": "trace_eefe877d-e048-4e54-b2ea-c81817901ebc",
           "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L262: TS7010 'refs', which lacks return-type annotation, implicitly has an 'any[]' return type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
           "toolResults": [],
           "learningItems": 0,
           "memoriesWritten": 0
         },
         "typist": {
-          "id": "tool_call_488c1373-eb1d-4fb5-9274-e8b9a5bf0aed",
+          "id": "tool_call_1228f1cb-ef73-4286-9059-81d4901872df",
           "name": "typist",
           "ok": true,
           "content": {
             "ok": true,
             "skipped": false,
-            "changed": false,
+            "changed": true,
             "provider": "tirion",
-            "durationMs": 2954,
-            "note": "tirion exited 1"
+            "durationMs": 117589,
+            "note": null
           },
           "metadata": {
-            "durationMs": 3115
+            "durationMs": 117792
           }
         },
         "court": {
-          "id": "tool_call_1fecb359-d937-4b09-a3f9-e5c06348d788",
+          "id": "tool_call_aae17017-712e-4540-a656-6c962f07811e",
           "name": "court",
           "ok": true,
           "content": {
-            "verdict": "REJECT",
-            "reasons": [
-              "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
-            ],
+            "verdict": "ACCEPT_TYPE_ONLY",
+            "reasons": [],
             "cheat": [],
-            "receiptId": "0e0f08419fbe5c71"
+            "receiptId": "6dbcdfb15ac813ad"
           },
           "metadata": {
-            "durationMs": 9427
+            "durationMs": 80296
           }
         },
         "gate": {
-          "id": "tool_call_ca96aafe-614b-4bb1-aab4-e020f9c3c929",
+          "id": "tool_call_c0f80908-f395-4d37-a0b2-f218bdc0eefa",
           "name": "gate",
           "ok": true,
           "content": {
-            "outcome": "REJECT",
-            "reasons": [
-              "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
-            ],
-            "receiptId": "0e0f08419fbe5c71"
+            "outcome": "DONE",
+            "reasons": [],
+            "receiptId": "6dbcdfb15ac813ad",
+            "sonar": "OK",
+            "pr": 6,
+            "url": "https://github.com/ketarora/swagger/pull/6"
           },
           "metadata": {
-            "durationMs": 12
+            "durationMs": 40855
           }
         },
         "final": {
-          "id": "tool_call_ca96aafe-614b-4bb1-aab4-e020f9c3c929",
+          "id": "tool_call_c0f80908-f395-4d37-a0b2-f218bdc0eefa",
           "name": "gate",
           "ok": true,
           "content": {
-            "outcome": "REJECT",
-            "reasons": [
-              "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
-            ],
-            "receiptId": "0e0f08419fbe5c71"
+            "outcome": "DONE",
+            "reasons": [],
+            "receiptId": "6dbcdfb15ac813ad",
+            "sonar": "OK",
+            "pr": 6,
+            "url": "https://github.com/ketarora/swagger/pull/6"
           },
           "metadata": {
-            "durationMs": 12
+            "durationMs": 40855
           }
         }
       },
@@ -122,8 +122,8 @@
           "kind": "input",
           "status": "succeeded",
           "superstep": 0,
-          "startedAt": "2026-12-23T12:00:04.392Z",
-          "endedAt": "2026-12-23T12:00:04.408Z",
+          "startedAt": "2026-12-23T14:08:19.695Z",
+          "endedAt": "2026-12-23T14:08:19.706Z",
           "input": {
             "itemId": "lib/extra/swagger-shim.ts",
             "attempt": 1,
@@ -142,69 +142,69 @@
           "kind": "agent",
           "status": "succeeded",
           "superstep": 1,
-          "startedAt": "2026-12-23T12:00:04.421Z",
-          "endedAt": "2026-12-23T12:00:04.530Z",
+          "startedAt": "2026-12-23T14:08:19.717Z",
+          "endedAt": "2026-12-23T14:08:20.025Z",
           "input": "ITEM: lib/extra/swagger-shim.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (1):\n- L262: TS7010 'refs', which lacks return-type annotation, implicitly has an 'any[]' return type.\nFILE CONTENT (first 80 of 278 lines; line numbers on the left):\n   1| export function ApiProperty() {\n   2|   return () => {};\n   3| }\n   4| export function ApiPropertyOptional() {\n   5|   return () => {};\n   6| }\n   7| export function ApiResponseProperty() {\n   8|   return () => {};\n   9| }\n  10| export function ApiBasicAuth() {\n  11|   return () => {};\n  12| }\n  13| export function ApiBearerAuth() {\n  14|   return () => {};\n  15| }\n  16| export function ApiBody() {\n  17|   return () => {};\n  18| }\n  19| export function ApiConsumes() {\n  20|   return () => {};\n  21| }\n  22| export function ApiCookieAuth() {\n  23|   return () => {};\n  24| }\n  25| export function ApiExcludeEndpoint() {\n  26|   return () => {};\n  27| }\n  28| export function ApiIncludeEndpoint() {\n  29|   return () => {};\n  30| }\n  31| export function ApiExcludeController() {\n  32|   return () => {};\n  33| }\n  34| export function ApiExtraModels() {\n  35|   return () => {};\n  36| }\n  37| export function ApiHeader() {\n  38|   return () => {};\n  39| }\n  40| export function ApiHeaders() {\n  41|   return () => {};\n  42| }\n  43| export function ApiHideProperty() {\n  44|   return () => {};\n  45| }\n  46| export function ApiOAuth2() {\n  47|   return () => {};\n  48| }\n  49| export function ApiOperation() {\n  50|   return () => {};\n  51| }\n  52| export function ApiParam() {\n  53|   return () => {};\n  54| }\n  55| export function ApiProduces() {\n  56|   return () => {};\n  57| }\n  58| export function ApiQuery() {\n  59|   return () => {};\n  60| }\n  61| export function ApiResponse() {\n  62|   return () => {};\n  63| }\n  64| export function ApiContinueResponse() {\n  65|   return () => {};\n  66| }\n  67| export function ApiSwitchingProtocolsResponse() {\n  68|   return () => {};\n  69| }\n  70| export function ApiProcessingResponse() {\n  71|   return () => {};\n  72| }\n  73| export function ApiEarlyhintsResponse() {\n  74|   return () => {};\n  75| }\n  76| export function ApiOkResponse() {\n  77|   return () => {};\n  78| }\n  79| export function ApiCreatedResponse() {\n  80|   return () => {};\n... 198 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
           "output": {
-            "id": "run_1bb082f8-496f-4354-ac18-d7575aed2088",
+            "id": "run_39cbc458-5222-4288-b3e5-10940401571d",
             "agentId": "ratchet-analyst",
-            "sessionId": "session_185032b3-49f0-43b5-948b-5259989e0965",
-            "traceId": "trace_26c89c5f-b283-4e48-8a63-490881b0aed8",
+            "sessionId": "session_3d6572aa-2c87-4d0a-94ac-9e89c13486b1",
+            "traceId": "trace_eefe877d-e048-4e54-b2ea-c81817901ebc",
             "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L262: TS7010 'refs', which lacks return-type annotation, implicitly has an 'any[]' return type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
             "toolResults": [],
             "learningItems": 0,
             "memoriesWritten": 0
           },
-          "runtimeRunId": "run_1bb082f8-496f-4354-ac18-d7575aed2088",
-          "runtimeTraceId": "trace_26c89c5f-b283-4e48-8a63-490881b0aed8"
+          "runtimeRunId": "run_39cbc458-5222-4288-b3e5-10940401571d",
+          "runtimeTraceId": "trace_eefe877d-e048-4e54-b2ea-c81817901ebc"
         },
         {
           "nodeId": "typist",
           "kind": "tool",
           "status": "succeeded",
           "superstep": 2,
-          "startedAt": "2026-12-23T12:00:04.533Z",
-          "endedAt": "2026-12-23T12:00:07.656Z",
+          "startedAt": "2026-12-23T14:08:20.027Z",
+          "endedAt": "2026-12-23T14:10:17.825Z",
           "input": {
-            "id": "run_1bb082f8-496f-4354-ac18-d7575aed2088",
+            "id": "run_39cbc458-5222-4288-b3e5-10940401571d",
             "agentId": "ratchet-analyst",
-            "sessionId": "session_185032b3-49f0-43b5-948b-5259989e0965",
-            "traceId": "trace_26c89c5f-b283-4e48-8a63-490881b0aed8",
+            "sessionId": "session_3d6572aa-2c87-4d0a-94ac-9e89c13486b1",
+            "traceId": "trace_eefe877d-e048-4e54-b2ea-c81817901ebc",
             "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L262: TS7010 'refs', which lacks return-type annotation, implicitly has an 'any[]' return type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
             "toolResults": [],
             "learningItems": 0,
             "memoriesWritten": 0
           },
           "output": {
-            "id": "tool_call_488c1373-eb1d-4fb5-9274-e8b9a5bf0aed",
+            "id": "tool_call_1228f1cb-ef73-4286-9059-81d4901872df",
             "name": "typist",
             "ok": true,
             "content": {
               "ok": true,
               "skipped": false,
-              "changed": false,
+              "changed": true,
               "provider": "tirion",
-              "durationMs": 2954,
-              "note": "tirion exited 1"
+              "durationMs": 117589,
+              "note": null
             },
             "metadata": {
-              "durationMs": 3115
+              "durationMs": 117792
             }
           },
           "toolResult": {
-            "id": "tool_call_488c1373-eb1d-4fb5-9274-e8b9a5bf0aed",
+            "id": "tool_call_1228f1cb-ef73-4286-9059-81d4901872df",
             "name": "typist",
             "ok": true,
             "content": {
               "ok": true,
               "skipped": false,
-              "changed": false,
+              "changed": true,
               "provider": "tirion",
-              "durationMs": 2954,
-              "note": "tirion exited 1"
+              "durationMs": 117589,
+              "note": null
             },
             "metadata": {
-              "durationMs": 3115
+              "durationMs": 117792
             }
           }
         },
@@ -213,54 +213,50 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 3,
-          "startedAt": "2026-12-23T12:00:07.658Z",
-          "endedAt": "2026-12-23T12:00:17.086Z",
+          "startedAt": "2026-12-23T14:10:17.828Z",
+          "endedAt": "2026-12-23T14:11:38.125Z",
           "input": {
-            "id": "tool_call_488c1373-eb1d-4fb5-9274-e8b9a5bf0aed",
+            "id": "tool_call_1228f1cb-ef73-4286-9059-81d4901872df",
             "name": "typist",
             "ok": true,
             "content": {
               "ok": true,
               "skipped": false,
-              "changed": false,
+              "changed": true,
               "provider": "tirion",
-              "durationMs": 2954,
-              "note": "tirion exited 1"
+              "durationMs": 117589,
+              "note": null
             },
             "metadata": {
-              "durationMs": 3115
+              "durationMs": 117792
             }
           },
           "output": {
-            "id": "tool_call_1fecb359-d937-4b09-a3f9-e5c06348d788",
+            "id": "tool_call_aae17017-712e-4540-a656-6c962f07811e",
             "name": "court",
             "ok": true,
             "content": {
-              "verdict": "REJECT",
-              "reasons": [
-                "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
-              ],
+              "verdict": "ACCEPT_TYPE_ONLY",
+              "reasons": [],
               "cheat": [],
-              "receiptId": "0e0f08419fbe5c71"
+              "receiptId": "6dbcdfb15ac813ad"
             },
             "metadata": {
-              "durationMs": 9427
+              "durationMs": 80296
             }
           },
           "toolResult": {
-            "id": "tool_call_1fecb359-d937-4b09-a3f9-e5c06348d788",
+            "id": "tool_call_aae17017-712e-4540-a656-6c962f07811e",
             "name": "court",
             "ok": true,
             "content": {
-              "verdict": "REJECT",
-              "reasons": [
-                "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
-              ],
+              "verdict": "ACCEPT_TYPE_ONLY",
+              "reasons": [],
               "cheat": [],
-              "receiptId": "0e0f08419fbe5c71"
+              "receiptId": "6dbcdfb15ac813ad"
             },
             "metadata": {
-              "durationMs": 9427
+              "durationMs": 80296
             }
           }
         },
@@ -269,52 +265,52 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 4,
-          "startedAt": "2026-12-23T12:00:17.089Z",
-          "endedAt": "2026-12-23T12:00:17.103Z",
+          "startedAt": "2026-12-23T14:11:38.132Z",
+          "endedAt": "2026-12-23T14:12:18.990Z",
           "input": {
-            "id": "tool_call_1fecb359-d937-4b09-a3f9-e5c06348d788",
+            "id": "tool_call_aae17017-712e-4540-a656-6c962f07811e",
             "name": "court",
             "ok": true,
             "content": {
-              "verdict": "REJECT",
-              "reasons": [
-                "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
-              ],
+              "verdict": "ACCEPT_TYPE_ONLY",
+              "reasons": [],
               "cheat": [],
-              "receiptId": "0e0f08419fbe5c71"
+              "receiptId": "6dbcdfb15ac813ad"
             },
             "metadata": {
-              "durationMs": 9427
+              "durationMs": 80296
             }
           },
           "output": {
-            "id": "tool_call_ca96aafe-614b-4bb1-aab4-e020f9c3c929",
+            "id": "tool_call_c0f80908-f395-4d37-a0b2-f218bdc0eefa",
             "name": "gate",
             "ok": true,
             "content": {
-              "outcome": "REJECT",
-              "reasons": [
-                "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
-              ],
-              "receiptId": "0e0f08419fbe5c71"
+              "outcome": "DONE",
+              "reasons": [],
+              "receiptId": "6dbcdfb15ac813ad",
+              "sonar": "OK",
+              "pr": 6,
+              "url": "https://github.com/ketarora/swagger/pull/6"
             },
             "metadata": {
-              "durationMs": 12
+              "durationMs": 40855
             }
           },
           "toolResult": {
-            "id": "tool_call_ca96aafe-614b-4bb1-aab4-e020f9c3c929",
+            "id": "tool_call_c0f80908-f395-4d37-a0b2-f218bdc0eefa",
             "name": "gate",
             "ok": true,
             "content": {
-              "outcome": "REJECT",
-              "reasons": [
-                "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
-              ],
-              "receiptId": "0e0f08419fbe5c71"
+              "outcome": "DONE",
+              "reasons": [],
+              "receiptId": "6dbcdfb15ac813ad",
+              "sonar": "OK",
+              "pr": 6,
+              "url": "https://github.com/ketarora/swagger/pull/6"
             },
             "metadata": {
-              "durationMs": 12
+              "durationMs": 40855
             }
           }
         },
@@ -323,36 +319,38 @@
           "kind": "output",
           "status": "succeeded",
           "superstep": 5,
-          "startedAt": "2026-12-23T12:00:17.105Z",
-          "endedAt": "2026-12-23T12:00:17.106Z",
+          "startedAt": "2026-12-23T14:12:19.025Z",
+          "endedAt": "2026-12-23T14:12:19.031Z",
           "input": {
-            "id": "tool_call_ca96aafe-614b-4bb1-aab4-e020f9c3c929",
+            "id": "tool_call_c0f80908-f395-4d37-a0b2-f218bdc0eefa",
             "name": "gate",
             "ok": true,
             "content": {
-              "outcome": "REJECT",
-              "reasons": [
-                "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
-              ],
-              "receiptId": "0e0f08419fbe5c71"
+              "outcome": "DONE",
+              "reasons": [],
+              "receiptId": "6dbcdfb15ac813ad",
+              "sonar": "OK",
+              "pr": 6,
+              "url": "https://github.com/ketarora/swagger/pull/6"
             },
             "metadata": {
-              "durationMs": 12
+              "durationMs": 40855
             }
           },
           "output": {
-            "id": "tool_call_ca96aafe-614b-4bb1-aab4-e020f9c3c929",
+            "id": "tool_call_c0f80908-f395-4d37-a0b2-f218bdc0eefa",
             "name": "gate",
             "ok": true,
             "content": {
-              "outcome": "REJECT",
-              "reasons": [
-                "ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)"
-              ],
-              "receiptId": "0e0f08419fbe5c71"
+              "outcome": "DONE",
+              "reasons": [],
+              "receiptId": "6dbcdfb15ac813ad",
+              "sonar": "OK",
+              "pr": 6,
+              "url": "https://github.com/ketarora/swagger/pull/6"
             },
             "metadata": {
-              "durationMs": 12
+              "durationMs": 40855
             }
           }
         }

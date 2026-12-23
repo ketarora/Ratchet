@@ -1,7 +1,0 @@
-{
-  "plan": "Add explicit type annotations to remove the noImplicitAny errors (L37: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.; L155: TS7053 Element implicitly has an 'any' type because expression of type '\"enum\"' can't be used to index type 'SchemaObject | ReferenceObject'.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments. Last attempt was rejected: ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2).",
-  "risk": "LOW",
-  "verdict": "PROCEED",
-  "reasons": [],
-  "source": "scripted"
-}

@@ -527,6 +527,7 @@ export function createAttemptPipeline(ctx: AttemptContext): {
         receiptId: court.receiptId,
       });
     }
+    const pushedHead = currentHead(target);
     const prArgs = {
       token: ctx.githubToken,
       owner: repo.owner,
@@ -555,6 +556,7 @@ export function createAttemptPipeline(ctx: AttemptContext): {
       timeoutMs: ctx.sonar.timeoutMs,
       pollMs: ctx.sonar.pollMs,
       ...(priorPr === pr.number && priorAnalysis.key !== undefined ? { previousAnalysisKey: priorAnalysis.key } : {}),
+      ...(pushedHead !== "" ? { expectedRevision: pushedHead } : {}),
     });
     if (gate.status === "OK") {
       updateReceiptSonar({

@@ -8,6 +8,8 @@ Do not run git commands, do not commit, do not push, do not change tsconfig, pac
 Goal: remove the TypeScript noImplicitAny errors listed below by adding explicit, correct type annotations.
 Keep runtime behaviour identical: annotations are erased when TypeScript compiles, so the emitted JavaScript must stay the same.
 Add no new branches or runtime checks. Do not add new dependencies.
+Work fast: read only the target file and at most one imported type file if you must. Do not run npm test, tsc, builds, installs, or git. Do not explore the rest of the repository. Apply one small edit and finish.
+If the errors cannot be fixed by type-only annotations, make no change and reply with the reason.
 
 Forbidden in your change (the Court rejects all of these):
 - the word `any` in any type position (`: any`, `as any`, `any[]`, `Array<any>`, `Record<..., any>`)
@@ -24,9 +26,9 @@ TypeScript errors (verbatim, most relevant first):
 
 Project context from Omega Memory (earlier accepted files and lessons):
 - [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect
+- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…
 - [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect
 - [episodic] lib/decorators/api-property.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect
-- [episodic] lib/type-helpers/mapped-types.utils.ts [NEEDS_HUMAN]: risk signal: Reflect, Object.defineProperty
 
 Existing SonarQube issues on this file (keep these clean, do not introduce new ones):
 - typescript:S7737 L296: Do not use an object literal as default for parameter `options`.

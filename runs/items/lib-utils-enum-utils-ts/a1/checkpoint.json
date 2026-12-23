@@ -1,10 +1,10 @@
 {
-  "workflowRunId": "workflow_run_a2695a80-66c3-4895-8ecf-7a184e926301",
+  "workflowRunId": "workflow_run_22fec077-04a3-4bc6-9cd6-82277b2f6779",
   "checkpoint": {
-    "id": "workflow_checkpoint_4c62066f-ea01-4b0a-a5db-9192ad5c2166",
+    "id": "workflow_checkpoint_14af8988-4d64-45bb-a0d9-1d2f225e127e",
     "phase": "finished",
     "superstep": 5,
-    "createdAt": "2026-12-23T12:03:56.451Z",
+    "createdAt": "2026-12-23T14:49:58.885Z",
     "completedNodeIds": [
       "input",
       "analyst",
@@ -33,86 +33,86 @@
       "input": {
         "itemId": "lib/utils/enum.utils.ts",
         "attempt": 1,
-        "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
-        "analystPrompt": "ITEM: lib/utils/enum.utils.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (2):\n- L37: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.\n- L155: TS7053 Element implicitly has an 'any' type because expression of type '\"enum\"' can't be used to index type 'SchemaObject | ReferenceObject'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/utils/reverse-object-keys.util.ts [REJECT]: ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/extra/swagger-shim.ts [REJECT]: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/plugin/utils/ast-utils.ts [REJECT]: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/plugin/utils/plugin-utils.ts [REJECT]: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\nFILE CONTENT (first 80 of 156 lines; line numbers on the left):\n   1| import isString from 'es-toolkit/compat/isString';\n   2| import { SchemaObject } from '../interfaces/open-api-spec.interface.js';\n   3| import { SchemaObjectMetadata } from '../interfaces/schema-object-metadata.interface.js';\n   4| import { SwaggerEnumType } from '../types/swagger-enum.type.js';\n   5| \n   6| export function getEnumValues(\n   7|   enumType: SwaggerEnumType | (() => SwaggerEnumType)\n   8| ): string[] | number[] | boolean[] {\n   9|   if (typeof enumType === 'function') {\n  10|     return getEnumValues(enumType());\n  11|   }\n  12| \n  13|   if (Array.isArray(enumType)) {\n  14|     return enumType as string[];\n  15|   }\n  16|   if (typeof enumType !== 'object') {\n  17|     return [];\n  18|   }\n  19|   // Enums with numeric values\n  20|   //   enum Size {\n  21|   //     SMALL = 1,\n  22|   //     BIG = 2\n  23|   //   }\n  24|   // are transpiled to include a reverse mapping\n  25|   //   const Size = {\n  26|   //     \"1\": \"SMALL\",\n  27|   //     \"2\": \"BIG\",\n  28|   //     \"SMALL\": 1,\n  29|   //     \"BIG\": 2,\n  30|   //   }\n  31|   const numericValues = Object.values(enumType)\n  32|     .filter((value) => typeof value === 'number')\n  33|     .map((value: any) => value.toString());\n  34| \n  35|   return Object.keys(enumType)\n  36|     .filter((key) => !numericValues.includes(key))\n  37|     .map((key) => enumType[key]);\n  38| }\n  39| \n  40| /**\n  41|  * Every wrapper created by `createLazyEnum`.\n  42|  */\n  43| const lazyEnums = new WeakSet<object>();\n  44| \n  45| /**\n  46|  * Lazy enums whose `type` was not given by the user, so it has to be inferred from the\n  47|  * resolved values once the function is called. Keyed on the wrapper created by\n  48|  * `createLazyEnum`, which is unique per decorated property.\n  49|  */\n  50| const lazyEnumsWithInferredType = new WeakSet<object>();\n  51| \n  52| /**\n  53|  * Wraps an enum function so that it is only called when the document is generated.\n  54|  * `inferType` records that the type must then be inferred from the resolved values.\n  55|  *\n  56|  * A function that is already a wrapper is returned as is, to keep what was recorded\n  57|  * for it: the mapped types (`PartialType`, `PickType`...) apply `ApiProperty` again\n  58|  * with the stored metadata, where `type` is set by then.\n  59|  */\n  60| export function createLazyEnum(\n  61|   enumFn: () => any[] | Record<string, any>,\n  62|   inferType: boolean\n  63| ): () => any[] | Record<string, any> {\n  64|   if (lazyEnums.has(enumFn)) {\n  65|     return enumFn;\n  66|   }\n  67|   const lazyEnum = () => enumFn();\n  68|   lazyEnums.add(lazyEnum);\n  69|   if (inferType) {\n  70|     lazyEnumsWithInferredType.add(lazyEnum);\n  71|   }\n  72|   return lazyEnum;\n  73| }\n  74| \n  75| export function isLazyEnumTypeInferred(lazyEnum: object): boolean {\n  76|   return lazyEnumsWithInferredType.has(lazyEnum);\n  77| }\n  78| \n  79| /**\n  80|  * Infers the schema type of the enum `values`. Numeric values keep a declared\n... 76 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+        "baseSha": "0a1c7f6aeb972c71c596b129cd1871846658fda0",
+        "analystPrompt": "ITEM: lib/utils/enum.utils.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (2):\n- L37: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.\n- L155: TS7053 Element implicitly has an 'any' type because expression of type '\"enum\"' can't be used to index type 'SchemaObject | ReferenceObject'.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [semantic] lib/utils/reverse-object-keys.util.ts (1->0 errors): export function reverseObjectKeys<T>( originalObject: Record<string, T> ): Record<string, T>\n- [semantic] lib/plugin/utils/ast-utils.ts (3->0 errors): export function renderDocNode(docNode: DocNode) | export function isArray(type: Type) | export function isTuple(type: Type) | export function getTypeArgum…\n- [semantic] lib/extra/swagger-shim.ts (1->0 errors): export function ApiProperty() | export function ApiPropertyOptional() | export function ApiResponseProperty() | export function ApiBasicAuth() | export functi…\nFILE CONTENT (first 80 of 156 lines; line numbers on the left):\n   1| import isString from 'es-toolkit/compat/isString';\n   2| import { SchemaObject } from '../interfaces/open-api-spec.interface.js';\n   3| import { SchemaObjectMetadata } from '../interfaces/schema-object-metadata.interface.js';\n   4| import { SwaggerEnumType } from '../types/swagger-enum.type.js';\n   5| \n   6| export function getEnumValues(\n   7|   enumType: SwaggerEnumType | (() => SwaggerEnumType)\n   8| ): string[] | number[] | boolean[] {\n   9|   if (typeof enumType === 'function') {\n  10|     return getEnumValues(enumType());\n  11|   }\n  12| \n  13|   if (Array.isArray(enumType)) {\n  14|     return enumType as string[];\n  15|   }\n  16|   if (typeof enumType !== 'object') {\n  17|     return [];\n  18|   }\n  19|   // Enums with numeric values\n  20|   //   enum Size {\n  21|   //     SMALL = 1,\n  22|   //     BIG = 2\n  23|   //   }\n  24|   // are transpiled to include a reverse mapping\n  25|   //   const Size = {\n  26|   //     \"1\": \"SMALL\",\n  27|   //     \"2\": \"BIG\",\n  28|   //     \"SMALL\": 1,\n  29|   //     \"BIG\": 2,\n  30|   //   }\n  31|   const numericValues = Object.values(enumType)\n  32|     .filter((value) => typeof value === 'number')\n  33|     .map((value: any) => value.toString());\n  34| \n  35|   return Object.keys(enumType)\n  36|     .filter((key) => !numericValues.includes(key))\n  37|     .map((key) => enumType[key]);\n  38| }\n  39| \n  40| /**\n  41|  * Every wrapper created by `createLazyEnum`.\n  42|  */\n  43| const lazyEnums = new WeakSet<object>();\n  44| \n  45| /**\n  46|  * Lazy enums whose `type` was not given by the user, so it has to be inferred from the\n  47|  * resolved values once the function is called. Keyed on the wrapper created by\n  48|  * `createLazyEnum`, which is unique per decorated property.\n  49|  */\n  50| const lazyEnumsWithInferredType = new WeakSet<object>();\n  51| \n  52| /**\n  53|  * Wraps an enum function so that it is only called when the document is generated.\n  54|  * `inferType` records that the type must then be inferred from the resolved values.\n  55|  *\n  56|  * A function that is already a wrapper is returned as is, to keep what was recorded\n  57|  * for it: the mapped types (`PartialType`, `PickType`...) apply `ApiProperty` again\n  58|  * with the stored metadata, where `type` is set by then.\n  59|  */\n  60| export function createLazyEnum(\n  61|   enumFn: () => any[] | Record<string, any>,\n  62|   inferType: boolean\n  63| ): () => any[] | Record<string, any> {\n  64|   if (lazyEnums.has(enumFn)) {\n  65|     return enumFn;\n  66|   }\n  67|   const lazyEnum = () => enumFn();\n  68|   lazyEnums.add(lazyEnum);\n  69|   if (inferType) {\n  70|     lazyEnumsWithInferredType.add(lazyEnum);\n  71|   }\n  72|   return lazyEnum;\n  73| }\n  74| \n  75| export function isLazyEnumTypeInferred(lazyEnum: object): boolean {\n  76|   return lazyEnumsWithInferredType.has(lazyEnum);\n  77| }\n  78| \n  79| /**\n  80|  * Infers the schema type of the enum `values`. Numeric values keep a declared\n... 76 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
       },
       "nodes": {
         "input": {
           "itemId": "lib/utils/enum.utils.ts",
           "attempt": 1,
-          "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
-          "analystPrompt": "ITEM: lib/utils/enum.utils.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (2):\n- L37: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.\n- L155: TS7053 Element implicitly has an 'any' type because expression of type '\"enum\"' can't be used to index type 'SchemaObject | ReferenceObject'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/utils/reverse-object-keys.util.ts [REJECT]: ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/extra/swagger-shim.ts [REJECT]: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/plugin/utils/ast-utils.ts [REJECT]: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/plugin/utils/plugin-utils.ts [REJECT]: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\nFILE CONTENT (first 80 of 156 lines; line numbers on the left):\n   1| import isString from 'es-toolkit/compat/isString';\n   2| import { SchemaObject } from '../interfaces/open-api-spec.interface.js';\n   3| import { SchemaObjectMetadata } from '../interfaces/schema-object-metadata.interface.js';\n   4| import { SwaggerEnumType } from '../types/swagger-enum.type.js';\n   5| \n   6| export function getEnumValues(\n   7|   enumType: SwaggerEnumType | (() => SwaggerEnumType)\n   8| ): string[] | number[] | boolean[] {\n   9|   if (typeof enumType === 'function') {\n  10|     return getEnumValues(enumType());\n  11|   }\n  12| \n  13|   if (Array.isArray(enumType)) {\n  14|     return enumType as string[];\n  15|   }\n  16|   if (typeof enumType !== 'object') {\n  17|     return [];\n  18|   }\n  19|   // Enums with numeric values\n  20|   //   enum Size {\n  21|   //     SMALL = 1,\n  22|   //     BIG = 2\n  23|   //   }\n  24|   // are transpiled to include a reverse mapping\n  25|   //   const Size = {\n  26|   //     \"1\": \"SMALL\",\n  27|   //     \"2\": \"BIG\",\n  28|   //     \"SMALL\": 1,\n  29|   //     \"BIG\": 2,\n  30|   //   }\n  31|   const numericValues = Object.values(enumType)\n  32|     .filter((value) => typeof value === 'number')\n  33|     .map((value: any) => value.toString());\n  34| \n  35|   return Object.keys(enumType)\n  36|     .filter((key) => !numericValues.includes(key))\n  37|     .map((key) => enumType[key]);\n  38| }\n  39| \n  40| /**\n  41|  * Every wrapper created by `createLazyEnum`.\n  42|  */\n  43| const lazyEnums = new WeakSet<object>();\n  44| \n  45| /**\n  46|  * Lazy enums whose `type` was not given by the user, so it has to be inferred from the\n  47|  * resolved values once the function is called. Keyed on the wrapper created by\n  48|  * `createLazyEnum`, which is unique per decorated property.\n  49|  */\n  50| const lazyEnumsWithInferredType = new WeakSet<object>();\n  51| \n  52| /**\n  53|  * Wraps an enum function so that it is only called when the document is generated.\n  54|  * `inferType` records that the type must then be inferred from the resolved values.\n  55|  *\n  56|  * A function that is already a wrapper is returned as is, to keep what was recorded\n  57|  * for it: the mapped types (`PartialType`, `PickType`...) apply `ApiProperty` again\n  58|  * with the stored metadata, where `type` is set by then.\n  59|  */\n  60| export function createLazyEnum(\n  61|   enumFn: () => any[] | Record<string, any>,\n  62|   inferType: boolean\n  63| ): () => any[] | Record<string, any> {\n  64|   if (lazyEnums.has(enumFn)) {\n  65|     return enumFn;\n  66|   }\n  67|   const lazyEnum = () => enumFn();\n  68|   lazyEnums.add(lazyEnum);\n  69|   if (inferType) {\n  70|     lazyEnumsWithInferredType.add(lazyEnum);\n  71|   }\n  72|   return lazyEnum;\n  73| }\n  74| \n  75| export function isLazyEnumTypeInferred(lazyEnum: object): boolean {\n  76|   return lazyEnumsWithInferredType.has(lazyEnum);\n  77| }\n  78| \n  79| /**\n  80|  * Infers the schema type of the enum `values`. Numeric values keep a declared\n... 76 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          "baseSha": "0a1c7f6aeb972c71c596b129cd1871846658fda0",
+          "analystPrompt": "ITEM: lib/utils/enum.utils.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (2):\n- L37: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.\n- L155: TS7053 Element implicitly has an 'any' type because expression of type '\"enum\"' can't be used to index type 'SchemaObject | ReferenceObject'.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [semantic] lib/utils/reverse-object-keys.util.ts (1->0 errors): export function reverseObjectKeys<T>( originalObject: Record<string, T> ): Record<string, T>\n- [semantic] lib/plugin/utils/ast-utils.ts (3->0 errors): export function renderDocNode(docNode: DocNode) | export function isArray(type: Type) | export function isTuple(type: Type) | export function getTypeArgum…\n- [semantic] lib/extra/swagger-shim.ts (1->0 errors): export function ApiProperty() | export function ApiPropertyOptional() | export function ApiResponseProperty() | export function ApiBasicAuth() | export functi…\nFILE CONTENT (first 80 of 156 lines; line numbers on the left):\n   1| import isString from 'es-toolkit/compat/isString';\n   2| import { SchemaObject } from '../interfaces/open-api-spec.interface.js';\n   3| import { SchemaObjectMetadata } from '../interfaces/schema-object-metadata.interface.js';\n   4| import { SwaggerEnumType } from '../types/swagger-enum.type.js';\n   5| \n   6| export function getEnumValues(\n   7|   enumType: SwaggerEnumType | (() => SwaggerEnumType)\n   8| ): string[] | number[] | boolean[] {\n   9|   if (typeof enumType === 'function') {\n  10|     return getEnumValues(enumType());\n  11|   }\n  12| \n  13|   if (Array.isArray(enumType)) {\n  14|     return enumType as string[];\n  15|   }\n  16|   if (typeof enumType !== 'object') {\n  17|     return [];\n  18|   }\n  19|   // Enums with numeric values\n  20|   //   enum Size {\n  21|   //     SMALL = 1,\n  22|   //     BIG = 2\n  23|   //   }\n  24|   // are transpiled to include a reverse mapping\n  25|   //   const Size = {\n  26|   //     \"1\": \"SMALL\",\n  27|   //     \"2\": \"BIG\",\n  28|   //     \"SMALL\": 1,\n  29|   //     \"BIG\": 2,\n  30|   //   }\n  31|   const numericValues = Object.values(enumType)\n  32|     .filter((value) => typeof value === 'number')\n  33|     .map((value: any) => value.toString());\n  34| \n  35|   return Object.keys(enumType)\n  36|     .filter((key) => !numericValues.includes(key))\n  37|     .map((key) => enumType[key]);\n  38| }\n  39| \n  40| /**\n  41|  * Every wrapper created by `createLazyEnum`.\n  42|  */\n  43| const lazyEnums = new WeakSet<object>();\n  44| \n  45| /**\n  46|  * Lazy enums whose `type` was not given by the user, so it has to be inferred from the\n  47|  * resolved values once the function is called. Keyed on the wrapper created by\n  48|  * `createLazyEnum`, which is unique per decorated property.\n  49|  */\n  50| const lazyEnumsWithInferredType = new WeakSet<object>();\n  51| \n  52| /**\n  53|  * Wraps an enum function so that it is only called when the document is generated.\n  54|  * `inferType` records that the type must then be inferred from the resolved values.\n  55|  *\n  56|  * A function that is already a wrapper is returned as is, to keep what was recorded\n  57|  * for it: the mapped types (`PartialType`, `PickType`...) apply `ApiProperty` again\n  58|  * with the stored metadata, where `type` is set by then.\n  59|  */\n  60| export function createLazyEnum(\n  61|   enumFn: () => any[] | Record<string, any>,\n  62|   inferType: boolean\n  63| ): () => any[] | Record<string, any> {\n  64|   if (lazyEnums.has(enumFn)) {\n  65|     return enumFn;\n  66|   }\n  67|   const lazyEnum = () => enumFn();\n  68|   lazyEnums.add(lazyEnum);\n  69|   if (inferType) {\n  70|     lazyEnumsWithInferredType.add(lazyEnum);\n  71|   }\n  72|   return lazyEnum;\n  73| }\n  74| \n  75| export function isLazyEnumTypeInferred(lazyEnum: object): boolean {\n  76|   return lazyEnumsWithInferredType.has(lazyEnum);\n  77| }\n  78| \n  79| /**\n  80|  * Infers the schema type of the enum `values`. Numeric values keep a declared\n... 76 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
         },
         "analyst": {
-          "id": "run_abc19215-cb92-4c74-a5be-8b933453f748",
+          "id": "run_0366bcbc-99ef-48cc-b0f5-6783f3af37d6",
           "agentId": "ratchet-analyst",
-          "sessionId": "session_45350f59-2936-40e2-9267-80b3818641bd",
-          "traceId": "trace_aadb5065-275e-4cf7-8268-aafcaec0cb43",
+          "sessionId": "session_6e045fdf-081e-4723-a298-2c4110b44183",
+          "traceId": "trace_9a726fd0-0b18-4c6a-b835-0ada5a28b8bd",
           "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L37: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.; L155: TS7053 Element implicitly has an 'any' type because expression of type '\\\"enum\\\"' can't be used to index type 'SchemaObject | ReferenceObject'.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
           "toolResults": [],
           "learningItems": 0,
           "memoriesWritten": 0
         },
         "typist": {
-          "id": "tool_call_2c2cb5c0-e925-4f16-a0f2-7367cce8ce11",
+          "id": "tool_call_2f6b7b24-b134-4b25-a315-0176e54da01c",
           "name": "typist",
           "ok": true,
           "content": {
             "ok": true,
             "skipped": false,
-            "changed": false,
+            "changed": true,
             "provider": "tirion",
-            "durationMs": 2108,
-            "note": "tirion exited 1"
+            "durationMs": 355313,
+            "note": null
           },
           "metadata": {
-            "durationMs": 2246
+            "durationMs": 355432
           }
         },
         "court": {
-          "id": "tool_call_76a84254-cd21-4088-900d-4616466c3a88",
+          "id": "tool_call_6a606662-2ccf-4f97-9d89-79b75015eb4d",
           "name": "court",
           "ok": true,
           "content": {
-            "verdict": "REJECT",
+            "verdict": "ACCEPT_RUNTIME_FLAGGED",
             "reasons": [
-              "ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)"
+              "runtime-affecting: emitted JavaScript differs from the original"
             ],
             "cheat": [],
-            "receiptId": "bd313047d9aa9ff1"
+            "receiptId": "77c5baf37a89cb83"
           },
           "metadata": {
-            "durationMs": 9893
+            "durationMs": 60785
           }
         },
         "gate": {
-          "id": "tool_call_2a785723-2265-4af0-a02e-a854c7298145",
+          "id": "tool_call_0d4e9fee-249b-4209-829e-60dd38051eda",
           "name": "gate",
           "ok": true,
           "content": {
-            "outcome": "REJECT",
+            "outcome": "FLAGGED",
             "reasons": [
-              "ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)"
+              "runtime-affecting: emitted JavaScript differs from the original"
             ],
-            "receiptId": "bd313047d9aa9ff1"
+            "receiptId": "77c5baf37a89cb83"
           },
           "metadata": {
-            "durationMs": 12
+            "durationMs": 688
           }
         },
         "final": {
-          "id": "tool_call_2a785723-2265-4af0-a02e-a854c7298145",
+          "id": "tool_call_0d4e9fee-249b-4209-829e-60dd38051eda",
           "name": "gate",
           "ok": true,
           "content": {
-            "outcome": "REJECT",
+            "outcome": "FLAGGED",
             "reasons": [
-              "ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)"
+              "runtime-affecting: emitted JavaScript differs from the original"
             ],
-            "receiptId": "bd313047d9aa9ff1"
+            "receiptId": "77c5baf37a89cb83"
           },
           "metadata": {
-            "durationMs": 12
+            "durationMs": 688
           }
         }
       },
@@ -122,19 +122,19 @@
           "kind": "input",
           "status": "succeeded",
           "superstep": 0,
-          "startedAt": "2026-12-23T12:03:44.272Z",
-          "endedAt": "2026-12-23T12:03:44.272Z",
+          "startedAt": "2026-12-23T14:43:01.638Z",
+          "endedAt": "2026-12-23T14:43:01.639Z",
           "input": {
             "itemId": "lib/utils/enum.utils.ts",
             "attempt": 1,
-            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
-            "analystPrompt": "ITEM: lib/utils/enum.utils.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (2):\n- L37: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.\n- L155: TS7053 Element implicitly has an 'any' type because expression of type '\"enum\"' can't be used to index type 'SchemaObject | ReferenceObject'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/utils/reverse-object-keys.util.ts [REJECT]: ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/extra/swagger-shim.ts [REJECT]: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/plugin/utils/ast-utils.ts [REJECT]: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/plugin/utils/plugin-utils.ts [REJECT]: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\nFILE CONTENT (first 80 of 156 lines; line numbers on the left):\n   1| import isString from 'es-toolkit/compat/isString';\n   2| import { SchemaObject } from '../interfaces/open-api-spec.interface.js';\n   3| import { SchemaObjectMetadata } from '../interfaces/schema-object-metadata.interface.js';\n   4| import { SwaggerEnumType } from '../types/swagger-enum.type.js';\n   5| \n   6| export function getEnumValues(\n   7|   enumType: SwaggerEnumType | (() => SwaggerEnumType)\n   8| ): string[] | number[] | boolean[] {\n   9|   if (typeof enumType === 'function') {\n  10|     return getEnumValues(enumType());\n  11|   }\n  12| \n  13|   if (Array.isArray(enumType)) {\n  14|     return enumType as string[];\n  15|   }\n  16|   if (typeof enumType !== 'object') {\n  17|     return [];\n  18|   }\n  19|   // Enums with numeric values\n  20|   //   enum Size {\n  21|   //     SMALL = 1,\n  22|   //     BIG = 2\n  23|   //   }\n  24|   // are transpiled to include a reverse mapping\n  25|   //   const Size = {\n  26|   //     \"1\": \"SMALL\",\n  27|   //     \"2\": \"BIG\",\n  28|   //     \"SMALL\": 1,\n  29|   //     \"BIG\": 2,\n  30|   //   }\n  31|   const numericValues = Object.values(enumType)\n  32|     .filter((value) => typeof value === 'number')\n  33|     .map((value: any) => value.toString());\n  34| \n  35|   return Object.keys(enumType)\n  36|     .filter((key) => !numericValues.includes(key))\n  37|     .map((key) => enumType[key]);\n  38| }\n  39| \n  40| /**\n  41|  * Every wrapper created by `createLazyEnum`.\n  42|  */\n  43| const lazyEnums = new WeakSet<object>();\n  44| \n  45| /**\n  46|  * Lazy enums whose `type` was not given by the user, so it has to be inferred from the\n  47|  * resolved values once the function is called. Keyed on the wrapper created by\n  48|  * `createLazyEnum`, which is unique per decorated property.\n  49|  */\n  50| const lazyEnumsWithInferredType = new WeakSet<object>();\n  51| \n  52| /**\n  53|  * Wraps an enum function so that it is only called when the document is generated.\n  54|  * `inferType` records that the type must then be inferred from the resolved values.\n  55|  *\n  56|  * A function that is already a wrapper is returned as is, to keep what was recorded\n  57|  * for it: the mapped types (`PartialType`, `PickType`...) apply `ApiProperty` again\n  58|  * with the stored metadata, where `type` is set by then.\n  59|  */\n  60| export function createLazyEnum(\n  61|   enumFn: () => any[] | Record<string, any>,\n  62|   inferType: boolean\n  63| ): () => any[] | Record<string, any> {\n  64|   if (lazyEnums.has(enumFn)) {\n  65|     return enumFn;\n  66|   }\n  67|   const lazyEnum = () => enumFn();\n  68|   lazyEnums.add(lazyEnum);\n  69|   if (inferType) {\n  70|     lazyEnumsWithInferredType.add(lazyEnum);\n  71|   }\n  72|   return lazyEnum;\n  73| }\n  74| \n  75| export function isLazyEnumTypeInferred(lazyEnum: object): boolean {\n  76|   return lazyEnumsWithInferredType.has(lazyEnum);\n  77| }\n  78| \n  79| /**\n  80|  * Infers the schema type of the enum `values`. Numeric values keep a declared\n... 76 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+            "baseSha": "0a1c7f6aeb972c71c596b129cd1871846658fda0",
+            "analystPrompt": "ITEM: lib/utils/enum.utils.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (2):\n- L37: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.\n- L155: TS7053 Element implicitly has an 'any' type because expression of type '\"enum\"' can't be used to index type 'SchemaObject | ReferenceObject'.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [semantic] lib/utils/reverse-object-keys.util.ts (1->0 errors): export function reverseObjectKeys<T>( originalObject: Record<string, T> ): Record<string, T>\n- [semantic] lib/plugin/utils/ast-utils.ts (3->0 errors): export function renderDocNode(docNode: DocNode) | export function isArray(type: Type) | export function isTuple(type: Type) | export function getTypeArgum…\n- [semantic] lib/extra/swagger-shim.ts (1->0 errors): export function ApiProperty() | export function ApiPropertyOptional() | export function ApiResponseProperty() | export function ApiBasicAuth() | export functi…\nFILE CONTENT (first 80 of 156 lines; line numbers on the left):\n   1| import isString from 'es-toolkit/compat/isString';\n   2| import { SchemaObject } from '../interfaces/open-api-spec.interface.js';\n   3| import { SchemaObjectMetadata } from '../interfaces/schema-object-metadata.interface.js';\n   4| import { SwaggerEnumType } from '../types/swagger-enum.type.js';\n   5| \n   6| export function getEnumValues(\n   7|   enumType: SwaggerEnumType | (() => SwaggerEnumType)\n   8| ): string[] | number[] | boolean[] {\n   9|   if (typeof enumType === 'function') {\n  10|     return getEnumValues(enumType());\n  11|   }\n  12| \n  13|   if (Array.isArray(enumType)) {\n  14|     return enumType as string[];\n  15|   }\n  16|   if (typeof enumType !== 'object') {\n  17|     return [];\n  18|   }\n  19|   // Enums with numeric values\n  20|   //   enum Size {\n  21|   //     SMALL = 1,\n  22|   //     BIG = 2\n  23|   //   }\n  24|   // are transpiled to include a reverse mapping\n  25|   //   const Size = {\n  26|   //     \"1\": \"SMALL\",\n  27|   //     \"2\": \"BIG\",\n  28|   //     \"SMALL\": 1,\n  29|   //     \"BIG\": 2,\n  30|   //   }\n  31|   const numericValues = Object.values(enumType)\n  32|     .filter((value) => typeof value === 'number')\n  33|     .map((value: any) => value.toString());\n  34| \n  35|   return Object.keys(enumType)\n  36|     .filter((key) => !numericValues.includes(key))\n  37|     .map((key) => enumType[key]);\n  38| }\n  39| \n  40| /**\n  41|  * Every wrapper created by `createLazyEnum`.\n  42|  */\n  43| const lazyEnums = new WeakSet<object>();\n  44| \n  45| /**\n  46|  * Lazy enums whose `type` was not given by the user, so it has to be inferred from the\n  47|  * resolved values once the function is called. Keyed on the wrapper created by\n  48|  * `createLazyEnum`, which is unique per decorated property.\n  49|  */\n  50| const lazyEnumsWithInferredType = new WeakSet<object>();\n  51| \n  52| /**\n  53|  * Wraps an enum function so that it is only called when the document is generated.\n  54|  * `inferType` records that the type must then be inferred from the resolved values.\n  55|  *\n  56|  * A function that is already a wrapper is returned as is, to keep what was recorded\n  57|  * for it: the mapped types (`PartialType`, `PickType`...) apply `ApiProperty` again\n  58|  * with the stored metadata, where `type` is set by then.\n  59|  */\n  60| export function createLazyEnum(\n  61|   enumFn: () => any[] | Record<string, any>,\n  62|   inferType: boolean\n  63| ): () => any[] | Record<string, any> {\n  64|   if (lazyEnums.has(enumFn)) {\n  65|     return enumFn;\n  66|   }\n  67|   const lazyEnum = () => enumFn();\n  68|   lazyEnums.add(lazyEnum);\n  69|   if (inferType) {\n  70|     lazyEnumsWithInferredType.add(lazyEnum);\n  71|   }\n  72|   return lazyEnum;\n  73| }\n  74| \n  75| export function isLazyEnumTypeInferred(lazyEnum: object): boolean {\n  76|   return lazyEnumsWithInferredType.has(lazyEnum);\n  77| }\n  78| \n  79| /**\n  80|  * Infers the schema type of the enum `values`. Numeric values keep a declared\n... 76 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
           },
           "output": {
             "itemId": "lib/utils/enum.utils.ts",
             "attempt": 1,
-            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
-            "analystPrompt": "ITEM: lib/utils/enum.utils.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (2):\n- L37: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.\n- L155: TS7053 Element implicitly has an 'any' type because expression of type '\"enum\"' can't be used to index type 'SchemaObject | ReferenceObject'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/utils/reverse-object-keys.util.ts [REJECT]: ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/extra/swagger-shim.ts [REJECT]: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/plugin/utils/ast-utils.ts [REJECT]: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/plugin/utils/plugin-utils.ts [REJECT]: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\nFILE CONTENT (first 80 of 156 lines; line numbers on the left):\n   1| import isString from 'es-toolkit/compat/isString';\n   2| import { SchemaObject } from '../interfaces/open-api-spec.interface.js';\n   3| import { SchemaObjectMetadata } from '../interfaces/schema-object-metadata.interface.js';\n   4| import { SwaggerEnumType } from '../types/swagger-enum.type.js';\n   5| \n   6| export function getEnumValues(\n   7|   enumType: SwaggerEnumType | (() => SwaggerEnumType)\n   8| ): string[] | number[] | boolean[] {\n   9|   if (typeof enumType === 'function') {\n  10|     return getEnumValues(enumType());\n  11|   }\n  12| \n  13|   if (Array.isArray(enumType)) {\n  14|     return enumType as string[];\n  15|   }\n  16|   if (typeof enumType !== 'object') {\n  17|     return [];\n  18|   }\n  19|   // Enums with numeric values\n  20|   //   enum Size {\n  21|   //     SMALL = 1,\n  22|   //     BIG = 2\n  23|   //   }\n  24|   // are transpiled to include a reverse mapping\n  25|   //   const Size = {\n  26|   //     \"1\": \"SMALL\",\n  27|   //     \"2\": \"BIG\",\n  28|   //     \"SMALL\": 1,\n  29|   //     \"BIG\": 2,\n  30|   //   }\n  31|   const numericValues = Object.values(enumType)\n  32|     .filter((value) => typeof value === 'number')\n  33|     .map((value: any) => value.toString());\n  34| \n  35|   return Object.keys(enumType)\n  36|     .filter((key) => !numericValues.includes(key))\n  37|     .map((key) => enumType[key]);\n  38| }\n  39| \n  40| /**\n  41|  * Every wrapper created by `createLazyEnum`.\n  42|  */\n  43| const lazyEnums = new WeakSet<object>();\n  44| \n  45| /**\n  46|  * Lazy enums whose `type` was not given by the user, so it has to be inferred from the\n  47|  * resolved values once the function is called. Keyed on the wrapper created by\n  48|  * `createLazyEnum`, which is unique per decorated property.\n  49|  */\n  50| const lazyEnumsWithInferredType = new WeakSet<object>();\n  51| \n  52| /**\n  53|  * Wraps an enum function so that it is only called when the document is generated.\n  54|  * `inferType` records that the type must then be inferred from the resolved values.\n  55|  *\n  56|  * A function that is already a wrapper is returned as is, to keep what was recorded\n  57|  * for it: the mapped types (`PartialType`, `PickType`...) apply `ApiProperty` again\n  58|  * with the stored metadata, where `type` is set by then.\n  59|  */\n  60| export function createLazyEnum(\n  61|   enumFn: () => any[] | Record<string, any>,\n  62|   inferType: boolean\n  63| ): () => any[] | Record<string, any> {\n  64|   if (lazyEnums.has(enumFn)) {\n  65|     return enumFn;\n  66|   }\n  67|   const lazyEnum = () => enumFn();\n  68|   lazyEnums.add(lazyEnum);\n  69|   if (inferType) {\n  70|     lazyEnumsWithInferredType.add(lazyEnum);\n  71|   }\n  72|   return lazyEnum;\n  73| }\n  74| \n  75| export function isLazyEnumTypeInferred(lazyEnum: object): boolean {\n  76|   return lazyEnumsWithInferredType.has(lazyEnum);\n  77| }\n  78| \n  79| /**\n  80|  * Infers the schema type of the enum `values`. Numeric values keep a declared\n... 76 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+            "baseSha": "0a1c7f6aeb972c71c596b129cd1871846658fda0",
+            "analystPrompt": "ITEM: lib/utils/enum.utils.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (2):\n- L37: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.\n- L155: TS7053 Element implicitly has an 'any' type because expression of type '\"enum\"' can't be used to index type 'SchemaObject | ReferenceObject'.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [semantic] lib/utils/reverse-object-keys.util.ts (1->0 errors): export function reverseObjectKeys<T>( originalObject: Record<string, T> ): Record<string, T>\n- [semantic] lib/plugin/utils/ast-utils.ts (3->0 errors): export function renderDocNode(docNode: DocNode) | export function isArray(type: Type) | export function isTuple(type: Type) | export function getTypeArgum…\n- [semantic] lib/extra/swagger-shim.ts (1->0 errors): export function ApiProperty() | export function ApiPropertyOptional() | export function ApiResponseProperty() | export function ApiBasicAuth() | export functi…\nFILE CONTENT (first 80 of 156 lines; line numbers on the left):\n   1| import isString from 'es-toolkit/compat/isString';\n   2| import { SchemaObject } from '../interfaces/open-api-spec.interface.js';\n   3| import { SchemaObjectMetadata } from '../interfaces/schema-object-metadata.interface.js';\n   4| import { SwaggerEnumType } from '../types/swagger-enum.type.js';\n   5| \n   6| export function getEnumValues(\n   7|   enumType: SwaggerEnumType | (() => SwaggerEnumType)\n   8| ): string[] | number[] | boolean[] {\n   9|   if (typeof enumType === 'function') {\n  10|     return getEnumValues(enumType());\n  11|   }\n  12| \n  13|   if (Array.isArray(enumType)) {\n  14|     return enumType as string[];\n  15|   }\n  16|   if (typeof enumType !== 'object') {\n  17|     return [];\n  18|   }\n  19|   // Enums with numeric values\n  20|   //   enum Size {\n  21|   //     SMALL = 1,\n  22|   //     BIG = 2\n  23|   //   }\n  24|   // are transpiled to include a reverse mapping\n  25|   //   const Size = {\n  26|   //     \"1\": \"SMALL\",\n  27|   //     \"2\": \"BIG\",\n  28|   //     \"SMALL\": 1,\n  29|   //     \"BIG\": 2,\n  30|   //   }\n  31|   const numericValues = Object.values(enumType)\n  32|     .filter((value) => typeof value === 'number')\n  33|     .map((value: any) => value.toString());\n  34| \n  35|   return Object.keys(enumType)\n  36|     .filter((key) => !numericValues.includes(key))\n  37|     .map((key) => enumType[key]);\n  38| }\n  39| \n  40| /**\n  41|  * Every wrapper created by `createLazyEnum`.\n  42|  */\n  43| const lazyEnums = new WeakSet<object>();\n  44| \n  45| /**\n  46|  * Lazy enums whose `type` was not given by the user, so it has to be inferred from the\n  47|  * resolved values once the function is called. Keyed on the wrapper created by\n  48|  * `createLazyEnum`, which is unique per decorated property.\n  49|  */\n  50| const lazyEnumsWithInferredType = new WeakSet<object>();\n  51| \n  52| /**\n  53|  * Wraps an enum function so that it is only called when the document is generated.\n  54|  * `inferType` records that the type must then be inferred from the resolved values.\n  55|  *\n  56|  * A function that is already a wrapper is returned as is, to keep what was recorded\n  57|  * for it: the mapped types (`PartialType`, `PickType`...) apply `ApiProperty` again\n  58|  * with the stored metadata, where `type` is set by then.\n  59|  */\n  60| export function createLazyEnum(\n  61|   enumFn: () => any[] | Record<string, any>,\n  62|   inferType: boolean\n  63| ): () => any[] | Record<string, any> {\n  64|   if (lazyEnums.has(enumFn)) {\n  65|     return enumFn;\n  66|   }\n  67|   const lazyEnum = () => enumFn();\n  68|   lazyEnums.add(lazyEnum);\n  69|   if (inferType) {\n  70|     lazyEnumsWithInferredType.add(lazyEnum);\n  71|   }\n  72|   return lazyEnum;\n  73| }\n  74| \n  75| export function isLazyEnumTypeInferred(lazyEnum: object): boolean {\n  76|   return lazyEnumsWithInferredType.has(lazyEnum);\n  77| }\n  78| \n  79| /**\n  80|  * Infers the schema type of the enum `values`. Numeric values keep a declared\n... 76 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
           }
         },
         {
@@ -142,69 +142,69 @@
           "kind": "agent",
           "status": "succeeded",
           "superstep": 1,
-          "startedAt": "2026-12-23T12:03:44.275Z",
-          "endedAt": "2026-12-23T12:03:44.280Z",
-          "input": "ITEM: lib/utils/enum.utils.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (2):\n- L37: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.\n- L155: TS7053 Element implicitly has an 'any' type because expression of type '\"enum\"' can't be used to index type 'SchemaObject | ReferenceObject'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/utils/reverse-object-keys.util.ts [REJECT]: ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/extra/swagger-shim.ts [REJECT]: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/plugin/utils/ast-utils.ts [REJECT]: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/plugin/utils/plugin-utils.ts [REJECT]: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)\nFILE CONTENT (first 80 of 156 lines; line numbers on the left):\n   1| import isString from 'es-toolkit/compat/isString';\n   2| import { SchemaObject } from '../interfaces/open-api-spec.interface.js';\n   3| import { SchemaObjectMetadata } from '../interfaces/schema-object-metadata.interface.js';\n   4| import { SwaggerEnumType } from '../types/swagger-enum.type.js';\n   5| \n   6| export function getEnumValues(\n   7|   enumType: SwaggerEnumType | (() => SwaggerEnumType)\n   8| ): string[] | number[] | boolean[] {\n   9|   if (typeof enumType === 'function') {\n  10|     return getEnumValues(enumType());\n  11|   }\n  12| \n  13|   if (Array.isArray(enumType)) {\n  14|     return enumType as string[];\n  15|   }\n  16|   if (typeof enumType !== 'object') {\n  17|     return [];\n  18|   }\n  19|   // Enums with numeric values\n  20|   //   enum Size {\n  21|   //     SMALL = 1,\n  22|   //     BIG = 2\n  23|   //   }\n  24|   // are transpiled to include a reverse mapping\n  25|   //   const Size = {\n  26|   //     \"1\": \"SMALL\",\n  27|   //     \"2\": \"BIG\",\n  28|   //     \"SMALL\": 1,\n  29|   //     \"BIG\": 2,\n  30|   //   }\n  31|   const numericValues = Object.values(enumType)\n  32|     .filter((value) => typeof value === 'number')\n  33|     .map((value: any) => value.toString());\n  34| \n  35|   return Object.keys(enumType)\n  36|     .filter((key) => !numericValues.includes(key))\n  37|     .map((key) => enumType[key]);\n  38| }\n  39| \n  40| /**\n  41|  * Every wrapper created by `createLazyEnum`.\n  42|  */\n  43| const lazyEnums = new WeakSet<object>();\n  44| \n  45| /**\n  46|  * Lazy enums whose `type` was not given by the user, so it has to be inferred from the\n  47|  * resolved values once the function is called. Keyed on the wrapper created by\n  48|  * `createLazyEnum`, which is unique per decorated property.\n  49|  */\n  50| const lazyEnumsWithInferredType = new WeakSet<object>();\n  51| \n  52| /**\n  53|  * Wraps an enum function so that it is only called when the document is generated.\n  54|  * `inferType` records that the type must then be inferred from the resolved values.\n  55|  *\n  56|  * A function that is already a wrapper is returned as is, to keep what was recorded\n  57|  * for it: the mapped types (`PartialType`, `PickType`...) apply `ApiProperty` again\n  58|  * with the stored metadata, where `type` is set by then.\n  59|  */\n  60| export function createLazyEnum(\n  61|   enumFn: () => any[] | Record<string, any>,\n  62|   inferType: boolean\n  63| ): () => any[] | Record<string, any> {\n  64|   if (lazyEnums.has(enumFn)) {\n  65|     return enumFn;\n  66|   }\n  67|   const lazyEnum = () => enumFn();\n  68|   lazyEnums.add(lazyEnum);\n  69|   if (inferType) {\n  70|     lazyEnumsWithInferredType.add(lazyEnum);\n  71|   }\n  72|   return lazyEnum;\n  73| }\n  74| \n  75| export function isLazyEnumTypeInferred(lazyEnum: object): boolean {\n  76|   return lazyEnumsWithInferredType.has(lazyEnum);\n  77| }\n  78| \n  79| /**\n  80|  * Infers the schema type of the enum `values`. Numeric values keep a declared\n... 76 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
+          "startedAt": "2026-12-23T14:43:01.643Z",
+          "endedAt": "2026-12-23T14:43:01.693Z",
+          "input": "ITEM: lib/utils/enum.utils.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (2):\n- L37: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.\n- L155: TS7053 Element implicitly has an 'any' type because expression of type '\"enum\"' can't be used to index type 'SchemaObject | ReferenceObject'.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [semantic] lib/utils/reverse-object-keys.util.ts (1->0 errors): export function reverseObjectKeys<T>( originalObject: Record<string, T> ): Record<string, T>\n- [semantic] lib/plugin/utils/ast-utils.ts (3->0 errors): export function renderDocNode(docNode: DocNode) | export function isArray(type: Type) | export function isTuple(type: Type) | export function getTypeArgum…\n- [semantic] lib/extra/swagger-shim.ts (1->0 errors): export function ApiProperty() | export function ApiPropertyOptional() | export function ApiResponseProperty() | export function ApiBasicAuth() | export functi…\nFILE CONTENT (first 80 of 156 lines; line numbers on the left):\n   1| import isString from 'es-toolkit/compat/isString';\n   2| import { SchemaObject } from '../interfaces/open-api-spec.interface.js';\n   3| import { SchemaObjectMetadata } from '../interfaces/schema-object-metadata.interface.js';\n   4| import { SwaggerEnumType } from '../types/swagger-enum.type.js';\n   5| \n   6| export function getEnumValues(\n   7|   enumType: SwaggerEnumType | (() => SwaggerEnumType)\n   8| ): string[] | number[] | boolean[] {\n   9|   if (typeof enumType === 'function') {\n  10|     return getEnumValues(enumType());\n  11|   }\n  12| \n  13|   if (Array.isArray(enumType)) {\n  14|     return enumType as string[];\n  15|   }\n  16|   if (typeof enumType !== 'object') {\n  17|     return [];\n  18|   }\n  19|   // Enums with numeric values\n  20|   //   enum Size {\n  21|   //     SMALL = 1,\n  22|   //     BIG = 2\n  23|   //   }\n  24|   // are transpiled to include a reverse mapping\n  25|   //   const Size = {\n  26|   //     \"1\": \"SMALL\",\n  27|   //     \"2\": \"BIG\",\n  28|   //     \"SMALL\": 1,\n  29|   //     \"BIG\": 2,\n  30|   //   }\n  31|   const numericValues = Object.values(enumType)\n  32|     .filter((value) => typeof value === 'number')\n  33|     .map((value: any) => value.toString());\n  34| \n  35|   return Object.keys(enumType)\n  36|     .filter((key) => !numericValues.includes(key))\n  37|     .map((key) => enumType[key]);\n  38| }\n  39| \n  40| /**\n  41|  * Every wrapper created by `createLazyEnum`.\n  42|  */\n  43| const lazyEnums = new WeakSet<object>();\n  44| \n  45| /**\n  46|  * Lazy enums whose `type` was not given by the user, so it has to be inferred from the\n  47|  * resolved values once the function is called. Keyed on the wrapper created by\n  48|  * `createLazyEnum`, which is unique per decorated property.\n  49|  */\n  50| const lazyEnumsWithInferredType = new WeakSet<object>();\n  51| \n  52| /**\n  53|  * Wraps an enum function so that it is only called when the document is generated.\n  54|  * `inferType` records that the type must then be inferred from the resolved values.\n  55|  *\n  56|  * A function that is already a wrapper is returned as is, to keep what was recorded\n  57|  * for it: the mapped types (`PartialType`, `PickType`...) apply `ApiProperty` again\n  58|  * with the stored metadata, where `type` is set by then.\n  59|  */\n  60| export function createLazyEnum(\n  61|   enumFn: () => any[] | Record<string, any>,\n  62|   inferType: boolean\n  63| ): () => any[] | Record<string, any> {\n  64|   if (lazyEnums.has(enumFn)) {\n  65|     return enumFn;\n  66|   }\n  67|   const lazyEnum = () => enumFn();\n  68|   lazyEnums.add(lazyEnum);\n  69|   if (inferType) {\n  70|     lazyEnumsWithInferredType.add(lazyEnum);\n  71|   }\n  72|   return lazyEnum;\n  73| }\n  74| \n  75| export function isLazyEnumTypeInferred(lazyEnum: object): boolean {\n  76|   return lazyEnumsWithInferredType.has(lazyEnum);\n  77| }\n  78| \n  79| /**\n  80|  * Infers the schema type of the enum `values`. Numeric values keep a declared\n... 76 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
           "output": {
-            "id": "run_abc19215-cb92-4c74-a5be-8b933453f748",
+            "id": "run_0366bcbc-99ef-48cc-b0f5-6783f3af37d6",
             "agentId": "ratchet-analyst",
-            "sessionId": "session_45350f59-2936-40e2-9267-80b3818641bd",
-            "traceId": "trace_aadb5065-275e-4cf7-8268-aafcaec0cb43",
+            "sessionId": "session_6e045fdf-081e-4723-a298-2c4110b44183",
+            "traceId": "trace_9a726fd0-0b18-4c6a-b835-0ada5a28b8bd",
             "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L37: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.; L155: TS7053 Element implicitly has an 'any' type because expression of type '\\\"enum\\\"' can't be used to index type 'SchemaObject | ReferenceObject'.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
             "toolResults": [],
             "learningItems": 0,
             "memoriesWritten": 0
           },
-          "runtimeRunId": "run_abc19215-cb92-4c74-a5be-8b933453f748",
-          "runtimeTraceId": "trace_aadb5065-275e-4cf7-8268-aafcaec0cb43"
+          "runtimeRunId": "run_0366bcbc-99ef-48cc-b0f5-6783f3af37d6",
+          "runtimeTraceId": "trace_9a726fd0-0b18-4c6a-b835-0ada5a28b8bd"
         },
         {
           "nodeId": "typist",
           "kind": "tool",
           "status": "succeeded",
           "superstep": 2,
-          "startedAt": "2026-12-23T12:03:44.284Z",
-          "endedAt": "2026-12-23T12:03:46.532Z",
+          "startedAt": "2026-12-23T14:43:01.698Z",
+          "endedAt": "2026-12-23T14:48:57.133Z",
           "input": {
-            "id": "run_abc19215-cb92-4c74-a5be-8b933453f748",
+            "id": "run_0366bcbc-99ef-48cc-b0f5-6783f3af37d6",
             "agentId": "ratchet-analyst",
-            "sessionId": "session_45350f59-2936-40e2-9267-80b3818641bd",
-            "traceId": "trace_aadb5065-275e-4cf7-8268-aafcaec0cb43",
+            "sessionId": "session_6e045fdf-081e-4723-a298-2c4110b44183",
+            "traceId": "trace_9a726fd0-0b18-4c6a-b835-0ada5a28b8bd",
             "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L37: TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'.; L155: TS7053 Element implicitly has an 'any' type because expression of type '\\\"enum\\\"' can't be used to index type 'SchemaObject | ReferenceObject'.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
             "toolResults": [],
             "learningItems": 0,
             "memoriesWritten": 0
           },
           "output": {
-            "id": "tool_call_2c2cb5c0-e925-4f16-a0f2-7367cce8ce11",
+            "id": "tool_call_2f6b7b24-b134-4b25-a315-0176e54da01c",
             "name": "typist",
             "ok": true,
             "content": {
               "ok": true,
               "skipped": false,
-              "changed": false,
+              "changed": true,
               "provider": "tirion",
-              "durationMs": 2108,
-              "note": "tirion exited 1"
+              "durationMs": 355313,
+              "note": null
             },
             "metadata": {
-              "durationMs": 2246
+              "durationMs": 355432
             }
           },
           "toolResult": {
-            "id": "tool_call_2c2cb5c0-e925-4f16-a0f2-7367cce8ce11",
+            "id": "tool_call_2f6b7b24-b134-4b25-a315-0176e54da01c",
             "name": "typist",
             "ok": true,
             "content": {
               "ok": true,
               "skipped": false,
-              "changed": false,
+              "changed": true,
               "provider": "tirion",
-              "durationMs": 2108,
-              "note": "tirion exited 1"
+              "durationMs": 355313,
+              "note": null
             },
             "metadata": {
-              "durationMs": 2246
+              "durationMs": 355432
             }
           }
         },
@@ -213,54 +213,54 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 3,
-          "startedAt": "2026-12-23T12:03:46.534Z",
-          "endedAt": "2026-12-23T12:03:56.428Z",
+          "startedAt": "2026-12-23T14:48:57.203Z",
+          "endedAt": "2026-12-23T14:49:57.991Z",
           "input": {
-            "id": "tool_call_2c2cb5c0-e925-4f16-a0f2-7367cce8ce11",
+            "id": "tool_call_2f6b7b24-b134-4b25-a315-0176e54da01c",
             "name": "typist",
             "ok": true,
             "content": {
               "ok": true,
               "skipped": false,
-              "changed": false,
+              "changed": true,
               "provider": "tirion",
-              "durationMs": 2108,
-              "note": "tirion exited 1"
+              "durationMs": 355313,
+              "note": null
             },
             "metadata": {
-              "durationMs": 2246
+              "durationMs": 355432
             }
           },
           "output": {
-            "id": "tool_call_76a84254-cd21-4088-900d-4616466c3a88",
+            "id": "tool_call_6a606662-2ccf-4f97-9d89-79b75015eb4d",
             "name": "court",
             "ok": true,
             "content": {
-              "verdict": "REJECT",
+              "verdict": "ACCEPT_RUNTIME_FLAGGED",
               "reasons": [
-                "ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)"
+                "runtime-affecting: emitted JavaScript differs from the original"
               ],
               "cheat": [],
-              "receiptId": "bd313047d9aa9ff1"
+              "receiptId": "77c5baf37a89cb83"
             },
             "metadata": {
-              "durationMs": 9893
+              "durationMs": 60785
             }
           },
           "toolResult": {
-            "id": "tool_call_76a84254-cd21-4088-900d-4616466c3a88",
+            "id": "tool_call_6a606662-2ccf-4f97-9d89-79b75015eb4d",
             "name": "court",
             "ok": true,
             "content": {
-              "verdict": "REJECT",
+              "verdict": "ACCEPT_RUNTIME_FLAGGED",
               "reasons": [
-                "ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)"
+                "runtime-affecting: emitted JavaScript differs from the original"
               ],
               "cheat": [],
-              "receiptId": "bd313047d9aa9ff1"
+              "receiptId": "77c5baf37a89cb83"
             },
             "metadata": {
-              "durationMs": 9893
+              "durationMs": 60785
             }
           }
         },
@@ -269,52 +269,52 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 4,
-          "startedAt": "2026-12-23T12:03:56.431Z",
-          "endedAt": "2026-12-23T12:03:56.445Z",
+          "startedAt": "2026-12-23T14:49:58.088Z",
+          "endedAt": "2026-12-23T14:49:58.780Z",
           "input": {
-            "id": "tool_call_76a84254-cd21-4088-900d-4616466c3a88",
+            "id": "tool_call_6a606662-2ccf-4f97-9d89-79b75015eb4d",
             "name": "court",
             "ok": true,
             "content": {
-              "verdict": "REJECT",
+              "verdict": "ACCEPT_RUNTIME_FLAGGED",
               "reasons": [
-                "ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)"
+                "runtime-affecting: emitted JavaScript differs from the original"
               ],
               "cheat": [],
-              "receiptId": "bd313047d9aa9ff1"
+              "receiptId": "77c5baf37a89cb83"
             },
             "metadata": {
-              "durationMs": 9893
+              "durationMs": 60785
             }
           },
           "output": {
-            "id": "tool_call_2a785723-2265-4af0-a02e-a854c7298145",
+            "id": "tool_call_0d4e9fee-249b-4209-829e-60dd38051eda",
             "name": "gate",
             "ok": true,
             "content": {
-              "outcome": "REJECT",
+              "outcome": "FLAGGED",
               "reasons": [
-                "ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)"
+                "runtime-affecting: emitted JavaScript differs from the original"
               ],
-              "receiptId": "bd313047d9aa9ff1"
+              "receiptId": "77c5baf37a89cb83"
             },
             "metadata": {
-              "durationMs": 12
+              "durationMs": 688
             }
           },
           "toolResult": {
-            "id": "tool_call_2a785723-2265-4af0-a02e-a854c7298145",
+            "id": "tool_call_0d4e9fee-249b-4209-829e-60dd38051eda",
             "name": "gate",
             "ok": true,
             "content": {
-              "outcome": "REJECT",
+              "outcome": "FLAGGED",
               "reasons": [
-                "ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)"
+                "runtime-affecting: emitted JavaScript differs from the original"
               ],
-              "receiptId": "bd313047d9aa9ff1"
+              "receiptId": "77c5baf37a89cb83"
             },
             "metadata": {
-              "durationMs": 12
+              "durationMs": 688
             }
           }
         },
@@ -323,36 +323,36 @@
           "kind": "output",
           "status": "succeeded",
           "superstep": 5,
-          "startedAt": "2026-12-23T12:03:56.448Z",
-          "endedAt": "2026-12-23T12:03:56.448Z",
+          "startedAt": "2026-12-23T14:49:58.882Z",
+          "endedAt": "2026-12-23T14:49:58.883Z",
           "input": {
-            "id": "tool_call_2a785723-2265-4af0-a02e-a854c7298145",
+            "id": "tool_call_0d4e9fee-249b-4209-829e-60dd38051eda",
             "name": "gate",
             "ok": true,
             "content": {
-              "outcome": "REJECT",
+              "outcome": "FLAGGED",
               "reasons": [
-                "ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)"
+                "runtime-affecting: emitted JavaScript differs from the original"
               ],
-              "receiptId": "bd313047d9aa9ff1"
+              "receiptId": "77c5baf37a89cb83"
             },
             "metadata": {
-              "durationMs": 12
+              "durationMs": 688
             }
           },
           "output": {
-            "id": "tool_call_2a785723-2265-4af0-a02e-a854c7298145",
+            "id": "tool_call_0d4e9fee-249b-4209-829e-60dd38051eda",
             "name": "gate",
             "ok": true,
             "content": {
-              "outcome": "REJECT",
+              "outcome": "FLAGGED",
               "reasons": [
-                "ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)"
+                "runtime-affecting: emitted JavaScript differs from the original"
               ],
-              "receiptId": "bd313047d9aa9ff1"
+              "receiptId": "77c5baf37a89cb83"
             },
             "metadata": {
-              "durationMs": 12
+              "durationMs": 688
             }
           }
         }

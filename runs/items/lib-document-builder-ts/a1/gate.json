@@ -1,7 +1,7 @@
 {
-  "outcome": "REJECT",
+  "outcome": "FLAGGED",
   "reasons": [
-    "ratchet: lib/document-builder.ts stage errors did not decrease (3 -> 3)"
+    "runtime-affecting: emitted JavaScript differs from the original"
   ],
-  "receiptId": "7bdfc7020b1d5ebb"
+  "receiptId": "9fadb561aaafaea2"
 }

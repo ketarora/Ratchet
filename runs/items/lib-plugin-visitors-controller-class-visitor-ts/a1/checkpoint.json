@@ -1,10 +1,10 @@
 {
-  "workflowRunId": "workflow_run_f8200fd7-fcfe-42be-8e2a-a72795a85ad8",
+  "workflowRunId": "workflow_run_2b009e0b-e733-4b23-b505-fd4f58f13868",
   "checkpoint": {
-    "id": "workflow_checkpoint_c6004bbe-4d61-471a-abb3-699b5318b3cc",
+    "id": "workflow_checkpoint_f822edcf-007d-4f9d-9e7f-00adecdebbb1",
     "phase": "finished",
     "superstep": 5,
-    "createdAt": "2026-12-23T12:06:04.521Z",
+    "createdAt": "2026-12-23T15:02:03.393Z",
     "completedNodeIds": [
       "input",
       "analyst",
@@ -33,86 +33,86 @@
       "input": {
         "itemId": "lib/plugin/visitors/controller-class.visitor.ts",
         "attempt": 1,
-        "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
-        "analystPrompt": "ITEM: lib/plugin/visitors/controller-class.visitor.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (2):\n- L789: TS7034 Variable 'properties' implicitly has type 'any[]' in some locations where its type cannot be determined.\n- L792: TS7005 Variable 'properties' implicitly has an 'any[]' type.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/plugin/visitors/model-class.visitor.ts [REJECT]: ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17)\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/plugin/utils/ast-utils.ts [REJECT]: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/type-helpers/mapped-types.utils.ts [NEEDS_HUMAN]: risk signal: Reflect, Object.defineProperty\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7773 L206: Prefer `Number.isNaN` over `isNaN`.\nFILE CONTENT (first 80 of 973 lines; line numbers on the left):\n   1| import { HttpStatus } from '@nestjs/common';\n   2| import compact from 'es-toolkit/compat/compact';\n   3| import head from 'es-toolkit/compat/head';\n   4| import { posix } from 'path';\n   5| import * as ts from 'typescript';\n   6| import {\n   7|   ApiOperation,\n   8|   ApiParam,\n   9|   ApiQuery,\n  10|   ApiResponse\n  11| } from '../../decorators/index.js';\n  12| import { PluginOptions } from '../merge-options.js';\n  13| import { OPENAPI_NAMESPACE } from '../plugin-constants.js';\n  14| import {\n  15|   collectExistingApiParamNames,\n  16|   createLiteralFromAnyValue,\n  17|   createPrimitiveLiteral,\n  18|   getDecoratorArguments,\n  19|   getDecoratorName,\n  20|   getJSDocParamDescriptionsOfNode,\n  21|   getMainCommentOfNode,\n  22|   getNamedParamDecoratorArg,\n  23|   getTsDocErrorsOfNode,\n  24|   getTsDocTagsOfNode\n  25| } from '../utils/ast-utils.js';\n  26| import {\n  27|   convertPath,\n  28|   getDecoratorOrUndefinedByNames,\n  29|   getStringLiteralUnionValues,\n  30|   getTypeReferenceAsString,\n  31|   hasPropertyKey\n  32| } from '../utils/plugin-utils.js';\n  33| import { resolvePluginOptionsForFile } from '../utils/module-format.util.js';\n  34| import { typeReferenceToIdentifier } from '../utils/type-reference-to-identifier.util.js';\n  35| import { AbstractFileVisitor } from './abstract.visitor.js';\n  36| \n  37| type ClassMetadata = Record<string, ts.ObjectLiteralExpression>;\n  38| \n  39| export class ControllerClassVisitor extends AbstractFileVisitor {\n  40|   private readonly _collectedMetadata: Record<\n  41|     string,\n  42|     Record<string, ClassMetadata>\n  43|   > = {};\n  44|   private readonly _typeImports: Record<string, string> = {};\n  45| \n  46|   get typeImports() {\n  47|     return this._typeImports;\n  48|   }\n  49| \n  50|   collectedMetadata(): Array<\n  51|     [ts.CallExpression, Record<string, ClassMetadata>]\n  52|   > {\n  53|     return this.buildMetadataImports(this._collectedMetadata);\n  54|   }\n  55| \n  56|   visit(\n  57|     sourceFile: ts.SourceFile,\n  58|     ctx: ts.TransformationContext,\n  59|     program: ts.Program,\n  60|     options: PluginOptions\n  61|   ) {\n  62|     options = resolvePluginOptionsForFile(\n  63|       options,\n  64|       sourceFile,\n  65|       program.getCompilerOptions()\n  66|     );\n  67|     const typeChecker = program.getTypeChecker();\n  68|     this._hoistedTypeImports.clear();\n  69|     this.refreshSourceImportSpecifiers(sourceFile, typeChecker);\n  70|     if (!options.readonly) {\n  71|       sourceFile = this.updateImports(sourceFile, ctx.factory, program, options);\n  72|     }\n  73| \n  74|     const visitNode = (node: ts.Node): ts.Node => {\n  75|       if (ts.isMethodDeclaration(node)) {\n  76|         try {\n  77|           const metadata: ClassMetadata = {};\n  78|           const updatedNode = this.addDecoratorToNode(\n  79|             ctx.factory,\n  80|             node,\n... 893 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+        "baseSha": "9167b3aa7f0420daa2d84e0480ff19440d8d8d83",
+        "analystPrompt": "ITEM: lib/plugin/visitors/controller-class.visitor.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (2):\n- L789: TS7034 Variable 'properties' implicitly has type 'any[]' in some locations where its type cannot be determined.\n- L792: TS7005 Variable 'properties' implicitly has an 'any[]' type.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] lib/plugin/utils/ast-utils.ts (3->0 errors): export function renderDocNode(docNode: DocNode) | export function isArray(type: Type) | export function isTuple(type: Type) | export function getTypeArgum…\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [semantic] lib/plugin/visitors/model-class.visitor.ts (17->0 errors): export class ModelClassVisitor extends AbstractFileVisitor\n- [semantic] lib/plugin/merge-options.ts (1->0 errors): export interface PluginOptions | export const mergePluginOptions = ( options: Record<string, any> =\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7773 L206: Prefer `Number.isNaN` over `isNaN`.\nFILE CONTENT (first 80 of 973 lines; line numbers on the left):\n   1| import { HttpStatus } from '@nestjs/common';\n   2| import compact from 'es-toolkit/compat/compact';\n   3| import head from 'es-toolkit/compat/head';\n   4| import { posix } from 'path';\n   5| import * as ts from 'typescript';\n   6| import {\n   7|   ApiOperation,\n   8|   ApiParam,\n   9|   ApiQuery,\n  10|   ApiResponse\n  11| } from '../../decorators/index.js';\n  12| import { PluginOptions } from '../merge-options.js';\n  13| import { OPENAPI_NAMESPACE } from '../plugin-constants.js';\n  14| import {\n  15|   collectExistingApiParamNames,\n  16|   createLiteralFromAnyValue,\n  17|   createPrimitiveLiteral,\n  18|   getDecoratorArguments,\n  19|   getDecoratorName,\n  20|   getJSDocParamDescriptionsOfNode,\n  21|   getMainCommentOfNode,\n  22|   getNamedParamDecoratorArg,\n  23|   getTsDocErrorsOfNode,\n  24|   getTsDocTagsOfNode\n  25| } from '../utils/ast-utils.js';\n  26| import {\n  27|   convertPath,\n  28|   getDecoratorOrUndefinedByNames,\n  29|   getStringLiteralUnionValues,\n  30|   getTypeReferenceAsString,\n  31|   hasPropertyKey\n  32| } from '../utils/plugin-utils.js';\n  33| import { resolvePluginOptionsForFile } from '../utils/module-format.util.js';\n  34| import { typeReferenceToIdentifier } from '../utils/type-reference-to-identifier.util.js';\n  35| import { AbstractFileVisitor } from './abstract.visitor.js';\n  36| \n  37| type ClassMetadata = Record<string, ts.ObjectLiteralExpression>;\n  38| \n  39| export class ControllerClassVisitor extends AbstractFileVisitor {\n  40|   private readonly _collectedMetadata: Record<\n  41|     string,\n  42|     Record<string, ClassMetadata>\n  43|   > = {};\n  44|   private readonly _typeImports: Record<string, string> = {};\n  45| \n  46|   get typeImports() {\n  47|     return this._typeImports;\n  48|   }\n  49| \n  50|   collectedMetadata(): Array<\n  51|     [ts.CallExpression, Record<string, ClassMetadata>]\n  52|   > {\n  53|     return this.buildMetadataImports(this._collectedMetadata);\n  54|   }\n  55| \n  56|   visit(\n  57|     sourceFile: ts.SourceFile,\n  58|     ctx: ts.TransformationContext,\n  59|     program: ts.Program,\n  60|     options: PluginOptions\n  61|   ) {\n  62|     options = resolvePluginOptionsForFile(\n  63|       options,\n  64|       sourceFile,\n  65|       program.getCompilerOptions()\n  66|     );\n  67|     const typeChecker = program.getTypeChecker();\n  68|     this._hoistedTypeImports.clear();\n  69|     this.refreshSourceImportSpecifiers(sourceFile, typeChecker);\n  70|     if (!options.readonly) {\n  71|       sourceFile = this.updateImports(sourceFile, ctx.factory, program, options);\n  72|     }\n  73| \n  74|     const visitNode = (node: ts.Node): ts.Node => {\n  75|       if (ts.isMethodDeclaration(node)) {\n  76|         try {\n  77|           const metadata: ClassMetadata = {};\n  78|           const updatedNode = this.addDecoratorToNode(\n  79|             ctx.factory,\n  80|             node,\n... 893 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
       },
       "nodes": {
         "input": {
           "itemId": "lib/plugin/visitors/controller-class.visitor.ts",
           "attempt": 1,
-          "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
-          "analystPrompt": "ITEM: lib/plugin/visitors/controller-class.visitor.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (2):\n- L789: TS7034 Variable 'properties' implicitly has type 'any[]' in some locations where its type cannot be determined.\n- L792: TS7005 Variable 'properties' implicitly has an 'any[]' type.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/plugin/visitors/model-class.visitor.ts [REJECT]: ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17)\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/plugin/utils/ast-utils.ts [REJECT]: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/type-helpers/mapped-types.utils.ts [NEEDS_HUMAN]: risk signal: Reflect, Object.defineProperty\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7773 L206: Prefer `Number.isNaN` over `isNaN`.\nFILE CONTENT (first 80 of 973 lines; line numbers on the left):\n   1| import { HttpStatus } from '@nestjs/common';\n   2| import compact from 'es-toolkit/compat/compact';\n   3| import head from 'es-toolkit/compat/head';\n   4| import { posix } from 'path';\n   5| import * as ts from 'typescript';\n   6| import {\n   7|   ApiOperation,\n   8|   ApiParam,\n   9|   ApiQuery,\n  10|   ApiResponse\n  11| } from '../../decorators/index.js';\n  12| import { PluginOptions } from '../merge-options.js';\n  13| import { OPENAPI_NAMESPACE } from '../plugin-constants.js';\n  14| import {\n  15|   collectExistingApiParamNames,\n  16|   createLiteralFromAnyValue,\n  17|   createPrimitiveLiteral,\n  18|   getDecoratorArguments,\n  19|   getDecoratorName,\n  20|   getJSDocParamDescriptionsOfNode,\n  21|   getMainCommentOfNode,\n  22|   getNamedParamDecoratorArg,\n  23|   getTsDocErrorsOfNode,\n  24|   getTsDocTagsOfNode\n  25| } from '../utils/ast-utils.js';\n  26| import {\n  27|   convertPath,\n  28|   getDecoratorOrUndefinedByNames,\n  29|   getStringLiteralUnionValues,\n  30|   getTypeReferenceAsString,\n  31|   hasPropertyKey\n  32| } from '../utils/plugin-utils.js';\n  33| import { resolvePluginOptionsForFile } from '../utils/module-format.util.js';\n  34| import { typeReferenceToIdentifier } from '../utils/type-reference-to-identifier.util.js';\n  35| import { AbstractFileVisitor } from './abstract.visitor.js';\n  36| \n  37| type ClassMetadata = Record<string, ts.ObjectLiteralExpression>;\n  38| \n  39| export class ControllerClassVisitor extends AbstractFileVisitor {\n  40|   private readonly _collectedMetadata: Record<\n  41|     string,\n  42|     Record<string, ClassMetadata>\n  43|   > = {};\n  44|   private readonly _typeImports: Record<string, string> = {};\n  45| \n  46|   get typeImports() {\n  47|     return this._typeImports;\n  48|   }\n  49| \n  50|   collectedMetadata(): Array<\n  51|     [ts.CallExpression, Record<string, ClassMetadata>]\n  52|   > {\n  53|     return this.buildMetadataImports(this._collectedMetadata);\n  54|   }\n  55| \n  56|   visit(\n  57|     sourceFile: ts.SourceFile,\n  58|     ctx: ts.TransformationContext,\n  59|     program: ts.Program,\n  60|     options: PluginOptions\n  61|   ) {\n  62|     options = resolvePluginOptionsForFile(\n  63|       options,\n  64|       sourceFile,\n  65|       program.getCompilerOptions()\n  66|     );\n  67|     const typeChecker = program.getTypeChecker();\n  68|     this._hoistedTypeImports.clear();\n  69|     this.refreshSourceImportSpecifiers(sourceFile, typeChecker);\n  70|     if (!options.readonly) {\n  71|       sourceFile = this.updateImports(sourceFile, ctx.factory, program, options);\n  72|     }\n  73| \n  74|     const visitNode = (node: ts.Node): ts.Node => {\n  75|       if (ts.isMethodDeclaration(node)) {\n  76|         try {\n  77|           const metadata: ClassMetadata = {};\n  78|           const updatedNode = this.addDecoratorToNode(\n  79|             ctx.factory,\n  80|             node,\n... 893 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          "baseSha": "9167b3aa7f0420daa2d84e0480ff19440d8d8d83",
+          "analystPrompt": "ITEM: lib/plugin/visitors/controller-class.visitor.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (2):\n- L789: TS7034 Variable 'properties' implicitly has type 'any[]' in some locations where its type cannot be determined.\n- L792: TS7005 Variable 'properties' implicitly has an 'any[]' type.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] lib/plugin/utils/ast-utils.ts (3->0 errors): export function renderDocNode(docNode: DocNode) | export function isArray(type: Type) | export function isTuple(type: Type) | export function getTypeArgum…\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [semantic] lib/plugin/visitors/model-class.visitor.ts (17->0 errors): export class ModelClassVisitor extends AbstractFileVisitor\n- [semantic] lib/plugin/merge-options.ts (1->0 errors): export interface PluginOptions | export const mergePluginOptions = ( options: Record<string, any> =\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7773 L206: Prefer `Number.isNaN` over `isNaN`.\nFILE CONTENT (first 80 of 973 lines; line numbers on the left):\n   1| import { HttpStatus } from '@nestjs/common';\n   2| import compact from 'es-toolkit/compat/compact';\n   3| import head from 'es-toolkit/compat/head';\n   4| import { posix } from 'path';\n   5| import * as ts from 'typescript';\n   6| import {\n   7|   ApiOperation,\n   8|   ApiParam,\n   9|   ApiQuery,\n  10|   ApiResponse\n  11| } from '../../decorators/index.js';\n  12| import { PluginOptions } from '../merge-options.js';\n  13| import { OPENAPI_NAMESPACE } from '../plugin-constants.js';\n  14| import {\n  15|   collectExistingApiParamNames,\n  16|   createLiteralFromAnyValue,\n  17|   createPrimitiveLiteral,\n  18|   getDecoratorArguments,\n  19|   getDecoratorName,\n  20|   getJSDocParamDescriptionsOfNode,\n  21|   getMainCommentOfNode,\n  22|   getNamedParamDecoratorArg,\n  23|   getTsDocErrorsOfNode,\n  24|   getTsDocTagsOfNode\n  25| } from '../utils/ast-utils.js';\n  26| import {\n  27|   convertPath,\n  28|   getDecoratorOrUndefinedByNames,\n  29|   getStringLiteralUnionValues,\n  30|   getTypeReferenceAsString,\n  31|   hasPropertyKey\n  32| } from '../utils/plugin-utils.js';\n  33| import { resolvePluginOptionsForFile } from '../utils/module-format.util.js';\n  34| import { typeReferenceToIdentifier } from '../utils/type-reference-to-identifier.util.js';\n  35| import { AbstractFileVisitor } from './abstract.visitor.js';\n  36| \n  37| type ClassMetadata = Record<string, ts.ObjectLiteralExpression>;\n  38| \n  39| export class ControllerClassVisitor extends AbstractFileVisitor {\n  40|   private readonly _collectedMetadata: Record<\n  41|     string,\n  42|     Record<string, ClassMetadata>\n  43|   > = {};\n  44|   private readonly _typeImports: Record<string, string> = {};\n  45| \n  46|   get typeImports() {\n  47|     return this._typeImports;\n  48|   }\n  49| \n  50|   collectedMetadata(): Array<\n  51|     [ts.CallExpression, Record<string, ClassMetadata>]\n  52|   > {\n  53|     return this.buildMetadataImports(this._collectedMetadata);\n  54|   }\n  55| \n  56|   visit(\n  57|     sourceFile: ts.SourceFile,\n  58|     ctx: ts.TransformationContext,\n  59|     program: ts.Program,\n  60|     options: PluginOptions\n  61|   ) {\n  62|     options = resolvePluginOptionsForFile(\n  63|       options,\n  64|       sourceFile,\n  65|       program.getCompilerOptions()\n  66|     );\n  67|     const typeChecker = program.getTypeChecker();\n  68|     this._hoistedTypeImports.clear();\n  69|     this.refreshSourceImportSpecifiers(sourceFile, typeChecker);\n  70|     if (!options.readonly) {\n  71|       sourceFile = this.updateImports(sourceFile, ctx.factory, program, options);\n  72|     }\n  73| \n  74|     const visitNode = (node: ts.Node): ts.Node => {\n  75|       if (ts.isMethodDeclaration(node)) {\n  76|         try {\n  77|           const metadata: ClassMetadata = {};\n  78|           const updatedNode = this.addDecoratorToNode(\n  79|             ctx.factory,\n  80|             node,\n... 893 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
         },
         "analyst": {
-          "id": "run_dd001bcf-8937-43b1-bef6-82412b3847ed",
+          "id": "run_2de579d6-bf97-45ce-9348-15b124ebfdf6",
           "agentId": "ratchet-analyst",
-          "sessionId": "session_1b18d5fe-d746-4fce-aaf7-4e4d8be92cfb",
-          "traceId": "trace_98a00a9d-d404-4a93-beb5-deb7b3a717b9",
+          "sessionId": "session_92d34def-8458-4f95-a221-def83267287b",
+          "traceId": "trace_77c13876-c5ae-4cc9-86fb-900fe6059259",
           "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L789: TS7034 Variable 'properties' implicitly has type 'any[]' in some locations where its type cannot be determined.; L792: TS7005 Variable 'properties' implicitly has an 'any[]' type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
           "toolResults": [],
           "learningItems": 0,
           "memoriesWritten": 0
         },
         "typist": {
-          "id": "tool_call_ea39217a-9c9e-486c-a912-10b940bfca3b",
+          "id": "tool_call_9921fb48-cede-4ffe-bba8-9636edc2f140",
           "name": "typist",
           "ok": true,
           "content": {
             "ok": true,
             "skipped": false,
-            "changed": false,
+            "changed": true,
             "provider": "tirion",
-            "durationMs": 2743,
-            "note": "tirion exited 1"
+            "durationMs": 47356,
+            "note": null
           },
           "metadata": {
-            "durationMs": 2876
+            "durationMs": 47473
           }
         },
         "court": {
-          "id": "tool_call_308483cd-809b-4274-a9c6-d76830c24d6e",
+          "id": "tool_call_fa0e8a59-2f1c-4f0b-8452-11ef3fbd40ae",
           "name": "court",
           "ok": true,
           "content": {
-            "verdict": "REJECT",
-            "reasons": [
-              "ratchet: lib/plugin/visitors/controller-class.visitor.ts stage errors did not decrease (2 -> 2)"
-            ],
+            "verdict": "ACCEPT_TYPE_ONLY",
+            "reasons": [],
             "cheat": [],
-            "receiptId": "19365d3466b7c02d"
+            "receiptId": "c934f7154b29fe3d"
           },
           "metadata": {
-            "durationMs": 9458
+            "durationMs": 57181
           }
         },
         "gate": {
-          "id": "tool_call_d9e020c7-503c-4401-a952-028ba2ae077a",
+          "id": "tool_call_fee54d46-661d-4d60-bedb-d0bffda48aea",
           "name": "gate",
           "ok": true,
           "content": {
-            "outcome": "REJECT",
-            "reasons": [
-              "ratchet: lib/plugin/visitors/controller-class.visitor.ts stage errors did not decrease (2 -> 2)"
-            ],
-            "receiptId": "19365d3466b7c02d"
+            "outcome": "DONE",
+            "reasons": [],
+            "receiptId": "c934f7154b29fe3d",
+            "sonar": "OK",
+            "pr": 6,
+            "url": "https://github.com/ketarora/swagger/pull/6"
           },
           "metadata": {
-            "durationMs": 10
+            "durationMs": 54530
           }
         },
         "final": {
-          "id": "tool_call_d9e020c7-503c-4401-a952-028ba2ae077a",
+          "id": "tool_call_fee54d46-661d-4d60-bedb-d0bffda48aea",
           "name": "gate",
           "ok": true,
           "content": {
-            "outcome": "REJECT",
-            "reasons": [
-              "ratchet: lib/plugin/visitors/controller-class.visitor.ts stage errors did not decrease (2 -> 2)"
-            ],
-            "receiptId": "19365d3466b7c02d"
+            "outcome": "DONE",
+            "reasons": [],
+            "receiptId": "c934f7154b29fe3d",
+            "sonar": "OK",
+            "pr": 6,
+            "url": "https://github.com/ketarora/swagger/pull/6"
           },
           "metadata": {
-            "durationMs": 10
+            "durationMs": 54530
           }
         }
       },
@@ -122,19 +122,19 @@
           "kind": "input",
           "status": "succeeded",
           "superstep": 0,
-          "startedAt": "2026-12-23T12:05:52.155Z",
-          "endedAt": "2026-12-23T12:05:52.156Z",
+          "startedAt": "2026-12-23T14:57:30.578Z",
+          "endedAt": "2026-12-23T14:57:30.579Z",
           "input": {
             "itemId": "lib/plugin/visitors/controller-class.visitor.ts",
             "attempt": 1,
-            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
-            "analystPrompt": "ITEM: lib/plugin/visitors/controller-class.visitor.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (2):\n- L789: TS7034 Variable 'properties' implicitly has type 'any[]' in some locations where its type cannot be determined.\n- L792: TS7005 Variable 'properties' implicitly has an 'any[]' type.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/plugin/visitors/model-class.visitor.ts [REJECT]: ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17)\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/plugin/utils/ast-utils.ts [REJECT]: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/type-helpers/mapped-types.utils.ts [NEEDS_HUMAN]: risk signal: Reflect, Object.defineProperty\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7773 L206: Prefer `Number.isNaN` over `isNaN`.\nFILE CONTENT (first 80 of 973 lines; line numbers on the left):\n   1| import { HttpStatus } from '@nestjs/common';\n   2| import compact from 'es-toolkit/compat/compact';\n   3| import head from 'es-toolkit/compat/head';\n   4| import { posix } from 'path';\n   5| import * as ts from 'typescript';\n   6| import {\n   7|   ApiOperation,\n   8|   ApiParam,\n   9|   ApiQuery,\n  10|   ApiResponse\n  11| } from '../../decorators/index.js';\n  12| import { PluginOptions } from '../merge-options.js';\n  13| import { OPENAPI_NAMESPACE } from '../plugin-constants.js';\n  14| import {\n  15|   collectExistingApiParamNames,\n  16|   createLiteralFromAnyValue,\n  17|   createPrimitiveLiteral,\n  18|   getDecoratorArguments,\n  19|   getDecoratorName,\n  20|   getJSDocParamDescriptionsOfNode,\n  21|   getMainCommentOfNode,\n  22|   getNamedParamDecoratorArg,\n  23|   getTsDocErrorsOfNode,\n  24|   getTsDocTagsOfNode\n  25| } from '../utils/ast-utils.js';\n  26| import {\n  27|   convertPath,\n  28|   getDecoratorOrUndefinedByNames,\n  29|   getStringLiteralUnionValues,\n  30|   getTypeReferenceAsString,\n  31|   hasPropertyKey\n  32| } from '../utils/plugin-utils.js';\n  33| import { resolvePluginOptionsForFile } from '../utils/module-format.util.js';\n  34| import { typeReferenceToIdentifier } from '../utils/type-reference-to-identifier.util.js';\n  35| import { AbstractFileVisitor } from './abstract.visitor.js';\n  36| \n  37| type ClassMetadata = Record<string, ts.ObjectLiteralExpression>;\n  38| \n  39| export class ControllerClassVisitor extends AbstractFileVisitor {\n  40|   private readonly _collectedMetadata: Record<\n  41|     string,\n  42|     Record<string, ClassMetadata>\n  43|   > = {};\n  44|   private readonly _typeImports: Record<string, string> = {};\n  45| \n  46|   get typeImports() {\n  47|     return this._typeImports;\n  48|   }\n  49| \n  50|   collectedMetadata(): Array<\n  51|     [ts.CallExpression, Record<string, ClassMetadata>]\n  52|   > {\n  53|     return this.buildMetadataImports(this._collectedMetadata);\n  54|   }\n  55| \n  56|   visit(\n  57|     sourceFile: ts.SourceFile,\n  58|     ctx: ts.TransformationContext,\n  59|     program: ts.Program,\n  60|     options: PluginOptions\n  61|   ) {\n  62|     options = resolvePluginOptionsForFile(\n  63|       options,\n  64|       sourceFile,\n  65|       program.getCompilerOptions()\n  66|     );\n  67|     const typeChecker = program.getTypeChecker();\n  68|     this._hoistedTypeImports.clear();\n  69|     this.refreshSourceImportSpecifiers(sourceFile, typeChecker);\n  70|     if (!options.readonly) {\n  71|       sourceFile = this.updateImports(sourceFile, ctx.factory, program, options);\n  72|     }\n  73| \n  74|     const visitNode = (node: ts.Node): ts.Node => {\n  75|       if (ts.isMethodDeclaration(node)) {\n  76|         try {\n  77|           const metadata: ClassMetadata = {};\n  78|           const updatedNode = this.addDecoratorToNode(\n  79|             ctx.factory,\n  80|             node,\n... 893 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+            "baseSha": "9167b3aa7f0420daa2d84e0480ff19440d8d8d83",
+            "analystPrompt": "ITEM: lib/plugin/visitors/controller-class.visitor.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (2):\n- L789: TS7034 Variable 'properties' implicitly has type 'any[]' in some locations where its type cannot be determined.\n- L792: TS7005 Variable 'properties' implicitly has an 'any[]' type.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] lib/plugin/utils/ast-utils.ts (3->0 errors): export function renderDocNode(docNode: DocNode) | export function isArray(type: Type) | export function isTuple(type: Type) | export function getTypeArgum…\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [semantic] lib/plugin/visitors/model-class.visitor.ts (17->0 errors): export class ModelClassVisitor extends AbstractFileVisitor\n- [semantic] lib/plugin/merge-options.ts (1->0 errors): export interface PluginOptions | export const mergePluginOptions = ( options: Record<string, any> =\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7773 L206: Prefer `Number.isNaN` over `isNaN`.\nFILE CONTENT (first 80 of 973 lines; line numbers on the left):\n   1| import { HttpStatus } from '@nestjs/common';\n   2| import compact from 'es-toolkit/compat/compact';\n   3| import head from 'es-toolkit/compat/head';\n   4| import { posix } from 'path';\n   5| import * as ts from 'typescript';\n   6| import {\n   7|   ApiOperation,\n   8|   ApiParam,\n   9|   ApiQuery,\n  10|   ApiResponse\n  11| } from '../../decorators/index.js';\n  12| import { PluginOptions } from '../merge-options.js';\n  13| import { OPENAPI_NAMESPACE } from '../plugin-constants.js';\n  14| import {\n  15|   collectExistingApiParamNames,\n  16|   createLiteralFromAnyValue,\n  17|   createPrimitiveLiteral,\n  18|   getDecoratorArguments,\n  19|   getDecoratorName,\n  20|   getJSDocParamDescriptionsOfNode,\n  21|   getMainCommentOfNode,\n  22|   getNamedParamDecoratorArg,\n  23|   getTsDocErrorsOfNode,\n  24|   getTsDocTagsOfNode\n  25| } from '../utils/ast-utils.js';\n  26| import {\n  27|   convertPath,\n  28|   getDecoratorOrUndefinedByNames,\n  29|   getStringLiteralUnionValues,\n  30|   getTypeReferenceAsString,\n  31|   hasPropertyKey\n  32| } from '../utils/plugin-utils.js';\n  33| import { resolvePluginOptionsForFile } from '../utils/module-format.util.js';\n  34| import { typeReferenceToIdentifier } from '../utils/type-reference-to-identifier.util.js';\n  35| import { AbstractFileVisitor } from './abstract.visitor.js';\n  36| \n  37| type ClassMetadata = Record<string, ts.ObjectLiteralExpression>;\n  38| \n  39| export class ControllerClassVisitor extends AbstractFileVisitor {\n  40|   private readonly _collectedMetadata: Record<\n  41|     string,\n  42|     Record<string, ClassMetadata>\n  43|   > = {};\n  44|   private readonly _typeImports: Record<string, string> = {};\n  45| \n  46|   get typeImports() {\n  47|     return this._typeImports;\n  48|   }\n  49| \n  50|   collectedMetadata(): Array<\n  51|     [ts.CallExpression, Record<string, ClassMetadata>]\n  52|   > {\n  53|     return this.buildMetadataImports(this._collectedMetadata);\n  54|   }\n  55| \n  56|   visit(\n  57|     sourceFile: ts.SourceFile,\n  58|     ctx: ts.TransformationContext,\n  59|     program: ts.Program,\n  60|     options: PluginOptions\n  61|   ) {\n  62|     options = resolvePluginOptionsForFile(\n  63|       options,\n  64|       sourceFile,\n  65|       program.getCompilerOptions()\n  66|     );\n  67|     const typeChecker = program.getTypeChecker();\n  68|     this._hoistedTypeImports.clear();\n  69|     this.refreshSourceImportSpecifiers(sourceFile, typeChecker);\n  70|     if (!options.readonly) {\n  71|       sourceFile = this.updateImports(sourceFile, ctx.factory, program, options);\n  72|     }\n  73| \n  74|     const visitNode = (node: ts.Node): ts.Node => {\n  75|       if (ts.isMethodDeclaration(node)) {\n  76|         try {\n  77|           const metadata: ClassMetadata = {};\n  78|           const updatedNode = this.addDecoratorToNode(\n  79|             ctx.factory,\n  80|             node,\n... 893 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
           },
           "output": {
             "itemId": "lib/plugin/visitors/controller-class.visitor.ts",
             "attempt": 1,
-            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
-            "analystPrompt": "ITEM: lib/plugin/visitors/controller-class.visitor.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (2):\n- L789: TS7034 Variable 'properties' implicitly has type 'any[]' in some locations where its type cannot be determined.\n- L792: TS7005 Variable 'properties' implicitly has an 'any[]' type.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/plugin/visitors/model-class.visitor.ts [REJECT]: ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17)\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/plugin/utils/ast-utils.ts [REJECT]: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/type-helpers/mapped-types.utils.ts [NEEDS_HUMAN]: risk signal: Reflect, Object.defineProperty\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7773 L206: Prefer `Number.isNaN` over `isNaN`.\nFILE CONTENT (first 80 of 973 lines; line numbers on the left):\n   1| import { HttpStatus } from '@nestjs/common';\n   2| import compact from 'es-toolkit/compat/compact';\n   3| import head from 'es-toolkit/compat/head';\n   4| import { posix } from 'path';\n   5| import * as ts from 'typescript';\n   6| import {\n   7|   ApiOperation,\n   8|   ApiParam,\n   9|   ApiQuery,\n  10|   ApiResponse\n  11| } from '../../decorators/index.js';\n  12| import { PluginOptions } from '../merge-options.js';\n  13| import { OPENAPI_NAMESPACE } from '../plugin-constants.js';\n  14| import {\n  15|   collectExistingApiParamNames,\n  16|   createLiteralFromAnyValue,\n  17|   createPrimitiveLiteral,\n  18|   getDecoratorArguments,\n  19|   getDecoratorName,\n  20|   getJSDocParamDescriptionsOfNode,\n  21|   getMainCommentOfNode,\n  22|   getNamedParamDecoratorArg,\n  23|   getTsDocErrorsOfNode,\n  24|   getTsDocTagsOfNode\n  25| } from '../utils/ast-utils.js';\n  26| import {\n  27|   convertPath,\n  28|   getDecoratorOrUndefinedByNames,\n  29|   getStringLiteralUnionValues,\n  30|   getTypeReferenceAsString,\n  31|   hasPropertyKey\n  32| } from '../utils/plugin-utils.js';\n  33| import { resolvePluginOptionsForFile } from '../utils/module-format.util.js';\n  34| import { typeReferenceToIdentifier } from '../utils/type-reference-to-identifier.util.js';\n  35| import { AbstractFileVisitor } from './abstract.visitor.js';\n  36| \n  37| type ClassMetadata = Record<string, ts.ObjectLiteralExpression>;\n  38| \n  39| export class ControllerClassVisitor extends AbstractFileVisitor {\n  40|   private readonly _collectedMetadata: Record<\n  41|     string,\n  42|     Record<string, ClassMetadata>\n  43|   > = {};\n  44|   private readonly _typeImports: Record<string, string> = {};\n  45| \n  46|   get typeImports() {\n  47|     return this._typeImports;\n  48|   }\n  49| \n  50|   collectedMetadata(): Array<\n  51|     [ts.CallExpression, Record<string, ClassMetadata>]\n  52|   > {\n  53|     return this.buildMetadataImports(this._collectedMetadata);\n  54|   }\n  55| \n  56|   visit(\n  57|     sourceFile: ts.SourceFile,\n  58|     ctx: ts.TransformationContext,\n  59|     program: ts.Program,\n  60|     options: PluginOptions\n  61|   ) {\n  62|     options = resolvePluginOptionsForFile(\n  63|       options,\n  64|       sourceFile,\n  65|       program.getCompilerOptions()\n  66|     );\n  67|     const typeChecker = program.getTypeChecker();\n  68|     this._hoistedTypeImports.clear();\n  69|     this.refreshSourceImportSpecifiers(sourceFile, typeChecker);\n  70|     if (!options.readonly) {\n  71|       sourceFile = this.updateImports(sourceFile, ctx.factory, program, options);\n  72|     }\n  73| \n  74|     const visitNode = (node: ts.Node): ts.Node => {\n  75|       if (ts.isMethodDeclaration(node)) {\n  76|         try {\n  77|           const metadata: ClassMetadata = {};\n  78|           const updatedNode = this.addDecoratorToNode(\n  79|             ctx.factory,\n  80|             node,\n... 893 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+            "baseSha": "9167b3aa7f0420daa2d84e0480ff19440d8d8d83",
+            "analystPrompt": "ITEM: lib/plugin/visitors/controller-class.visitor.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (2):\n- L789: TS7034 Variable 'properties' implicitly has type 'any[]' in some locations where its type cannot be determined.\n- L792: TS7005 Variable 'properties' implicitly has an 'any[]' type.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] lib/plugin/utils/ast-utils.ts (3->0 errors): export function renderDocNode(docNode: DocNode) | export function isArray(type: Type) | export function isTuple(type: Type) | export function getTypeArgum…\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [semantic] lib/plugin/visitors/model-class.visitor.ts (17->0 errors): export class ModelClassVisitor extends AbstractFileVisitor\n- [semantic] lib/plugin/merge-options.ts (1->0 errors): export interface PluginOptions | export const mergePluginOptions = ( options: Record<string, any> =\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7773 L206: Prefer `Number.isNaN` over `isNaN`.\nFILE CONTENT (first 80 of 973 lines; line numbers on the left):\n   1| import { HttpStatus } from '@nestjs/common';\n   2| import compact from 'es-toolkit/compat/compact';\n   3| import head from 'es-toolkit/compat/head';\n   4| import { posix } from 'path';\n   5| import * as ts from 'typescript';\n   6| import {\n   7|   ApiOperation,\n   8|   ApiParam,\n   9|   ApiQuery,\n  10|   ApiResponse\n  11| } from '../../decorators/index.js';\n  12| import { PluginOptions } from '../merge-options.js';\n  13| import { OPENAPI_NAMESPACE } from '../plugin-constants.js';\n  14| import {\n  15|   collectExistingApiParamNames,\n  16|   createLiteralFromAnyValue,\n  17|   createPrimitiveLiteral,\n  18|   getDecoratorArguments,\n  19|   getDecoratorName,\n  20|   getJSDocParamDescriptionsOfNode,\n  21|   getMainCommentOfNode,\n  22|   getNamedParamDecoratorArg,\n  23|   getTsDocErrorsOfNode,\n  24|   getTsDocTagsOfNode\n  25| } from '../utils/ast-utils.js';\n  26| import {\n  27|   convertPath,\n  28|   getDecoratorOrUndefinedByNames,\n  29|   getStringLiteralUnionValues,\n  30|   getTypeReferenceAsString,\n  31|   hasPropertyKey\n  32| } from '../utils/plugin-utils.js';\n  33| import { resolvePluginOptionsForFile } from '../utils/module-format.util.js';\n  34| import { typeReferenceToIdentifier } from '../utils/type-reference-to-identifier.util.js';\n  35| import { AbstractFileVisitor } from './abstract.visitor.js';\n  36| \n  37| type ClassMetadata = Record<string, ts.ObjectLiteralExpression>;\n  38| \n  39| export class ControllerClassVisitor extends AbstractFileVisitor {\n  40|   private readonly _collectedMetadata: Record<\n  41|     string,\n  42|     Record<string, ClassMetadata>\n  43|   > = {};\n  44|   private readonly _typeImports: Record<string, string> = {};\n  45| \n  46|   get typeImports() {\n  47|     return this._typeImports;\n  48|   }\n  49| \n  50|   collectedMetadata(): Array<\n  51|     [ts.CallExpression, Record<string, ClassMetadata>]\n  52|   > {\n  53|     return this.buildMetadataImports(this._collectedMetadata);\n  54|   }\n  55| \n  56|   visit(\n  57|     sourceFile: ts.SourceFile,\n  58|     ctx: ts.TransformationContext,\n  59|     program: ts.Program,\n  60|     options: PluginOptions\n  61|   ) {\n  62|     options = resolvePluginOptionsForFile(\n  63|       options,\n  64|       sourceFile,\n  65|       program.getCompilerOptions()\n  66|     );\n  67|     const typeChecker = program.getTypeChecker();\n  68|     this._hoistedTypeImports.clear();\n  69|     this.refreshSourceImportSpecifiers(sourceFile, typeChecker);\n  70|     if (!options.readonly) {\n  71|       sourceFile = this.updateImports(sourceFile, ctx.factory, program, options);\n  72|     }\n  73| \n  74|     const visitNode = (node: ts.Node): ts.Node => {\n  75|       if (ts.isMethodDeclaration(node)) {\n  76|         try {\n  77|           const metadata: ClassMetadata = {};\n  78|           const updatedNode = this.addDecoratorToNode(\n  79|             ctx.factory,\n  80|             node,\n... 893 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
           }
         },
         {
@@ -142,69 +142,69 @@
           "kind": "agent",
           "status": "succeeded",
           "superstep": 1,
-          "startedAt": "2026-12-23T12:05:52.157Z",
-          "endedAt": "2026-12-23T12:05:52.161Z",
-          "input": "ITEM: lib/plugin/visitors/controller-class.visitor.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (2):\n- L789: TS7034 Variable 'properties' implicitly has type 'any[]' in some locations where its type cannot be determined.\n- L792: TS7005 Variable 'properties' implicitly has an 'any[]' type.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/plugin/visitors/model-class.visitor.ts [REJECT]: ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17)\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\n- [episodic] lib/plugin/utils/ast-utils.ts [REJECT]: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)\n- [episodic] lib/type-helpers/mapped-types.utils.ts [NEEDS_HUMAN]: risk signal: Reflect, Object.defineProperty\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7773 L206: Prefer `Number.isNaN` over `isNaN`.\nFILE CONTENT (first 80 of 973 lines; line numbers on the left):\n   1| import { HttpStatus } from '@nestjs/common';\n   2| import compact from 'es-toolkit/compat/compact';\n   3| import head from 'es-toolkit/compat/head';\n   4| import { posix } from 'path';\n   5| import * as ts from 'typescript';\n   6| import {\n   7|   ApiOperation,\n   8|   ApiParam,\n   9|   ApiQuery,\n  10|   ApiResponse\n  11| } from '../../decorators/index.js';\n  12| import { PluginOptions } from '../merge-options.js';\n  13| import { OPENAPI_NAMESPACE } from '../plugin-constants.js';\n  14| import {\n  15|   collectExistingApiParamNames,\n  16|   createLiteralFromAnyValue,\n  17|   createPrimitiveLiteral,\n  18|   getDecoratorArguments,\n  19|   getDecoratorName,\n  20|   getJSDocParamDescriptionsOfNode,\n  21|   getMainCommentOfNode,\n  22|   getNamedParamDecoratorArg,\n  23|   getTsDocErrorsOfNode,\n  24|   getTsDocTagsOfNode\n  25| } from '../utils/ast-utils.js';\n  26| import {\n  27|   convertPath,\n  28|   getDecoratorOrUndefinedByNames,\n  29|   getStringLiteralUnionValues,\n  30|   getTypeReferenceAsString,\n  31|   hasPropertyKey\n  32| } from '../utils/plugin-utils.js';\n  33| import { resolvePluginOptionsForFile } from '../utils/module-format.util.js';\n  34| import { typeReferenceToIdentifier } from '../utils/type-reference-to-identifier.util.js';\n  35| import { AbstractFileVisitor } from './abstract.visitor.js';\n  36| \n  37| type ClassMetadata = Record<string, ts.ObjectLiteralExpression>;\n  38| \n  39| export class ControllerClassVisitor extends AbstractFileVisitor {\n  40|   private readonly _collectedMetadata: Record<\n  41|     string,\n  42|     Record<string, ClassMetadata>\n  43|   > = {};\n  44|   private readonly _typeImports: Record<string, string> = {};\n  45| \n  46|   get typeImports() {\n  47|     return this._typeImports;\n  48|   }\n  49| \n  50|   collectedMetadata(): Array<\n  51|     [ts.CallExpression, Record<string, ClassMetadata>]\n  52|   > {\n  53|     return this.buildMetadataImports(this._collectedMetadata);\n  54|   }\n  55| \n  56|   visit(\n  57|     sourceFile: ts.SourceFile,\n  58|     ctx: ts.TransformationContext,\n  59|     program: ts.Program,\n  60|     options: PluginOptions\n  61|   ) {\n  62|     options = resolvePluginOptionsForFile(\n  63|       options,\n  64|       sourceFile,\n  65|       program.getCompilerOptions()\n  66|     );\n  67|     const typeChecker = program.getTypeChecker();\n  68|     this._hoistedTypeImports.clear();\n  69|     this.refreshSourceImportSpecifiers(sourceFile, typeChecker);\n  70|     if (!options.readonly) {\n  71|       sourceFile = this.updateImports(sourceFile, ctx.factory, program, options);\n  72|     }\n  73| \n  74|     const visitNode = (node: ts.Node): ts.Node => {\n  75|       if (ts.isMethodDeclaration(node)) {\n  76|         try {\n  77|           const metadata: ClassMetadata = {};\n  78|           const updatedNode = this.addDecoratorToNode(\n  79|             ctx.factory,\n  80|             node,\n... 893 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
+          "startedAt": "2026-12-23T14:57:30.581Z",
+          "endedAt": "2026-12-23T14:57:30.639Z",
+          "input": "ITEM: lib/plugin/visitors/controller-class.visitor.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: none\nTYPESCRIPT ERRORS (2):\n- L789: TS7034 Variable 'properties' implicitly has type 'any[]' in some locations where its type cannot be determined.\n- L792: TS7005 Variable 'properties' implicitly has an 'any[]' type.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] lib/plugin/utils/ast-utils.ts (3->0 errors): export function renderDocNode(docNode: DocNode) | export function isArray(type: Type) | export function isTuple(type: Type) | export function getTypeArgum…\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [semantic] lib/plugin/visitors/model-class.visitor.ts (17->0 errors): export class ModelClassVisitor extends AbstractFileVisitor\n- [semantic] lib/plugin/merge-options.ts (1->0 errors): export interface PluginOptions | export const mergePluginOptions = ( options: Record<string, any> =\nOPEN SONARQUBE ISSUES ON THIS FILE:\n- typescript:S7773 L206: Prefer `Number.isNaN` over `isNaN`.\nFILE CONTENT (first 80 of 973 lines; line numbers on the left):\n   1| import { HttpStatus } from '@nestjs/common';\n   2| import compact from 'es-toolkit/compat/compact';\n   3| import head from 'es-toolkit/compat/head';\n   4| import { posix } from 'path';\n   5| import * as ts from 'typescript';\n   6| import {\n   7|   ApiOperation,\n   8|   ApiParam,\n   9|   ApiQuery,\n  10|   ApiResponse\n  11| } from '../../decorators/index.js';\n  12| import { PluginOptions } from '../merge-options.js';\n  13| import { OPENAPI_NAMESPACE } from '../plugin-constants.js';\n  14| import {\n  15|   collectExistingApiParamNames,\n  16|   createLiteralFromAnyValue,\n  17|   createPrimitiveLiteral,\n  18|   getDecoratorArguments,\n  19|   getDecoratorName,\n  20|   getJSDocParamDescriptionsOfNode,\n  21|   getMainCommentOfNode,\n  22|   getNamedParamDecoratorArg,\n  23|   getTsDocErrorsOfNode,\n  24|   getTsDocTagsOfNode\n  25| } from '../utils/ast-utils.js';\n  26| import {\n  27|   convertPath,\n  28|   getDecoratorOrUndefinedByNames,\n  29|   getStringLiteralUnionValues,\n  30|   getTypeReferenceAsString,\n  31|   hasPropertyKey\n  32| } from '../utils/plugin-utils.js';\n  33| import { resolvePluginOptionsForFile } from '../utils/module-format.util.js';\n  34| import { typeReferenceToIdentifier } from '../utils/type-reference-to-identifier.util.js';\n  35| import { AbstractFileVisitor } from './abstract.visitor.js';\n  36| \n  37| type ClassMetadata = Record<string, ts.ObjectLiteralExpression>;\n  38| \n  39| export class ControllerClassVisitor extends AbstractFileVisitor {\n  40|   private readonly _collectedMetadata: Record<\n  41|     string,\n  42|     Record<string, ClassMetadata>\n  43|   > = {};\n  44|   private readonly _typeImports: Record<string, string> = {};\n  45| \n  46|   get typeImports() {\n  47|     return this._typeImports;\n  48|   }\n  49| \n  50|   collectedMetadata(): Array<\n  51|     [ts.CallExpression, Record<string, ClassMetadata>]\n  52|   > {\n  53|     return this.buildMetadataImports(this._collectedMetadata);\n  54|   }\n  55| \n  56|   visit(\n  57|     sourceFile: ts.SourceFile,\n  58|     ctx: ts.TransformationContext,\n  59|     program: ts.Program,\n  60|     options: PluginOptions\n  61|   ) {\n  62|     options = resolvePluginOptionsForFile(\n  63|       options,\n  64|       sourceFile,\n  65|       program.getCompilerOptions()\n  66|     );\n  67|     const typeChecker = program.getTypeChecker();\n  68|     this._hoistedTypeImports.clear();\n  69|     this.refreshSourceImportSpecifiers(sourceFile, typeChecker);\n  70|     if (!options.readonly) {\n  71|       sourceFile = this.updateImports(sourceFile, ctx.factory, program, options);\n  72|     }\n  73| \n  74|     const visitNode = (node: ts.Node): ts.Node => {\n  75|       if (ts.isMethodDeclaration(node)) {\n  76|         try {\n  77|           const metadata: ClassMetadata = {};\n  78|           const updatedNode = this.addDecoratorToNode(\n  79|             ctx.factory,\n  80|             node,\n... 893 more lines not shown\nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
           "output": {
-            "id": "run_dd001bcf-8937-43b1-bef6-82412b3847ed",
+            "id": "run_2de579d6-bf97-45ce-9348-15b124ebfdf6",
             "agentId": "ratchet-analyst",
-            "sessionId": "session_1b18d5fe-d746-4fce-aaf7-4e4d8be92cfb",
-            "traceId": "trace_98a00a9d-d404-4a93-beb5-deb7b3a717b9",
+            "sessionId": "session_92d34def-8458-4f95-a221-def83267287b",
+            "traceId": "trace_77c13876-c5ae-4cc9-86fb-900fe6059259",
             "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L789: TS7034 Variable 'properties' implicitly has type 'any[]' in some locations where its type cannot be determined.; L792: TS7005 Variable 'properties' implicitly has an 'any[]' type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
             "toolResults": [],
             "learningItems": 0,
             "memoriesWritten": 0
           },
-          "runtimeRunId": "run_dd001bcf-8937-43b1-bef6-82412b3847ed",
-          "runtimeTraceId": "trace_98a00a9d-d404-4a93-beb5-deb7b3a717b9"
+          "runtimeRunId": "run_2de579d6-bf97-45ce-9348-15b124ebfdf6",
+          "runtimeTraceId": "trace_77c13876-c5ae-4cc9-86fb-900fe6059259"
         },
         {
           "nodeId": "typist",
           "kind": "tool",
           "status": "succeeded",
           "superstep": 2,
-          "startedAt": "2026-12-23T12:05:52.163Z",
-          "endedAt": "2026-12-23T12:05:55.040Z",
+          "startedAt": "2026-12-23T14:59:24.176Z",
+          "endedAt": "2026-12-23T15:00:11.656Z",
           "input": {
-            "id": "run_dd001bcf-8937-43b1-bef6-82412b3847ed",
+            "id": "run_2de579d6-bf97-45ce-9348-15b124ebfdf6",
             "agentId": "ratchet-analyst",
-            "sessionId": "session_1b18d5fe-d746-4fce-aaf7-4e4d8be92cfb",
-            "traceId": "trace_98a00a9d-d404-4a93-beb5-deb7b3a717b9",
+            "sessionId": "session_92d34def-8458-4f95-a221-def83267287b",
+            "traceId": "trace_77c13876-c5ae-4cc9-86fb-900fe6059259",
             "content": "{\"plan\":\"Add explicit type annotations to remove the noImplicitAny errors (L789: TS7034 Variable 'properties' implicitly has type 'any[]' in some locations where its type cannot be determined.; L792: TS7005 Variable 'properties' implicitly has an 'any[]' type.). Keep runtime behaviour identical, add no new branches, and use no any or suppression comments.\",\"risk\":\"LOW\",\"verdict\":\"PROCEED\",\"reasons\":[],\"source\":\"scripted\"}",
             "toolResults": [],
             "learningItems": 0,
             "memoriesWritten": 0
           },
           "output": {
-            "id": "tool_call_ea39217a-9c9e-486c-a912-10b940bfca3b",
+            "id": "tool_call_9921fb48-cede-4ffe-bba8-9636edc2f140",
             "name": "typist",
             "ok": true,
             "content": {
               "ok": true,
               "skipped": false,
-              "changed": false,
+              "changed": true,
               "provider": "tirion",
-              "durationMs": 2743,
-              "note": "tirion exited 1"
+              "durationMs": 47356,
+              "note": null
             },
             "metadata": {
-              "durationMs": 2876
+              "durationMs": 47473
             }
           },
           "toolResult": {
-            "id": "tool_call_ea39217a-9c9e-486c-a912-10b940bfca3b",
+            "id": "tool_call_9921fb48-cede-4ffe-bba8-9636edc2f140",
             "name": "typist",
             "ok": true,
             "content": {
               "ok": true,
               "skipped": false,
-              "changed": false,
+              "changed": true,
               "provider": "tirion",
-              "durationMs": 2743,
-              "note": "tirion exited 1"
+              "durationMs": 47356,
+              "note": null
             },
             "metadata": {
-              "durationMs": 2876
+              "durationMs": 47473
             }
           }
         },
@@ -213,54 +213,50 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 3,
-          "startedAt": "2026-12-23T12:05:55.042Z",
-          "endedAt": "2026-12-23T12:06:04.501Z",
+          "startedAt": "2026-12-23T15:00:11.660Z",
+          "endedAt": "2026-12-23T15:01:08.845Z",
           "input": {
-            "id": "tool_call_ea39217a-9c9e-486c-a912-10b940bfca3b",
+            "id": "tool_call_9921fb48-cede-4ffe-bba8-9636edc2f140",
             "name": "typist",
             "ok": true,
             "content": {
               "ok": true,
               "skipped": false,
-              "changed": false,
+              "changed": true,
               "provider": "tirion",
-              "durationMs": 2743,
-              "note": "tirion exited 1"
+              "durationMs": 47356,
+              "note": null
             },
             "metadata": {
-              "durationMs": 2876
+              "durationMs": 47473
             }
           },
           "output": {
-            "id": "tool_call_308483cd-809b-4274-a9c6-d76830c24d6e",
+            "id": "tool_call_fa0e8a59-2f1c-4f0b-8452-11ef3fbd40ae",
             "name": "court",
             "ok": true,
             "content": {
-              "verdict": "REJECT",
-              "reasons": [
-                "ratchet: lib/plugin/visitors/controller-class.visitor.ts stage errors did not decrease (2 -> 2)"
-              ],
+              "verdict": "ACCEPT_TYPE_ONLY",
+              "reasons": [],
               "cheat": [],
-              "receiptId": "19365d3466b7c02d"
+              "receiptId": "c934f7154b29fe3d"
             },
             "metadata": {
-              "durationMs": 9458
+              "durationMs": 57181
             }
           },
           "toolResult": {
-            "id": "tool_call_308483cd-809b-4274-a9c6-d76830c24d6e",
+            "id": "tool_call_fa0e8a59-2f1c-4f0b-8452-11ef3fbd40ae",
             "name": "court",
             "ok": true,
             "content": {
-              "verdict": "REJECT",
-              "reasons": [
-                "ratchet: lib/plugin/visitors/controller-class.visitor.ts stage errors did not decrease (2 -> 2)"
-              ],
+              "verdict": "ACCEPT_TYPE_ONLY",
+              "reasons": [],
               "cheat": [],
-              "receiptId": "19365d3466b7c02d"
+              "receiptId": "c934f7154b29fe3d"
             },
             "metadata": {
-              "durationMs": 9458
+              "durationMs": 57181
             }
           }
         },
@@ -269,52 +265,52 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 4,
-          "startedAt": "2026-12-23T12:06:04.504Z",
-          "endedAt": "2026-12-23T12:06:04.515Z",
+          "startedAt": "2026-12-23T15:01:08.848Z",
+          "endedAt": "2026-12-23T15:02:03.381Z",
           "input": {
-            "id": "tool_call_308483cd-809b-4274-a9c6-d76830c24d6e",
+            "id": "tool_call_fa0e8a59-2f1c-4f0b-8452-11ef3fbd40ae",
             "name": "court",
             "ok": true,
             "content": {
-              "verdict": "REJECT",
-              "reasons": [
-                "ratchet: lib/plugin/visitors/controller-class.visitor.ts stage errors did not decrease (2 -> 2)"
-              ],
+              "verdict": "ACCEPT_TYPE_ONLY",
+              "reasons": [],
               "cheat": [],
-              "receiptId": "19365d3466b7c02d"
+              "receiptId": "c934f7154b29fe3d"
             },
             "metadata": {
-              "durationMs": 9458
+              "durationMs": 57181
             }
           },
           "output": {
-            "id": "tool_call_d9e020c7-503c-4401-a952-028ba2ae077a",
+            "id": "tool_call_fee54d46-661d-4d60-bedb-d0bffda48aea",
             "name": "gate",
             "ok": true,
             "content": {
-              "outcome": "REJECT",
-              "reasons": [
-                "ratchet: lib/plugin/visitors/controller-class.visitor.ts stage errors did not decrease (2 -> 2)"
-              ],
-              "receiptId": "19365d3466b7c02d"
+              "outcome": "DONE",
+              "reasons": [],
+              "receiptId": "c934f7154b29fe3d",
+              "sonar": "OK",
+              "pr": 6,
+              "url": "https://github.com/ketarora/swagger/pull/6"
             },
             "metadata": {
-              "durationMs": 10
+              "durationMs": 54530
             }
           },
           "toolResult": {
-            "id": "tool_call_d9e020c7-503c-4401-a952-028ba2ae077a",
+            "id": "tool_call_fee54d46-661d-4d60-bedb-d0bffda48aea",
             "name": "gate",
             "ok": true,
             "content": {
-              "outcome": "REJECT",
-              "reasons": [
-                "ratchet: lib/plugin/visitors/controller-class.visitor.ts stage errors did not decrease (2 -> 2)"
-              ],
-              "receiptId": "19365d3466b7c02d"
+              "outcome": "DONE",
+              "reasons": [],
+              "receiptId": "c934f7154b29fe3d",
+              "sonar": "OK",
+              "pr": 6,
+              "url": "https://github.com/ketarora/swagger/pull/6"
             },
             "metadata": {
-              "durationMs": 10
+              "durationMs": 54530
             }
           }
         },
@@ -323,36 +319,38 @@
           "kind": "output",
           "status": "succeeded",
           "superstep": 5,
-          "startedAt": "2026-12-23T12:06:04.518Z",
-          "endedAt": "2026-12-23T12:06:04.518Z",
+          "startedAt": "2026-12-23T15:02:03.386Z",
+          "endedAt": "2026-12-23T15:02:03.389Z",
           "input": {
-            "id": "tool_call_d9e020c7-503c-4401-a952-028ba2ae077a",
+            "id": "tool_call_fee54d46-661d-4d60-bedb-d0bffda48aea",
             "name": "gate",
             "ok": true,
             "content": {
-              "outcome": "REJECT",
-              "reasons": [
-                "ratchet: lib/plugin/visitors/controller-class.visitor.ts stage errors did not decrease (2 -> 2)"
-              ],
-              "receiptId": "19365d3466b7c02d"
+              "outcome": "DONE",
+              "reasons": [],
+              "receiptId": "c934f7154b29fe3d",
+              "sonar": "OK",
+              "pr": 6,
+              "url": "https://github.com/ketarora/swagger/pull/6"
             },
             "metadata": {
-              "durationMs": 10
+              "durationMs": 54530
             }
           },
           "output": {
-            "id": "tool_call_d9e020c7-503c-4401-a952-028ba2ae077a",
+            "id": "tool_call_fee54d46-661d-4d60-bedb-d0bffda48aea",
             "name": "gate",
             "ok": true,
             "content": {
-              "outcome": "REJECT",
-              "reasons": [
-                "ratchet: lib/plugin/visitors/controller-class.visitor.ts stage errors did not decrease (2 -> 2)"
-              ],
-              "receiptId": "19365d3466b7c02d"
+              "outcome": "DONE",
+              "reasons": [],
+              "receiptId": "c934f7154b29fe3d",
+              "sonar": "OK",
+              "pr": 6,
+              "url": "https://github.com/ketarora/swagger/pull/6"
             },
             "metadata": {
-              "durationMs": 10
+              "durationMs": 54530
             }
           }
         }

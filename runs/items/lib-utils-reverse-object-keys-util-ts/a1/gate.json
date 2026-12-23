@@ -1,7 +1,8 @@
 {
-  "outcome": "REJECT",
-  "reasons": [
-    "ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1)"
-  ],
-  "receiptId": "236b4ab7836765ef"
+  "outcome": "DONE",
+  "reasons": [],
+  "receiptId": "7ec63853a4f15a49",
+  "sonar": "OK",
+  "pr": 6,
+  "url": "https://github.com/ketarora/swagger/pull/6"
 }

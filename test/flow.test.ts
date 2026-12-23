@@ -267,6 +267,19 @@ describe("real-mode Sonar gate with mocked GitHub/Sonar HTTP", () => {
         }
         return json({});
       }
+      if (url.includes("/api/project_pull_requests/list")) {
+        const head = git(work, ["rev-parse", "night-shift/staging"]).stdout.trim();
+        return json({
+          pullRequests: [
+            {
+              key: "1",
+              analysisDate: "2026-12-22T00:00:00Z",
+              commit: { sha: head },
+              status: { qualityGateStatus: gateCalls >= 2 ? "OK" : "ERROR" },
+            },
+          ],
+        });
+      }
       if (url.includes("/api/qualitygates/project_status")) {
         gateCalls += 1;
         return json({
@@ -374,12 +387,25 @@ describe("real-mode Sonar gate with mocked GitHub/Sonar HTTP", () => {
         }
         return json({});
       }
-      if (url.includes("/api/project_analyses/search")) {
+      if (url.includes("/api/project_pull_requests/list")) {
+        const head = git(work, ["rev-parse", "night-shift/staging"]).stdout.trim();
         const stagedCount = Number(git(work, ["rev-list", "--count", "main..night-shift/staging"]).stdout.trim());
-        if (stagedCount <= 1) return json({ analyses: [{ key: "A1", date: "2026-12-22T00:00:00Z", revision: "r1" }] });
+        if (stagedCount <= 1) {
+          return json({
+            pullRequests: [{ key: "5", analysisDate: "2026-12-22T00:00:00Z", commit: { sha: head } }],
+          });
+        }
         betaAnalysisPolls += 1;
-        const key = betaAnalysisPolls < 3 ? "A1" : "A2";
-        return json({ analyses: [{ key, date: "2026-12-22T00:01:00Z", revision: "r2" }] });
+        const fresh = betaAnalysisPolls >= 3;
+        return json({
+          pullRequests: [
+            {
+              key: "5",
+              analysisDate: fresh ? "2026-12-22T00:01:00Z" : "2026-12-22T00:00:00Z",
+              commit: { sha: fresh ? head : "oldsha" },
+            },
+          ],
+        });
       }
       if (url.includes("/api/qualitygates/project_status")) {
         return json({ projectStatus: { status: "OK", conditions: [] } });
@@ -399,8 +425,8 @@ describe("real-mode Sonar gate with mocked GitHub/Sonar HTTP", () => {
       expect(summary.accepted).toBe(2);
       expect(betaAnalysisPolls).toBeGreaterThanOrEqual(3);
       const receipts = readReceipts(runDir);
-      expect(receipts.find((r) => r.file === "src/a.ts")?.sonar.analysisKey).toBe("A1");
-      expect(receipts.find((r) => r.file === "src/b.ts")?.sonar.analysisKey).toBe("A2");
+      expect(receipts.find((r) => r.file === "src/a.ts")?.sonar.analysisKey).toContain("2026-12-22T00:00:00Z");
+      expect(receipts.find((r) => r.file === "src/b.ts")?.sonar.analysisKey).toContain("2026-12-22T00:01:00Z");
       expect(runAudit(runDir).violations).toEqual([]);
     } finally {
       globalThis.fetch = originalFetch;

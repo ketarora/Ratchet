@@ -1,10 +1,10 @@
 {
-  "workflowRunId": "workflow_run_89d0dcd9-63de-4a12-861e-1195331d959d",
+  "workflowRunId": "workflow_run_d4ddd048-524f-4bdd-a589-8653cbe1be06",
   "checkpoint": {
-    "id": "workflow_checkpoint_e6777c29-5dae-4ff4-8fa3-056ee43e5262",
+    "id": "workflow_checkpoint_45eb9d62-994b-4d5f-ab8a-74cdcda21988",
     "phase": "finished",
     "superstep": 5,
-    "createdAt": "2026-12-23T12:04:29.006Z",
+    "createdAt": "2026-12-23T14:50:20.136Z",
     "completedNodeIds": [
       "input",
       "analyst",
@@ -33,28 +33,28 @@
       "input": {
         "itemId": "lib/explorers/api-operation.explorer.ts",
         "attempt": 1,
-        "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
-        "analystPrompt": "ITEM: lib/explorers/api-operation.explorer.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L31: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L36: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/api-property.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\nFILE CONTENT (first 76 of 76 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import omitBy from 'es-toolkit/compat/omitBy';\n   3| import { DECORATORS } from '../constants.js';\n   4| import { ApiOperation } from '../decorators/api-operation.decorator.js';\n   5| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n   6| \n   7| export const exploreApiOperationMetadata = (\n   8|   instance: object,\n   9|   prototype: Type<unknown>,\n  10|   method: object\n  11| ) => {\n  12|   applyMetadataFactory(prototype, instance);\n  13|   return Reflect.getMetadata(DECORATORS.API_OPERATION, method);\n  14| };\n  15| \n  16| function applyMetadataFactory(prototype: Type<unknown>, instance: object) {\n  17|   do {\n  18|     if (!prototype.constructor) {\n  19|       return;\n  20|     }\n  21|     // A factory inherited through the static chain is applied once the loop\n  22|     // reaches the class that declares it.\n  23|     if (\n  24|       !Object.prototype.hasOwnProperty.call(\n  25|         prototype.constructor,\n  26|         METADATA_FACTORY_NAME\n  27|       )\n  28|     ) {\n  29|       continue;\n  30|     }\n  31|     const metadata = prototype.constructor[METADATA_FACTORY_NAME]();\n  32|     // The factory describes the methods its class declares, not the methods\n  33|     // of a subclass that override them.\n  34|     const methodKeys = Object.keys(metadata).filter(\n  35|       (key) =>\n  36|         typeof instance[key] === 'function' &&\n  37|         Object.prototype.hasOwnProperty.call(prototype, key)\n  38|     );\n  39| \n  40|     methodKeys.forEach((key) => {\n  41|       const operationMeta = {};\n  42|       const { summary, deprecated, tags, description } = metadata[key];\n  43| \n  44|       applyIfNotNil(operationMeta, 'summary', summary);\n  45|       applyIfNotNil(operationMeta, 'deprecated', deprecated);\n  46|       applyIfNotNil(operationMeta, 'tags', tags);\n  47|       applyIfNotNil(operationMeta, 'description', description);\n  48| \n  49|       if (Object.keys(operationMeta).length === 0) {\n  50|         return;\n  51|       }\n  52|       const descriptor = Object.getOwnPropertyDescriptor(prototype, key);\n  53|       // @ApiOperation() defaults summary to '', which must not hide comments.\n  54|       const existing = omitBy(\n  55|         Reflect.getMetadata(DECORATORS.API_OPERATION, descriptor.value),\n  56|         (value, name) => name === 'summary' && value === ''\n  57|       );\n  58|       ApiOperation({ ...operationMeta, ...existing })(\n  59|         prototype,\n  60|         key,\n  61|         descriptor\n  62|       );\n  63|     });\n  64|   } while (\n  65|     (prototype = Reflect.getPrototypeOf(prototype) as Type<any>) &&\n  66|     prototype !== Object.prototype &&\n  67|     prototype\n  68|   );\n  69| }\n  70| \n  71| function applyIfNotNil(target: Record<string, any>, key: string, value: any) {\n  72|   if (value !== undefined && value !== null) {\n  73|     target[key] = value;\n  74|   }\n  75| }\n  76| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+        "baseSha": "0a1c7f6aeb972c71c596b129cd1871846658fda0",
+        "analystPrompt": "ITEM: lib/explorers/api-operation.explorer.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L31: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L36: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/api-property.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [semantic] lib/plugin/merge-options.ts (1->0 errors): export interface PluginOptions | export const mergePluginOptions = ( options: Record<string, any> =\nFILE CONTENT (first 76 of 76 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import omitBy from 'es-toolkit/compat/omitBy';\n   3| import { DECORATORS } from '../constants.js';\n   4| import { ApiOperation } from '../decorators/api-operation.decorator.js';\n   5| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n   6| \n   7| export const exploreApiOperationMetadata = (\n   8|   instance: object,\n   9|   prototype: Type<unknown>,\n  10|   method: object\n  11| ) => {\n  12|   applyMetadataFactory(prototype, instance);\n  13|   return Reflect.getMetadata(DECORATORS.API_OPERATION, method);\n  14| };\n  15| \n  16| function applyMetadataFactory(prototype: Type<unknown>, instance: object) {\n  17|   do {\n  18|     if (!prototype.constructor) {\n  19|       return;\n  20|     }\n  21|     // A factory inherited through the static chain is applied once the loop\n  22|     // reaches the class that declares it.\n  23|     if (\n  24|       !Object.prototype.hasOwnProperty.call(\n  25|         prototype.constructor,\n  26|         METADATA_FACTORY_NAME\n  27|       )\n  28|     ) {\n  29|       continue;\n  30|     }\n  31|     const metadata = prototype.constructor[METADATA_FACTORY_NAME]();\n  32|     // The factory describes the methods its class declares, not the methods\n  33|     // of a subclass that override them.\n  34|     const methodKeys = Object.keys(metadata).filter(\n  35|       (key) =>\n  36|         typeof instance[key] === 'function' &&\n  37|         Object.prototype.hasOwnProperty.call(prototype, key)\n  38|     );\n  39| \n  40|     methodKeys.forEach((key) => {\n  41|       const operationMeta = {};\n  42|       const { summary, deprecated, tags, description } = metadata[key];\n  43| \n  44|       applyIfNotNil(operationMeta, 'summary', summary);\n  45|       applyIfNotNil(operationMeta, 'deprecated', deprecated);\n  46|       applyIfNotNil(operationMeta, 'tags', tags);\n  47|       applyIfNotNil(operationMeta, 'description', description);\n  48| \n  49|       if (Object.keys(operationMeta).length === 0) {\n  50|         return;\n  51|       }\n  52|       const descriptor = Object.getOwnPropertyDescriptor(prototype, key);\n  53|       // @ApiOperation() defaults summary to '', which must not hide comments.\n  54|       const existing = omitBy(\n  55|         Reflect.getMetadata(DECORATORS.API_OPERATION, descriptor.value),\n  56|         (value, name) => name === 'summary' && value === ''\n  57|       );\n  58|       ApiOperation({ ...operationMeta, ...existing })(\n  59|         prototype,\n  60|         key,\n  61|         descriptor\n  62|       );\n  63|     });\n  64|   } while (\n  65|     (prototype = Reflect.getPrototypeOf(prototype) as Type<any>) &&\n  66|     prototype !== Object.prototype &&\n  67|     prototype\n  68|   );\n  69| }\n  70| \n  71| function applyIfNotNil(target: Record<string, any>, key: string, value: any) {\n  72|   if (value !== undefined && value !== null) {\n  73|     target[key] = value;\n  74|   }\n  75| }\n  76| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
       },
       "nodes": {
         "input": {
           "itemId": "lib/explorers/api-operation.explorer.ts",
           "attempt": 1,
-          "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
-          "analystPrompt": "ITEM: lib/explorers/api-operation.explorer.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L31: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L36: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/api-property.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\nFILE CONTENT (first 76 of 76 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import omitBy from 'es-toolkit/compat/omitBy';\n   3| import { DECORATORS } from '../constants.js';\n   4| import { ApiOperation } from '../decorators/api-operation.decorator.js';\n   5| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n   6| \n   7| export const exploreApiOperationMetadata = (\n   8|   instance: object,\n   9|   prototype: Type<unknown>,\n  10|   method: object\n  11| ) => {\n  12|   applyMetadataFactory(prototype, instance);\n  13|   return Reflect.getMetadata(DECORATORS.API_OPERATION, method);\n  14| };\n  15| \n  16| function applyMetadataFactory(prototype: Type<unknown>, instance: object) {\n  17|   do {\n  18|     if (!prototype.constructor) {\n  19|       return;\n  20|     }\n  21|     // A factory inherited through the static chain is applied once the loop\n  22|     // reaches the class that declares it.\n  23|     if (\n  24|       !Object.prototype.hasOwnProperty.call(\n  25|         prototype.constructor,\n  26|         METADATA_FACTORY_NAME\n  27|       )\n  28|     ) {\n  29|       continue;\n  30|     }\n  31|     const metadata = prototype.constructor[METADATA_FACTORY_NAME]();\n  32|     // The factory describes the methods its class declares, not the methods\n  33|     // of a subclass that override them.\n  34|     const methodKeys = Object.keys(metadata).filter(\n  35|       (key) =>\n  36|         typeof instance[key] === 'function' &&\n  37|         Object.prototype.hasOwnProperty.call(prototype, key)\n  38|     );\n  39| \n  40|     methodKeys.forEach((key) => {\n  41|       const operationMeta = {};\n  42|       const { summary, deprecated, tags, description } = metadata[key];\n  43| \n  44|       applyIfNotNil(operationMeta, 'summary', summary);\n  45|       applyIfNotNil(operationMeta, 'deprecated', deprecated);\n  46|       applyIfNotNil(operationMeta, 'tags', tags);\n  47|       applyIfNotNil(operationMeta, 'description', description);\n  48| \n  49|       if (Object.keys(operationMeta).length === 0) {\n  50|         return;\n  51|       }\n  52|       const descriptor = Object.getOwnPropertyDescriptor(prototype, key);\n  53|       // @ApiOperation() defaults summary to '', which must not hide comments.\n  54|       const existing = omitBy(\n  55|         Reflect.getMetadata(DECORATORS.API_OPERATION, descriptor.value),\n  56|         (value, name) => name === 'summary' && value === ''\n  57|       );\n  58|       ApiOperation({ ...operationMeta, ...existing })(\n  59|         prototype,\n  60|         key,\n  61|         descriptor\n  62|       );\n  63|     });\n  64|   } while (\n  65|     (prototype = Reflect.getPrototypeOf(prototype) as Type<any>) &&\n  66|     prototype !== Object.prototype &&\n  67|     prototype\n  68|   );\n  69| }\n  70| \n  71| function applyIfNotNil(target: Record<string, any>, key: string, value: any) {\n  72|   if (value !== undefined && value !== null) {\n  73|     target[key] = value;\n  74|   }\n  75| }\n  76| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+          "baseSha": "0a1c7f6aeb972c71c596b129cd1871846658fda0",
+          "analystPrompt": "ITEM: lib/explorers/api-operation.explorer.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L31: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L36: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/api-property.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [semantic] lib/plugin/merge-options.ts (1->0 errors): export interface PluginOptions | export const mergePluginOptions = ( options: Record<string, any> =\nFILE CONTENT (first 76 of 76 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import omitBy from 'es-toolkit/compat/omitBy';\n   3| import { DECORATORS } from '../constants.js';\n   4| import { ApiOperation } from '../decorators/api-operation.decorator.js';\n   5| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n   6| \n   7| export const exploreApiOperationMetadata = (\n   8|   instance: object,\n   9|   prototype: Type<unknown>,\n  10|   method: object\n  11| ) => {\n  12|   applyMetadataFactory(prototype, instance);\n  13|   return Reflect.getMetadata(DECORATORS.API_OPERATION, method);\n  14| };\n  15| \n  16| function applyMetadataFactory(prototype: Type<unknown>, instance: object) {\n  17|   do {\n  18|     if (!prototype.constructor) {\n  19|       return;\n  20|     }\n  21|     // A factory inherited through the static chain is applied once the loop\n  22|     // reaches the class that declares it.\n  23|     if (\n  24|       !Object.prototype.hasOwnProperty.call(\n  25|         prototype.constructor,\n  26|         METADATA_FACTORY_NAME\n  27|       )\n  28|     ) {\n  29|       continue;\n  30|     }\n  31|     const metadata = prototype.constructor[METADATA_FACTORY_NAME]();\n  32|     // The factory describes the methods its class declares, not the methods\n  33|     // of a subclass that override them.\n  34|     const methodKeys = Object.keys(metadata).filter(\n  35|       (key) =>\n  36|         typeof instance[key] === 'function' &&\n  37|         Object.prototype.hasOwnProperty.call(prototype, key)\n  38|     );\n  39| \n  40|     methodKeys.forEach((key) => {\n  41|       const operationMeta = {};\n  42|       const { summary, deprecated, tags, description } = metadata[key];\n  43| \n  44|       applyIfNotNil(operationMeta, 'summary', summary);\n  45|       applyIfNotNil(operationMeta, 'deprecated', deprecated);\n  46|       applyIfNotNil(operationMeta, 'tags', tags);\n  47|       applyIfNotNil(operationMeta, 'description', description);\n  48| \n  49|       if (Object.keys(operationMeta).length === 0) {\n  50|         return;\n  51|       }\n  52|       const descriptor = Object.getOwnPropertyDescriptor(prototype, key);\n  53|       // @ApiOperation() defaults summary to '', which must not hide comments.\n  54|       const existing = omitBy(\n  55|         Reflect.getMetadata(DECORATORS.API_OPERATION, descriptor.value),\n  56|         (value, name) => name === 'summary' && value === ''\n  57|       );\n  58|       ApiOperation({ ...operationMeta, ...existing })(\n  59|         prototype,\n  60|         key,\n  61|         descriptor\n  62|       );\n  63|     });\n  64|   } while (\n  65|     (prototype = Reflect.getPrototypeOf(prototype) as Type<any>) &&\n  66|     prototype !== Object.prototype &&\n  67|     prototype\n  68|   );\n  69| }\n  70| \n  71| function applyIfNotNil(target: Record<string, any>, key: string, value: any) {\n  72|   if (value !== undefined && value !== null) {\n  73|     target[key] = value;\n  74|   }\n  75| }\n  76| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
         },
         "analyst": {
-          "id": "run_966ea513-5334-413c-a13d-c79283a1cabe",
+          "id": "run_eaf80f08-88e7-49cd-9f0b-988c3c81d6b0",
           "agentId": "ratchet-analyst",
-          "sessionId": "session_edd3691f-7676-4fd9-af1f-ded9cdb91801",
-          "traceId": "trace_d4b7b2df-3a3a-420d-abfb-6dd76394d65e",
+          "sessionId": "session_3e266590-6417-415d-9a08-81eb94ea3ce6",
+          "traceId": "trace_a5eedebf-816d-461b-9179-03516c70bfe4",
           "content": "{\"plan\":\"Do not edit automatically.\",\"risk\":\"HIGH\",\"verdict\":\"NEEDS_HUMAN\",\"reasons\":[\"risk signal: Reflect\"],\"source\":\"scripted\"}",
           "toolResults": [],
           "learningItems": 0,
           "memoriesWritten": 0
         },
         "typist": {
-          "id": "tool_call_d39f9108-6782-47bc-9a35-fae218784b92",
+          "id": "tool_call_08829118-c5b5-4eb1-89a1-d21c50247591",
           "name": "typist",
           "ok": true,
           "content": {
@@ -64,11 +64,11 @@
             "note": "analyst needs human"
           },
           "metadata": {
-            "durationMs": 17
+            "durationMs": 7
           }
         },
         "court": {
-          "id": "tool_call_0f6c8c68-e7bb-4282-a156-c7b347e98d1f",
+          "id": "tool_call_2d8c30eb-0228-40db-8e8e-d36e775b008f",
           "name": "court",
           "ok": true,
           "content": {
@@ -77,14 +77,14 @@
               "risk signal: Reflect"
             ],
             "cheat": [],
-            "receiptId": "9296f2dcf8f322c1"
+            "receiptId": "5b33914024ff154d"
           },
           "metadata": {
-            "durationMs": 92
+            "durationMs": 334
           }
         },
         "gate": {
-          "id": "tool_call_a9e68a0a-86f7-4e2a-bb59-3a48a2a5f7ba",
+          "id": "tool_call_e89eb11f-5bc4-4061-bf76-0a04fa38dae5",
           "name": "gate",
           "ok": true,
           "content": {
@@ -92,14 +92,14 @@
             "reasons": [
               "risk signal: Reflect"
             ],
-            "receiptId": "9296f2dcf8f322c1"
+            "receiptId": "5b33914024ff154d"
           },
           "metadata": {
-            "durationMs": 14
+            "durationMs": 18
           }
         },
         "final": {
-          "id": "tool_call_a9e68a0a-86f7-4e2a-bb59-3a48a2a5f7ba",
+          "id": "tool_call_e89eb11f-5bc4-4061-bf76-0a04fa38dae5",
           "name": "gate",
           "ok": true,
           "content": {
@@ -107,10 +107,10 @@
             "reasons": [
               "risk signal: Reflect"
             ],
-            "receiptId": "9296f2dcf8f322c1"
+            "receiptId": "5b33914024ff154d"
           },
           "metadata": {
-            "durationMs": 14
+            "durationMs": 18
           }
         }
       },
@@ -120,19 +120,19 @@
           "kind": "input",
           "status": "succeeded",
           "superstep": 0,
-          "startedAt": "2026-12-23T12:04:28.858Z",
-          "endedAt": "2026-12-23T12:04:28.858Z",
+          "startedAt": "2026-12-23T14:50:19.753Z",
+          "endedAt": "2026-12-23T14:50:19.753Z",
           "input": {
             "itemId": "lib/explorers/api-operation.explorer.ts",
             "attempt": 1,
-            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
-            "analystPrompt": "ITEM: lib/explorers/api-operation.explorer.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L31: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L36: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/api-property.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\nFILE CONTENT (first 76 of 76 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import omitBy from 'es-toolkit/compat/omitBy';\n   3| import { DECORATORS } from '../constants.js';\n   4| import { ApiOperation } from '../decorators/api-operation.decorator.js';\n   5| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n   6| \n   7| export const exploreApiOperationMetadata = (\n   8|   instance: object,\n   9|   prototype: Type<unknown>,\n  10|   method: object\n  11| ) => {\n  12|   applyMetadataFactory(prototype, instance);\n  13|   return Reflect.getMetadata(DECORATORS.API_OPERATION, method);\n  14| };\n  15| \n  16| function applyMetadataFactory(prototype: Type<unknown>, instance: object) {\n  17|   do {\n  18|     if (!prototype.constructor) {\n  19|       return;\n  20|     }\n  21|     // A factory inherited through the static chain is applied once the loop\n  22|     // reaches the class that declares it.\n  23|     if (\n  24|       !Object.prototype.hasOwnProperty.call(\n  25|         prototype.constructor,\n  26|         METADATA_FACTORY_NAME\n  27|       )\n  28|     ) {\n  29|       continue;\n  30|     }\n  31|     const metadata = prototype.constructor[METADATA_FACTORY_NAME]();\n  32|     // The factory describes the methods its class declares, not the methods\n  33|     // of a subclass that override them.\n  34|     const methodKeys = Object.keys(metadata).filter(\n  35|       (key) =>\n  36|         typeof instance[key] === 'function' &&\n  37|         Object.prototype.hasOwnProperty.call(prototype, key)\n  38|     );\n  39| \n  40|     methodKeys.forEach((key) => {\n  41|       const operationMeta = {};\n  42|       const { summary, deprecated, tags, description } = metadata[key];\n  43| \n  44|       applyIfNotNil(operationMeta, 'summary', summary);\n  45|       applyIfNotNil(operationMeta, 'deprecated', deprecated);\n  46|       applyIfNotNil(operationMeta, 'tags', tags);\n  47|       applyIfNotNil(operationMeta, 'description', description);\n  48| \n  49|       if (Object.keys(operationMeta).length === 0) {\n  50|         return;\n  51|       }\n  52|       const descriptor = Object.getOwnPropertyDescriptor(prototype, key);\n  53|       // @ApiOperation() defaults summary to '', which must not hide comments.\n  54|       const existing = omitBy(\n  55|         Reflect.getMetadata(DECORATORS.API_OPERATION, descriptor.value),\n  56|         (value, name) => name === 'summary' && value === ''\n  57|       );\n  58|       ApiOperation({ ...operationMeta, ...existing })(\n  59|         prototype,\n  60|         key,\n  61|         descriptor\n  62|       );\n  63|     });\n  64|   } while (\n  65|     (prototype = Reflect.getPrototypeOf(prototype) as Type<any>) &&\n  66|     prototype !== Object.prototype &&\n  67|     prototype\n  68|   );\n  69| }\n  70| \n  71| function applyIfNotNil(target: Record<string, any>, key: string, value: any) {\n  72|   if (value !== undefined && value !== null) {\n  73|     target[key] = value;\n  74|   }\n  75| }\n  76| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+            "baseSha": "0a1c7f6aeb972c71c596b129cd1871846658fda0",
+            "analystPrompt": "ITEM: lib/explorers/api-operation.explorer.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L31: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L36: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/api-property.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [semantic] lib/plugin/merge-options.ts (1->0 errors): export interface PluginOptions | export const mergePluginOptions = ( options: Record<string, any> =\nFILE CONTENT (first 76 of 76 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import omitBy from 'es-toolkit/compat/omitBy';\n   3| import { DECORATORS } from '../constants.js';\n   4| import { ApiOperation } from '../decorators/api-operation.decorator.js';\n   5| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n   6| \n   7| export const exploreApiOperationMetadata = (\n   8|   instance: object,\n   9|   prototype: Type<unknown>,\n  10|   method: object\n  11| ) => {\n  12|   applyMetadataFactory(prototype, instance);\n  13|   return Reflect.getMetadata(DECORATORS.API_OPERATION, method);\n  14| };\n  15| \n  16| function applyMetadataFactory(prototype: Type<unknown>, instance: object) {\n  17|   do {\n  18|     if (!prototype.constructor) {\n  19|       return;\n  20|     }\n  21|     // A factory inherited through the static chain is applied once the loop\n  22|     // reaches the class that declares it.\n  23|     if (\n  24|       !Object.prototype.hasOwnProperty.call(\n  25|         prototype.constructor,\n  26|         METADATA_FACTORY_NAME\n  27|       )\n  28|     ) {\n  29|       continue;\n  30|     }\n  31|     const metadata = prototype.constructor[METADATA_FACTORY_NAME]();\n  32|     // The factory describes the methods its class declares, not the methods\n  33|     // of a subclass that override them.\n  34|     const methodKeys = Object.keys(metadata).filter(\n  35|       (key) =>\n  36|         typeof instance[key] === 'function' &&\n  37|         Object.prototype.hasOwnProperty.call(prototype, key)\n  38|     );\n  39| \n  40|     methodKeys.forEach((key) => {\n  41|       const operationMeta = {};\n  42|       const { summary, deprecated, tags, description } = metadata[key];\n  43| \n  44|       applyIfNotNil(operationMeta, 'summary', summary);\n  45|       applyIfNotNil(operationMeta, 'deprecated', deprecated);\n  46|       applyIfNotNil(operationMeta, 'tags', tags);\n  47|       applyIfNotNil(operationMeta, 'description', description);\n  48| \n  49|       if (Object.keys(operationMeta).length === 0) {\n  50|         return;\n  51|       }\n  52|       const descriptor = Object.getOwnPropertyDescriptor(prototype, key);\n  53|       // @ApiOperation() defaults summary to '', which must not hide comments.\n  54|       const existing = omitBy(\n  55|         Reflect.getMetadata(DECORATORS.API_OPERATION, descriptor.value),\n  56|         (value, name) => name === 'summary' && value === ''\n  57|       );\n  58|       ApiOperation({ ...operationMeta, ...existing })(\n  59|         prototype,\n  60|         key,\n  61|         descriptor\n  62|       );\n  63|     });\n  64|   } while (\n  65|     (prototype = Reflect.getPrototypeOf(prototype) as Type<any>) &&\n  66|     prototype !== Object.prototype &&\n  67|     prototype\n  68|   );\n  69| }\n  70| \n  71| function applyIfNotNil(target: Record<string, any>, key: string, value: any) {\n  72|   if (value !== undefined && value !== null) {\n  73|     target[key] = value;\n  74|   }\n  75| }\n  76| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
           },
           "output": {
             "itemId": "lib/explorers/api-operation.explorer.ts",
             "attempt": 1,
-            "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac",
-            "analystPrompt": "ITEM: lib/explorers/api-operation.explorer.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L31: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L36: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/api-property.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\nFILE CONTENT (first 76 of 76 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import omitBy from 'es-toolkit/compat/omitBy';\n   3| import { DECORATORS } from '../constants.js';\n   4| import { ApiOperation } from '../decorators/api-operation.decorator.js';\n   5| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n   6| \n   7| export const exploreApiOperationMetadata = (\n   8|   instance: object,\n   9|   prototype: Type<unknown>,\n  10|   method: object\n  11| ) => {\n  12|   applyMetadataFactory(prototype, instance);\n  13|   return Reflect.getMetadata(DECORATORS.API_OPERATION, method);\n  14| };\n  15| \n  16| function applyMetadataFactory(prototype: Type<unknown>, instance: object) {\n  17|   do {\n  18|     if (!prototype.constructor) {\n  19|       return;\n  20|     }\n  21|     // A factory inherited through the static chain is applied once the loop\n  22|     // reaches the class that declares it.\n  23|     if (\n  24|       !Object.prototype.hasOwnProperty.call(\n  25|         prototype.constructor,\n  26|         METADATA_FACTORY_NAME\n  27|       )\n  28|     ) {\n  29|       continue;\n  30|     }\n  31|     const metadata = prototype.constructor[METADATA_FACTORY_NAME]();\n  32|     // The factory describes the methods its class declares, not the methods\n  33|     // of a subclass that override them.\n  34|     const methodKeys = Object.keys(metadata).filter(\n  35|       (key) =>\n  36|         typeof instance[key] === 'function' &&\n  37|         Object.prototype.hasOwnProperty.call(prototype, key)\n  38|     );\n  39| \n  40|     methodKeys.forEach((key) => {\n  41|       const operationMeta = {};\n  42|       const { summary, deprecated, tags, description } = metadata[key];\n  43| \n  44|       applyIfNotNil(operationMeta, 'summary', summary);\n  45|       applyIfNotNil(operationMeta, 'deprecated', deprecated);\n  46|       applyIfNotNil(operationMeta, 'tags', tags);\n  47|       applyIfNotNil(operationMeta, 'description', description);\n  48| \n  49|       if (Object.keys(operationMeta).length === 0) {\n  50|         return;\n  51|       }\n  52|       const descriptor = Object.getOwnPropertyDescriptor(prototype, key);\n  53|       // @ApiOperation() defaults summary to '', which must not hide comments.\n  54|       const existing = omitBy(\n  55|         Reflect.getMetadata(DECORATORS.API_OPERATION, descriptor.value),\n  56|         (value, name) => name === 'summary' && value === ''\n  57|       );\n  58|       ApiOperation({ ...operationMeta, ...existing })(\n  59|         prototype,\n  60|         key,\n  61|         descriptor\n  62|       );\n  63|     });\n  64|   } while (\n  65|     (prototype = Reflect.getPrototypeOf(prototype) as Type<any>) &&\n  66|     prototype !== Object.prototype &&\n  67|     prototype\n  68|   );\n  69| }\n  70| \n  71| function applyIfNotNil(target: Record<string, any>, key: string, value: any) {\n  72|   if (value !== undefined && value !== null) {\n  73|     target[key] = value;\n  74|   }\n  75| }\n  76| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
+            "baseSha": "0a1c7f6aeb972c71c596b129cd1871846658fda0",
+            "analystPrompt": "ITEM: lib/explorers/api-operation.explorer.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L31: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L36: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/api-property.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [semantic] lib/plugin/merge-options.ts (1->0 errors): export interface PluginOptions | export const mergePluginOptions = ( options: Record<string, any> =\nFILE CONTENT (first 76 of 76 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import omitBy from 'es-toolkit/compat/omitBy';\n   3| import { DECORATORS } from '../constants.js';\n   4| import { ApiOperation } from '../decorators/api-operation.decorator.js';\n   5| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n   6| \n   7| export const exploreApiOperationMetadata = (\n   8|   instance: object,\n   9|   prototype: Type<unknown>,\n  10|   method: object\n  11| ) => {\n  12|   applyMetadataFactory(prototype, instance);\n  13|   return Reflect.getMetadata(DECORATORS.API_OPERATION, method);\n  14| };\n  15| \n  16| function applyMetadataFactory(prototype: Type<unknown>, instance: object) {\n  17|   do {\n  18|     if (!prototype.constructor) {\n  19|       return;\n  20|     }\n  21|     // A factory inherited through the static chain is applied once the loop\n  22|     // reaches the class that declares it.\n  23|     if (\n  24|       !Object.prototype.hasOwnProperty.call(\n  25|         prototype.constructor,\n  26|         METADATA_FACTORY_NAME\n  27|       )\n  28|     ) {\n  29|       continue;\n  30|     }\n  31|     const metadata = prototype.constructor[METADATA_FACTORY_NAME]();\n  32|     // The factory describes the methods its class declares, not the methods\n  33|     // of a subclass that override them.\n  34|     const methodKeys = Object.keys(metadata).filter(\n  35|       (key) =>\n  36|         typeof instance[key] === 'function' &&\n  37|         Object.prototype.hasOwnProperty.call(prototype, key)\n  38|     );\n  39| \n  40|     methodKeys.forEach((key) => {\n  41|       const operationMeta = {};\n  42|       const { summary, deprecated, tags, description } = metadata[key];\n  43| \n  44|       applyIfNotNil(operationMeta, 'summary', summary);\n  45|       applyIfNotNil(operationMeta, 'deprecated', deprecated);\n  46|       applyIfNotNil(operationMeta, 'tags', tags);\n  47|       applyIfNotNil(operationMeta, 'description', description);\n  48| \n  49|       if (Object.keys(operationMeta).length === 0) {\n  50|         return;\n  51|       }\n  52|       const descriptor = Object.getOwnPropertyDescriptor(prototype, key);\n  53|       // @ApiOperation() defaults summary to '', which must not hide comments.\n  54|       const existing = omitBy(\n  55|         Reflect.getMetadata(DECORATORS.API_OPERATION, descriptor.value),\n  56|         (value, name) => name === 'summary' && value === ''\n  57|       );\n  58|       ApiOperation({ ...operationMeta, ...existing })(\n  59|         prototype,\n  60|         key,\n  61|         descriptor\n  62|       );\n  63|     });\n  64|   } while (\n  65|     (prototype = Reflect.getPrototypeOf(prototype) as Type<any>) &&\n  66|     prototype !== Object.prototype &&\n  67|     prototype\n  68|   );\n  69| }\n  70| \n  71| function applyIfNotNil(target: Record<string, any>, key: string, value: any) {\n  72|   if (value !== undefined && value !== null) {\n  73|     target[key] = value;\n  74|   }\n  75| }\n  76| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons."
           }
         },
         {
@@ -140,41 +140,41 @@
           "kind": "agent",
           "status": "succeeded",
           "superstep": 1,
-          "startedAt": "2026-12-23T12:04:28.859Z",
-          "endedAt": "2026-12-23T12:04:28.862Z",
-          "input": "ITEM: lib/explorers/api-operation.explorer.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L31: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L36: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.\nOMEGA MEMORY (from earlier files in this run):\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/api-property.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/helpers.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/plugin/merge-options.ts [REJECT]: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)\nFILE CONTENT (first 76 of 76 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import omitBy from 'es-toolkit/compat/omitBy';\n   3| import { DECORATORS } from '../constants.js';\n   4| import { ApiOperation } from '../decorators/api-operation.decorator.js';\n   5| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n   6| \n   7| export const exploreApiOperationMetadata = (\n   8|   instance: object,\n   9|   prototype: Type<unknown>,\n  10|   method: object\n  11| ) => {\n  12|   applyMetadataFactory(prototype, instance);\n  13|   return Reflect.getMetadata(DECORATORS.API_OPERATION, method);\n  14| };\n  15| \n  16| function applyMetadataFactory(prototype: Type<unknown>, instance: object) {\n  17|   do {\n  18|     if (!prototype.constructor) {\n  19|       return;\n  20|     }\n  21|     // A factory inherited through the static chain is applied once the loop\n  22|     // reaches the class that declares it.\n  23|     if (\n  24|       !Object.prototype.hasOwnProperty.call(\n  25|         prototype.constructor,\n  26|         METADATA_FACTORY_NAME\n  27|       )\n  28|     ) {\n  29|       continue;\n  30|     }\n  31|     const metadata = prototype.constructor[METADATA_FACTORY_NAME]();\n  32|     // The factory describes the methods its class declares, not the methods\n  33|     // of a subclass that override them.\n  34|     const methodKeys = Object.keys(metadata).filter(\n  35|       (key) =>\n  36|         typeof instance[key] === 'function' &&\n  37|         Object.prototype.hasOwnProperty.call(prototype, key)\n  38|     );\n  39| \n  40|     methodKeys.forEach((key) => {\n  41|       const operationMeta = {};\n  42|       const { summary, deprecated, tags, description } = metadata[key];\n  43| \n  44|       applyIfNotNil(operationMeta, 'summary', summary);\n  45|       applyIfNotNil(operationMeta, 'deprecated', deprecated);\n  46|       applyIfNotNil(operationMeta, 'tags', tags);\n  47|       applyIfNotNil(operationMeta, 'description', description);\n  48| \n  49|       if (Object.keys(operationMeta).length === 0) {\n  50|         return;\n  51|       }\n  52|       const descriptor = Object.getOwnPropertyDescriptor(prototype, key);\n  53|       // @ApiOperation() defaults summary to '', which must not hide comments.\n  54|       const existing = omitBy(\n  55|         Reflect.getMetadata(DECORATORS.API_OPERATION, descriptor.value),\n  56|         (value, name) => name === 'summary' && value === ''\n  57|       );\n  58|       ApiOperation({ ...operationMeta, ...existing })(\n  59|         prototype,\n  60|         key,\n  61|         descriptor\n  62|       );\n  63|     });\n  64|   } while (\n  65|     (prototype = Reflect.getPrototypeOf(prototype) as Type<any>) &&\n  66|     prototype !== Object.prototype &&\n  67|     prototype\n  68|   );\n  69| }\n  70| \n  71| function applyIfNotNil(target: Record<string, any>, key: string, value: any) {\n  72|   if (value !== undefined && value !== null) {\n  73|     target[key] = value;\n  74|   }\n  75| }\n  76| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
+          "startedAt": "2026-12-23T14:50:19.755Z",
+          "endedAt": "2026-12-23T14:50:19.757Z",
+          "input": "ITEM: lib/explorers/api-operation.explorer.ts\nATTEMPT: 1\nSTAGE: noImplicitAny\nTEST FILE: no\nRISK SIGNALS: Reflect\nTYPESCRIPT ERRORS (2):\n- L31: TS7053 Element implicitly has an 'any' type because expression of type '\"_OPENAPI_METADATA_FACTORY\"' can't be used to index type 'Function'.\n- L36: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.\nOMEGA MEMORY (from earlier files in this run):\n- [semantic] lib/plugin/utils/plugin-utils.ts (3->0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory ): ts.Decorat… | export f…\n- [episodic] lib/decorators/api-response.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [episodic] lib/decorators/api-property.decorator.ts [NEEDS_HUMAN]: risk signal: Reflect\n- [semantic] lib/plugin/merge-options.ts (1->0 errors): export interface PluginOptions | export const mergePluginOptions = ( options: Record<string, any> =\nFILE CONTENT (first 76 of 76 lines; line numbers on the left):\n   1| import { Type } from '@nestjs/common';\n   2| import omitBy from 'es-toolkit/compat/omitBy';\n   3| import { DECORATORS } from '../constants.js';\n   4| import { ApiOperation } from '../decorators/api-operation.decorator.js';\n   5| import { METADATA_FACTORY_NAME } from '../plugin/plugin-constants.js';\n   6| \n   7| export const exploreApiOperationMetadata = (\n   8|   instance: object,\n   9|   prototype: Type<unknown>,\n  10|   method: object\n  11| ) => {\n  12|   applyMetadataFactory(prototype, instance);\n  13|   return Reflect.getMetadata(DECORATORS.API_OPERATION, method);\n  14| };\n  15| \n  16| function applyMetadataFactory(prototype: Type<unknown>, instance: object) {\n  17|   do {\n  18|     if (!prototype.constructor) {\n  19|       return;\n  20|     }\n  21|     // A factory inherited through the static chain is applied once the loop\n  22|     // reaches the class that declares it.\n  23|     if (\n  24|       !Object.prototype.hasOwnProperty.call(\n  25|         prototype.constructor,\n  26|         METADATA_FACTORY_NAME\n  27|       )\n  28|     ) {\n  29|       continue;\n  30|     }\n  31|     const metadata = prototype.constructor[METADATA_FACTORY_NAME]();\n  32|     // The factory describes the methods its class declares, not the methods\n  33|     // of a subclass that override them.\n  34|     const methodKeys = Object.keys(metadata).filter(\n  35|       (key) =>\n  36|         typeof instance[key] === 'function' &&\n  37|         Object.prototype.hasOwnProperty.call(prototype, key)\n  38|     );\n  39| \n  40|     methodKeys.forEach((key) => {\n  41|       const operationMeta = {};\n  42|       const { summary, deprecated, tags, description } = metadata[key];\n  43| \n  44|       applyIfNotNil(operationMeta, 'summary', summary);\n  45|       applyIfNotNil(operationMeta, 'deprecated', deprecated);\n  46|       applyIfNotNil(operationMeta, 'tags', tags);\n  47|       applyIfNotNil(operationMeta, 'description', description);\n  48| \n  49|       if (Object.keys(operationMeta).length === 0) {\n  50|         return;\n  51|       }\n  52|       const descriptor = Object.getOwnPropertyDescriptor(prototype, key);\n  53|       // @ApiOperation() defaults summary to '', which must not hide comments.\n  54|       const existing = omitBy(\n  55|         Reflect.getMetadata(DECORATORS.API_OPERATION, descriptor.value),\n  56|         (value, name) => name === 'summary' && value === ''\n  57|       );\n  58|       ApiOperation({ ...operationMeta, ...existing })(\n  59|         prototype,\n  60|         key,\n  61|         descriptor\n  62|       );\n  63|     });\n  64|   } while (\n  65|     (prototype = Reflect.getPrototypeOf(prototype) as Type<any>) &&\n  66|     prototype !== Object.prototype &&\n  67|     prototype\n  68|   );\n  69| }\n  70| \n  71| function applyIfNotNil(target: Record<string, any>, key: string, value: any) {\n  72|   if (value !== undefined && value !== null) {\n  73|     target[key] = value;\n  74|   }\n  75| }\n  76| \nDecide: PROCEED with a concrete typing plan, or NEEDS_HUMAN with reasons.",
           "output": {
-            "id": "run_966ea513-5334-413c-a13d-c79283a1cabe",
+            "id": "run_eaf80f08-88e7-49cd-9f0b-988c3c81d6b0",
             "agentId": "ratchet-analyst",
-            "sessionId": "session_edd3691f-7676-4fd9-af1f-ded9cdb91801",
-            "traceId": "trace_d4b7b2df-3a3a-420d-abfb-6dd76394d65e",
+            "sessionId": "session_3e266590-6417-415d-9a08-81eb94ea3ce6",
+            "traceId": "trace_a5eedebf-816d-461b-9179-03516c70bfe4",
             "content": "{\"plan\":\"Do not edit automatically.\",\"risk\":\"HIGH\",\"verdict\":\"NEEDS_HUMAN\",\"reasons\":[\"risk signal: Reflect\"],\"source\":\"scripted\"}",
             "toolResults": [],
             "learningItems": 0,
             "memoriesWritten": 0
           },
-          "runtimeRunId": "run_966ea513-5334-413c-a13d-c79283a1cabe",
-          "runtimeTraceId": "trace_d4b7b2df-3a3a-420d-abfb-6dd76394d65e"
+          "runtimeRunId": "run_eaf80f08-88e7-49cd-9f0b-988c3c81d6b0",
+          "runtimeTraceId": "trace_a5eedebf-816d-461b-9179-03516c70bfe4"
         },
         {
           "nodeId": "typist",
           "kind": "tool",
           "status": "succeeded",
           "superstep": 2,
-          "startedAt": "2026-12-23T12:04:28.865Z",
-          "endedAt": "2026-12-23T12:04:28.883Z",
+          "startedAt": "2026-12-23T14:50:19.759Z",
+          "endedAt": "2026-12-23T14:50:19.768Z",
           "input": {
-            "id": "run_966ea513-5334-413c-a13d-c79283a1cabe",
+            "id": "run_eaf80f08-88e7-49cd-9f0b-988c3c81d6b0",
             "agentId": "ratchet-analyst",
-            "sessionId": "session_edd3691f-7676-4fd9-af1f-ded9cdb91801",
-            "traceId": "trace_d4b7b2df-3a3a-420d-abfb-6dd76394d65e",
+            "sessionId": "session_3e266590-6417-415d-9a08-81eb94ea3ce6",
+            "traceId": "trace_a5eedebf-816d-461b-9179-03516c70bfe4",
             "content": "{\"plan\":\"Do not edit automatically.\",\"risk\":\"HIGH\",\"verdict\":\"NEEDS_HUMAN\",\"reasons\":[\"risk signal: Reflect\"],\"source\":\"scripted\"}",
             "toolResults": [],
             "learningItems": 0,
             "memoriesWritten": 0
           },
           "output": {
-            "id": "tool_call_d39f9108-6782-47bc-9a35-fae218784b92",
+            "id": "tool_call_08829118-c5b5-4eb1-89a1-d21c50247591",
             "name": "typist",
             "ok": true,
             "content": {
@@ -184,11 +184,11 @@
               "note": "analyst needs human"
             },
             "metadata": {
-              "durationMs": 17
+              "durationMs": 7
             }
           },
           "toolResult": {
-            "id": "tool_call_d39f9108-6782-47bc-9a35-fae218784b92",
+            "id": "tool_call_08829118-c5b5-4eb1-89a1-d21c50247591",
             "name": "typist",
             "ok": true,
             "content": {
@@ -198,7 +198,7 @@
               "note": "analyst needs human"
             },
             "metadata": {
-              "durationMs": 17
+              "durationMs": 7
             }
           }
         },
@@ -207,10 +207,10 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 3,
-          "startedAt": "2026-12-23T12:04:28.885Z",
-          "endedAt": "2026-12-23T12:04:28.978Z",
+          "startedAt": "2026-12-23T14:50:19.770Z",
+          "endedAt": "2026-12-23T14:50:20.106Z",
           "input": {
-            "id": "tool_call_d39f9108-6782-47bc-9a35-fae218784b92",
+            "id": "tool_call_08829118-c5b5-4eb1-89a1-d21c50247591",
             "name": "typist",
             "ok": true,
             "content": {
@@ -220,11 +220,11 @@
               "note": "analyst needs human"
             },
             "metadata": {
-              "durationMs": 17
+              "durationMs": 7
             }
           },
           "output": {
-            "id": "tool_call_0f6c8c68-e7bb-4282-a156-c7b347e98d1f",
+            "id": "tool_call_2d8c30eb-0228-40db-8e8e-d36e775b008f",
             "name": "court",
             "ok": true,
             "content": {
@@ -233,14 +233,14 @@
                 "risk signal: Reflect"
               ],
               "cheat": [],
-              "receiptId": "9296f2dcf8f322c1"
+              "receiptId": "5b33914024ff154d"
             },
             "metadata": {
-              "durationMs": 92
+              "durationMs": 334
             }
           },
           "toolResult": {
-            "id": "tool_call_0f6c8c68-e7bb-4282-a156-c7b347e98d1f",
+            "id": "tool_call_2d8c30eb-0228-40db-8e8e-d36e775b008f",
             "name": "court",
             "ok": true,
             "content": {
@@ -249,10 +249,10 @@
                 "risk signal: Reflect"
               ],
               "cheat": [],
-              "receiptId": "9296f2dcf8f322c1"
+              "receiptId": "5b33914024ff154d"
             },
             "metadata": {
-              "durationMs": 92
+              "durationMs": 334
             }
           }
         },
@@ -261,10 +261,10 @@
           "kind": "tool",
           "status": "succeeded",
           "superstep": 4,
-          "startedAt": "2026-12-23T12:04:28.981Z",
-          "endedAt": "2026-12-23T12:04:28.996Z",
+          "startedAt": "2026-12-23T14:50:20.108Z",
+          "endedAt": "2026-12-23T14:50:20.127Z",
           "input": {
-            "id": "tool_call_0f6c8c68-e7bb-4282-a156-c7b347e98d1f",
+            "id": "tool_call_2d8c30eb-0228-40db-8e8e-d36e775b008f",
             "name": "court",
             "ok": true,
             "content": {
@@ -273,14 +273,14 @@
                 "risk signal: Reflect"
               ],
               "cheat": [],
-              "receiptId": "9296f2dcf8f322c1"
+              "receiptId": "5b33914024ff154d"
             },
             "metadata": {
-              "durationMs": 92
+              "durationMs": 334
             }
           },
           "output": {
-            "id": "tool_call_a9e68a0a-86f7-4e2a-bb59-3a48a2a5f7ba",
+            "id": "tool_call_e89eb11f-5bc4-4061-bf76-0a04fa38dae5",
             "name": "gate",
             "ok": true,
             "content": {
@@ -288,14 +288,14 @@
               "reasons": [
                 "risk signal: Reflect"
               ],
-              "receiptId": "9296f2dcf8f322c1"
+              "receiptId": "5b33914024ff154d"
             },
             "metadata": {
-              "durationMs": 14
+              "durationMs": 18
             }
           },
           "toolResult": {
-            "id": "tool_call_a9e68a0a-86f7-4e2a-bb59-3a48a2a5f7ba",
+            "id": "tool_call_e89eb11f-5bc4-4061-bf76-0a04fa38dae5",
             "name": "gate",
             "ok": true,
             "content": {
@@ -303,10 +303,10 @@
               "reasons": [
                 "risk signal: Reflect"
               ],
-              "receiptId": "9296f2dcf8f322c1"
+              "receiptId": "5b33914024ff154d"
             },
             "metadata": {
-              "durationMs": 14
+              "durationMs": 18
             }
           }
         },
@@ -315,10 +315,10 @@
           "kind": "output",
           "status": "succeeded",
           "superstep": 5,
-          "startedAt": "2026-12-23T12:04:28.999Z",
-          "endedAt": "2026-12-23T12:04:29.000Z",
+          "startedAt": "2026-12-23T14:50:20.132Z",
+          "endedAt": "2026-12-23T14:50:20.132Z",
           "input": {
-            "id": "tool_call_a9e68a0a-86f7-4e2a-bb59-3a48a2a5f7ba",
+            "id": "tool_call_e89eb11f-5bc4-4061-bf76-0a04fa38dae5",
             "name": "gate",
             "ok": true,
             "content": {
@@ -326,14 +326,14 @@
               "reasons": [
                 "risk signal: Reflect"
               ],
-              "receiptId": "9296f2dcf8f322c1"
+              "receiptId": "5b33914024ff154d"
             },
             "metadata": {
-              "durationMs": 14
+              "durationMs": 18
             }
           },
           "output": {
-            "id": "tool_call_a9e68a0a-86f7-4e2a-bb59-3a48a2a5f7ba",
+            "id": "tool_call_e89eb11f-5bc4-4061-bf76-0a04fa38dae5",
             "name": "gate",
             "ok": true,
             "content": {
@@ -341,10 +341,10 @@
               "reasons": [
                 "risk signal: Reflect"
               ],
-              "receiptId": "9296f2dcf8f322c1"
+              "receiptId": "5b33914024ff154d"
             },
             "metadata": {
-              "durationMs": 14
+              "durationMs": 18
             }
           }
         }

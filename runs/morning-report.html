@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratchet Morning Report — swagger</title>
+<style>
+
+:root {
+  --bg:#07090e; --bg-elev:#0d1118; --card:rgba(16,21,30,0.88); --card-solid:#10151e;
+  --ink:#eef2f7; --muted:#94a3b8; --line:rgba(148,163,184,0.18);
+  --done:#22c55e; --flag:#f59e0b; --human:#f43f5e; --hold:#a855f7; --pend:#64748b; --accent:#38bdf8;
+}
+[data-theme="dawn"] {
+  --bg:#f6f4ef; --bg-elev:#ffffff; --card:rgba(255,255,255,0.92); --card-solid:#ffffff;
+  --ink:#111827; --muted:#4b5563; --line:rgba(17,24,39,0.13);
+  --done:#15803d; --flag:#b45309; --human:#be123c; --hold:#7e22ce; --pend:#6b7280; --accent:#0284c7;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0; color:var(--ink);
+  font:15px/1.55 "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(1100px 420px at 14% -5%, rgba(56,189,248,0.13), transparent 60%),
+    radial-gradient(900px 380px at 88% -8%, rgba(168,85,247,0.11), transparent 60%),
+    radial-gradient(var(--line) 1px, transparent 1px);
+  background-size:auto, auto, 26px 26px;
+}
+code, pre { font-family:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.86em; }
+.topbar { position:sticky; top:0; z-index:40; backdrop-filter:blur(16px); background:color-mix(in srgb, var(--bg) 78%, transparent); border-bottom:1px solid var(--line); }
+.topbar-inner { max-width:1280px; margin:0 auto; padding:.65rem 1.25rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; }
+.brand { display:flex; align-items:center; gap:.55rem; flex-wrap:wrap; }
+.brand-name { font-weight:800; letter-spacing:.08em; font-size:.88rem; }
+.brand-target { color:var(--muted); font-size:.84rem; }
+.mode-badge { font-size:.7rem; font-weight:700; letter-spacing:.05em; padding:.18rem .55rem; border-radius:999px; border:1px solid var(--line); }
+.mode-real { color:var(--done); border-color:color-mix(in srgb, var(--done) 50%, transparent); background:color-mix(in srgb, var(--done) 12%, transparent); }
+.mode-fix { color:var(--flag); border-color:color-mix(in srgb, var(--flag) 50%, transparent); background:color-mix(in srgb, var(--flag) 12%, transparent); }
+.nav-links { display:flex; align-items:center; gap:.75rem; flex-wrap:wrap; }
+.nav-links a { color:var(--muted); text-decoration:none; font-size:.82rem; font-weight:600; }
+.nav-links a:hover { color:var(--ink); }
+.shell { max-width:1280px; margin:0 auto; padding:1.35rem 1.25rem 3rem; display:flex; flex-direction:column; gap:1.15rem; }
+.panel { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:1.15rem 1.25rem; box-shadow:inset 0 1px 0 rgba(255,255,255,0.05), 0 10px 30px rgba(0,0,0,0.16); }
+.panel-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem; margin-bottom:.75rem; }
+.panel-head h2 { margin:0; font-size:1.05rem; letter-spacing:-.01em; }
+.eyebrow { font-size:.72rem; font-weight:700; letter-spacing:.08em; color:var(--accent); }
+h1 { margin:.2rem 0 .35rem; font-size:1.75rem; letter-spacing:-.03em; line-height:1.18; }
+.sub { margin:0; color:var(--muted); font-size:.9rem; }
+.hero-grid { display:grid; grid-template-columns:1.25fr 1fr; gap:1rem; }
+.hero-main { display:flex; flex-direction:column; justify-content:space-between; gap:1rem; }
+.hero-title-row { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+.gauge-svg { flex-shrink:0; }
+.gauge-pct { fill:var(--ink); font-size:22px; font-weight:800; }
+.gauge-sub { fill:var(--muted); font-size:9px; font-weight:700; letter-spacing:.12em; }
+.outcome-bar { display:flex; height:9px; border-radius:999px; overflow:hidden; background:var(--line); gap:2px; }
+.seg { display:block; height:100%; }
+.seg-done { background:var(--done); } .seg-flag { background:var(--flag); } .seg-human { background:var(--human); } .seg-hold { background:var(--hold); } .seg-pend { background:var(--pend); }
+.voice-card { border:1px solid var(--line); border-radius:12px; padding:.85rem 1rem; background:color-mix(in srgb, var(--bg-elev) 70%, transparent); }
+.voice-controls { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+.voice-text { margin:.55rem 0 0; font-size:.88rem; color:var(--ink); }
+.eq { display:flex; align-items:flex-end; gap:3px; height:18px; padding:0 .25rem; }
+.eq span { width:3px; height:4px; border-radius:2px; background:var(--accent); transition:height .15s; }
+.eq.speaking span { animation:eqPulse .75s infinite ease-in-out alternate; }
+.eq.speaking span:nth-child(2) { animation-delay:.15s; } .eq.speaking span:nth-child(3) { animation-delay:.3s; } .eq.speaking span:nth-child(4) { animation-delay:.2s; } .eq.speaking span:nth-child(5) { animation-delay:.4s; }
+@keyframes eqPulse { from { height:4px; } to { height:17px; } }
+.btn { cursor:pointer; background:color-mix(in srgb, var(--ink) 8%, transparent); color:var(--ink); border:1px solid var(--line); border-radius:9px; padding:.42rem .78rem; font-weight:600; font-size:.8rem; }
+.btn:hover { border-color:var(--accent); }
+.btn-primary { background:linear-gradient(135deg, var(--accent), var(--done)); color:#061018; border:none; }
+.btn-sm { padding:.3rem .65rem; font-size:.76rem; }
+.hero-side { display:flex; flex-direction:column; gap:.85rem; }
+.hero-kpis { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+.kpi { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:.8rem .95rem; display:flex; flex-direction:column; gap:.15rem; }
+.kpi.kpi-ok { border-color:color-mix(in srgb, var(--done) 45%, var(--line)); }
+.kpi.kpi-warn { border-color:color-mix(in srgb, var(--flag) 45%, var(--line)); }
+.kpi.kpi-hold { border-color:color-mix(in srgb, var(--hold) 45%, var(--line)); }
+.kpi-lbl { font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
+.kpi-val { font-size:1.38rem; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+.kpi small { color:var(--muted); font-size:.74rem; }
+.compact-list { margin:0; padding-left:1.1rem; font-size:.84rem; }
+.compact-list li { margin:.25rem 0; }
+.pr-link { color:var(--accent); font-weight:600; text-decoration:none; }
+.pr-link:hover { text-decoration:underline; }
+.pill, .mini-pill { display:inline-flex; align-items:center; gap:.25rem; font-size:.72rem; font-weight:700; padding:.16rem .52rem; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+.pill-ok { color:var(--done); border-color:color-mix(in srgb, var(--done) 45%, transparent); }
+.pill-warn { color:var(--flag); border-color:color-mix(in srgb, var(--flag) 45%, transparent); }
+.pill-bad { color:var(--human); border-color:color-mix(in srgb, var(--human) 45%, transparent); }
+.pill-accent { color:var(--accent); border-color:color-mix(in srgb, var(--accent) 45%, transparent); }
+.dag-tools { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem; }
+.search-in { background:var(--bg-elev); color:var(--ink); border:1px solid var(--line); border-radius:9px; padding:.32rem .65rem; font-size:.8rem; min-width:160px; }
+.filter-bar { display:flex; flex-wrap:wrap; gap:.35rem; }
+.fbtn { cursor:pointer; background:var(--bg-elev); color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:.22rem .62rem; font-size:.74rem; font-weight:600; }
+.fbtn.active { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+.dag-split { display:grid; grid-template-columns:1.35fr .95fr; gap:1rem; align-items:start; }
+.dag-stage { position:relative; overflow-x:auto; padding:.5rem .35rem; border:1px solid var(--line); border-radius:12px; background:color-mix(in srgb, var(--bg-elev) 60%, transparent); min-height:220px; }
+.dag-svg { position:absolute; top:0; left:0; pointer-events:none; overflow:visible; }
+.dag-wrap { position:relative; display:flex; gap:1.65rem; min-width:max-content; z-index:1; }
+.dag-col { min-width:170px; display:flex; flex-direction:column; gap:.5rem; }
+.dag-col-head { font-size:.7rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; }
+.dag-node { text-align:left; cursor:pointer; border:1.5px solid var(--line); background:var(--card-solid); color:var(--ink); border-radius:11px; padding:.5rem .65rem; display:flex; flex-direction:column; gap:.18rem; transition:transform .12s, opacity .15s, border-color .15s; }
+.dag-node:hover { transform:translateY(-1px); border-color:var(--accent); }
+.dag-node.selected { outline:2px solid var(--accent); box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent); }
+.dag-node.dim { opacity:.25; }
+.dag-node.done { border-left:4px solid var(--done); }
+.dag-node.flagged { border-left:4px solid var(--flag); }
+.dag-node.human { border-left:4px solid var(--human); }
+.dag-node.held { border-left:4px solid var(--hold); }
+.dag-node-top { display:flex; justify-content:space-between; font-size:.66rem; font-weight:700; color:var(--muted); }
+.dag-name { font-weight:700; font-size:.82rem; word-break:break-word; }
+.dag-meta { font-size:.71rem; color:var(--muted); }
+.inspector { border:1px solid var(--line); border-radius:12px; padding:1rem; background:var(--card-solid); font-size:.85rem; position:sticky; top:66px; }
+.insp-head { display:flex; justify-content:space-between; align-items:flex-start; gap:.5rem; margin-bottom:.6rem; }
+.insp-grid { display:grid; grid-template-columns:1fr 1fr; gap:.45rem; margin:.65rem 0; }
+.insp-box { border:1px solid var(--line); border-radius:9px; padding:.45rem .6rem; }
+.insp-box small { display:block; color:var(--muted); font-size:.69rem; text-transform:uppercase; }
+.dep-chip { cursor:pointer; background:color-mix(in srgb, var(--accent) 12%, transparent); color:var(--accent); border:1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius:6px; padding:.1rem .4rem; font-size:.76rem; margin:.15rem .25rem .15rem 0; display:inline-block; }
+.comic-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:.8rem; }
+.comic-panel { background:var(--card-solid); border:1px solid var(--line); border-radius:13px; padding:.95rem; display:flex; flex-direction:column; gap:.35rem; }
+.comic-panel.tone-ok { border-top:3px solid var(--done); }
+.comic-panel.tone-warn { border-top:3px solid var(--flag); }
+.comic-panel.tone-accent { border-top:3px solid var(--hold); }
+.comic-panel.tone-neutral { border-top:3px solid var(--accent); }
+.comic-top { display:flex; justify-content:space-between; align-items:center; color:var(--muted); }
+.comic-badge { font-size:.68rem; font-weight:700; letter-spacing:.06em; }
+.comic-title { font-weight:700; font-size:1rem; }
+.comic-stat { font-size:1.45rem; font-weight:800; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+.comic-cap { margin:0; font-size:.82rem; color:var(--muted); }
+.bento-2 { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.stack { display:flex; flex-direction:column; gap:1rem; }
+.cheat-list { display:flex; flex-direction:column; gap:.65rem; }
+.cheat-card { border:1px solid color-mix(in srgb, var(--human) 35%, var(--line)); border-radius:11px; padding:.75rem .85rem; background:color-mix(in srgb, var(--human) 5%, var(--card-solid)); }
+.cheat-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:.25rem; }
+.cheat-verdict { margin:.3rem 0; font-size:.84rem; }
+.cheat-code { margin:.35rem 0 0; padding:.45rem .6rem; border-radius:8px; background:var(--bg); border:1px solid var(--line); overflow-x:auto; color:var(--human); }
+.empty-seal { border:1px dashed color-mix(in srgb, var(--done) 45%, var(--line)); border-radius:12px; padding:1.1rem; text-align:center; display:flex; flex-direction:column; gap:.25rem; }
+.empty-seal span { font-weight:800; font-size:.85rem; color:var(--done); letter-spacing:.06em; }
+.mem-bar-wrap { margin-bottom:.65rem; }
+.mem-bar { display:flex; height:8px; border-radius:999px; overflow:hidden; background:var(--line); }
+.mem-sem { background:var(--accent); } .mem-epi { background:var(--hold); }
+.mem-counts { display:flex; flex-wrap:wrap; gap:.9rem; font-size:.78rem; color:var(--muted); margin-top:.35rem; }
+.span-pills { display:flex; flex-wrap:wrap; gap:.35rem; margin-bottom:.6rem; }
+.mem-list, .inc-list, .needs-list { margin:0; padding-left:1.1rem; font-size:.83rem; }
+.mem-list li, .inc-list li, .needs-list li { margin:.35rem 0; }
+.mem-tag { font-size:.68rem; font-weight:700; text-transform:uppercase; padding:.1rem .4rem; border-radius:5px; border:1px solid var(--line); }
+.mem-semantic { color:var(--accent); } .mem-episodic { color:var(--hold); }
+.hb-card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:.85rem 1.1rem; }
+.hb-head { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem; font-size:.82rem; font-weight:600; margin-bottom:.35rem; }
+.hb-legend { color:var(--muted); font-weight:400; display:flex; align-items:center; gap:.45rem; }
+.dot-ok, .dot-hold, .dot-bad { display:inline-block; width:8px; height:8px; border-radius:99px; }
+.dot-ok { background:var(--done); } .dot-hold { background:var(--hold); } .dot-bad { background:var(--human); }
+.hb-svg { width:100%; height:44px; display:block; }
+.hb-times { display:flex; justify-content:space-between; font-size:.72rem; color:var(--muted); }
+.table-wrap { overflow-x:auto; }
+.ledger-tbl { width:100%; border-collapse:collapse; font-size:.83rem; }
+.ledger-tbl th, .ledger-tbl td { text-align:left; padding:.48rem .55rem; border-bottom:1px solid var(--line); }
+.ledger-tbl th { font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); }
+.row-jump { cursor:pointer; }
+.ledger-tbl tbody tr:hover { background:color-mix(in srgb, var(--accent) 8%, transparent); }
+.board { display:flex; flex-wrap:wrap; gap:.4rem; }
+.chip { cursor:pointer; border:1px solid var(--line); border-radius:8px; padding:.28rem .55rem; font-size:.76rem; background:var(--card-solid); color:var(--ink); }
+.chip b { font-weight:700; margin-left:.22rem; font-size:.69rem; }
+.chip.done b { color:var(--done); } .chip.flagged b { color:var(--flag); } .chip.human b { color:var(--human); } .chip.held b { color:var(--hold); } .chip.pending b { color:var(--pend); }
+.muted { color:var(--muted); }
+.foot { text-align:center; color:var(--muted); font-size:.78rem; padding-top:.5rem; }
+@media (max-width:960px) { .hero-grid, .dag-split, .bento-2 { grid-template-columns:1fr; } .inspector { position:static; } }
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true"><circle cx="14" cy="14" r="10" fill="none" stroke="var(--accent)" stroke-width="2.2"/><path d="M14 8v6l4 2" fill="none" stroke="var(--done)" stroke-width="2.2" stroke-linecap="round"/><circle cx="14" cy="14" r="2.2" fill="var(--ink)"/></svg>
+      <span class="brand-name">RATCHET</span>
+      <span class="brand-target">swagger</span>
+      <span class="mode-badge mode-real">REAL RUN</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#dag">DAG &amp; Proofs</a>
+      <a href="#chronicle">Chronicle</a>
+      <a href="#court">Court &amp; Memory</a>
+      <a href="#timeline">Timeline</a>
+      <button type="button" class="btn btn-sm" id="theme-toggle">Dawn Theme</button>
+    </nav>
+  </div>
+</header>
+<main class="shell">
+  <section id="overview" class="hero-grid">
+    <div class="panel hero-main">
+      <div class="hero-title-row">
+        <div>
+          <span class="eyebrow">MORNING HANDOVER DOSSIER · NOIMPLICITANY</span>
+          <h1>Morning Report — swagger</h1>
+          <p class="sub">Every accepted change was edited by Tirion, proved by Court P1–P6, and gated by SonarQube.</p>
+        </div>
+        <svg class="gauge-svg" viewBox="0 0 132 132" width="132" height="132" aria-label="14% errors closed">
+    <circle cx="66" cy="66" r="52" fill="none" stroke="var(--line)" stroke-width="11"/>
+    <circle cx="66" cy="66" r="52" fill="none" stroke="url(#ratchetGrad)" stroke-width="11" stroke-linecap="round"
+      stroke-dasharray="326.73" stroke-dashoffset="280.98" transform="rotate(-90 66 66)"/>
+    <defs><linearGradient id="ratchetGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="var(--done)"/><stop offset="100%" stop-color="var(--accent)"/>
+    </linearGradient></defs>
+    <text x="66" y="64" text-anchor="middle" class="gauge-pct">14%</text>
+    <text x="66" y="82" text-anchor="middle" class="gauge-sub">CLOSED</text>
+  </svg>
+      </div>
+      <div class="outcome-bar" aria-label="Outcome breakdown"><span class="seg seg-done" style="width:17.39%" title="Accepted: 8"></span><span class="seg seg-flag" style="width:4.35%" title="Flagged: 2"></span><span class="seg seg-human" style="width:13.04%" title="Needs Human: 6"></span><span class="seg seg-pend" style="width:65.22%" title="Pending: 30"></span></div>
+      <div class="voice-card">
+        <div class="voice-controls">
+          <button type="button" class="btn btn-primary" id="play-briefing">Play Voice Briefing</button>
+          <button type="button" class="btn" id="stop-briefing">Stop</button>
+          <button type="button" class="btn" id="copy-briefing">Copy Summary</button>
+          <div class="eq" id="voice-eq" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+          <span id="voice-status" class="muted">Offline browser speech (from computed facts)</span>
+        </div>
+        <p id="voice-script" class="voice-text">Real night shift complete on swagger. In 1h 29m, Ratchet processed 46 queued files: 8 accepted with proof by erasure, 2 runtime-flagged with patches saved, 6 routed to human review, and 0 held by Sonar. Stage noImplicitAny errors moved from 225 to 194. The crew survived 2 crash resume without repeating finished steps. Omega Memory recorded 8 type signatures and 8 lessons. Your staging pull request is ready for morning review.</p>
+      </div>
+    </div>
+    <div class="hero-side">
+      <div class="hero-kpis">
+        <div class="kpi kpi-ok"><span class="kpi-lbl">Accepted</span><span class="kpi-val">8 / 46</span><small>Emit-identical proofs</small></div>
+        <div class="kpi"><span class="kpi-lbl">Stage Errors</span><span class="kpi-val">225 → 194</span><small>31 closed overnight</small></div>
+        <div class="kpi kpi-warn"><span class="kpi-lbl">Cheats Blocked</span><span class="kpi-val">0</span><small>2 runtime-flagged</small></div>
+        <div class="kpi kpi-hold"><span class="kpi-lbl">Resumes / Wall</span><span class="kpi-val">2 · 1h 29m</span><small>10 Tirion calls · 16 attempts</small></div>
+      </div>
+      <div class="panel gate-card">
+        <div class="panel-head"><h2>Gate &amp; Crew</h2><span class="pill pill-ok">SONAR OK</span></div>
+        <ul class="compact-list">
+          <li>Shift: <code>2026-12-23T14:06:56.744Z</code> → <code>2026-12-23T15:36:44.853Z</code></li>
+          <li>Stop reason: <b>max_minutes</b> · Receipts: <b>16</b></li>
+          <li>Analyst: <code>scripted-analyst (rules-based)</code> · Typist: <code>C:/Users/User/AppData/Local/Programs/tirion/tirion.exe</code></li>
+          <li>Staging PR: <a class="pr-link" href="https://github.com/ketarora/swagger/pull/6" target="_blank" rel="noreferrer">https://github.com/ketarora/swagger/pull/6 ↗</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="dag" class="panel">
+    <div class="panel-head">
+      <h2>Dependency-Depth Heat Map</h2>
+      <div class="dag-tools">
+        <input type="search" id="dag-search" class="search-in" placeholder="Filter files..." aria-label="Filter DAG files"/>
+        <div class="filter-bar" id="dag-filters">
+          <button type="button" class="fbtn active" data-filter="ALL">All (46)</button>
+          <button type="button" class="fbtn" data-filter="DONE">DONE (8)</button>
+          <button type="button" class="fbtn" data-filter="FLAGGED">FLAGGED (2)</button>
+          <button type="button" class="fbtn" data-filter="NEEDS_HUMAN">NEEDS_HUMAN (6)</button>
+          <button type="button" class="fbtn" data-filter="HELD_SONAR">HELD_SONAR (0)</button>
+        </div>
+      </div>
+    </div>
+    <div class="dag-split">
+      <div class="dag-stage" id="dag-stage">
+        <svg class="dag-svg" id="dag-svg"></svg>
+        <div class="dag-wrap" id="dag-board"><div class="dag-col"><div class="dag-col-head">Depth 0 (Leaves)</div><button type="button" class="dag-node done" data-file="lib/extra/swagger-shim.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">1→0</span></div>
+            <span class="dag-name">swagger-shim.ts</span>
+            <span class="dag-meta">DONE · emit===</span>
+          </button><button type="button" class="dag-node done" data-file="lib/utils/reverse-object-keys.util.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">1→0</span></div>
+            <span class="dag-name">reverse-object-keys.util.ts</span>
+            <span class="dag-meta">DONE · emit===</span>
+          </button><button type="button" class="dag-node pending" data-file="test/plugin/helpers/metadata-printer.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">1</span></div>
+            <span class="dag-name">metadata-printer.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button></div><div class="dag-col"><div class="dag-col-head">Depth 1</div><button type="button" class="dag-node done" data-file="lib/plugin/merge-options.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">1→0</span></div>
+            <span class="dag-name">merge-options.ts</span>
+            <span class="dag-meta">DONE · emit===</span>
+          </button></div><div class="dag-col"><div class="dag-col-head">Depth 2</div><button type="button" class="dag-node done" data-file="lib/plugin/utils/plugin-utils.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">3→0</span></div>
+            <span class="dag-name">plugin-utils.ts</span>
+            <span class="dag-meta">DONE · emit===</span>
+          </button></div><div class="dag-col"><div class="dag-col-head">Depth 3</div><button type="button" class="dag-node done" data-file="lib/plugin/utils/ast-utils.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">3→0</span></div>
+            <span class="dag-name">ast-utils.ts</span>
+            <span class="dag-meta">DONE · emit===</span>
+          </button><button type="button" class="dag-node flagged" data-file="lib/utils/enum.utils.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">2→0</span></div>
+            <span class="dag-name">enum.utils.ts</span>
+            <span class="dag-meta">FLAGGED · runtimeΔ</span>
+          </button></div><div class="dag-col"><div class="dag-col-head">Depth 4</div><button type="button" class="dag-node human" data-file="lib/decorators/helpers.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">2→2</span></div>
+            <span class="dag-name">helpers.ts</span>
+            <span class="dag-meta">NEEDS_HUMAN · emit===</span>
+          </button><button type="button" class="dag-node pending" data-file="test/services/standard-schema-openapi.converter.spec.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">2</span></div>
+            <span class="dag-name">standard-schema-openapi.converter.spec.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button></div><div class="dag-col"><div class="dag-col-head">Depth 5</div><button type="button" class="dag-node human" data-file="lib/decorators/api-response.decorator.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">2→2</span></div>
+            <span class="dag-name">api-response.decorator.ts</span>
+            <span class="dag-meta">NEEDS_HUMAN · emit===</span>
+          </button><button type="button" class="dag-node human" data-file="lib/decorators/api-property.decorator.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">1→1</span></div>
+            <span class="dag-name">api-property.decorator.ts</span>
+            <span class="dag-meta">NEEDS_HUMAN · emit===</span>
+          </button></div><div class="dag-col"><div class="dag-col-head">Depth 6</div><button type="button" class="dag-node human" data-file="lib/services/model-properties-accessor.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">3→3</span></div>
+            <span class="dag-name">model-properties-accessor.ts</span>
+            <span class="dag-meta">NEEDS_HUMAN · emit===</span>
+          </button><button type="button" class="dag-node human" data-file="lib/explorers/api-operation.explorer.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">2→2</span></div>
+            <span class="dag-name">api-operation.explorer.ts</span>
+            <span class="dag-meta">NEEDS_HUMAN · emit===</span>
+          </button></div><div class="dag-col"><div class="dag-col-head">Depth 7</div><button type="button" class="dag-node done" data-file="lib/plugin/visitors/model-class.visitor.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">17→0</span></div>
+            <span class="dag-name">model-class.visitor.ts</span>
+            <span class="dag-meta">DONE · emit===</span>
+          </button><button type="button" class="dag-node human" data-file="lib/type-helpers/mapped-types.utils.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">5→5</span></div>
+            <span class="dag-name">mapped-types.utils.ts</span>
+            <span class="dag-meta">NEEDS_HUMAN · emit===</span>
+          </button><button type="button" class="dag-node flagged" data-file="lib/document-builder.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">3→0</span></div>
+            <span class="dag-name">document-builder.ts</span>
+            <span class="dag-meta">FLAGGED · runtimeΔ</span>
+          </button><button type="button" class="dag-node done" data-file="lib/plugin/visitors/controller-class.visitor.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">2→0</span></div>
+            <span class="dag-name">controller-class.visitor.ts</span>
+            <span class="dag-meta">DONE · emit===</span>
+          </button><button type="button" class="dag-node pending" data-file="test/decorators/api-query.decorator.spec.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">1</span></div>
+            <span class="dag-name">api-query.decorator.spec.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button></div><div class="dag-col"><div class="dag-col-head">Depth 8</div><button type="button" class="dag-node done" data-file="lib/type-helpers/deep-partial-type.helper.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">3→0</span></div>
+            <span class="dag-name">deep-partial-type.helper.ts</span>
+            <span class="dag-meta">DONE · emit===</span>
+          </button><button type="button" class="dag-node pending" data-file="lib/type-helpers/omit-type.helper.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">2</span></div>
+            <span class="dag-name">omit-type.helper.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button><button type="button" class="dag-node pending" data-file="lib/type-helpers/partial-type.helper.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">2</span></div>
+            <span class="dag-name">partial-type.helper.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button><button type="button" class="dag-node pending" data-file="lib/type-helpers/pick-type.helper.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">2</span></div>
+            <span class="dag-name">pick-type.helper.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button><button type="button" class="dag-node pending" data-file="lib/type-helpers/intersection-type.helper.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">1</span></div>
+            <span class="dag-name">intersection-type.helper.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button></div><div class="dag-col"><div class="dag-col-head">Depth 9</div><button type="button" class="dag-node pending" data-file="test/plugin/readonly-visitor-project-refs.spec.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">6</span></div>
+            <span class="dag-name">readonly-visitor-project-refs.spec.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button><button type="button" class="dag-node pending" data-file="test/plugin/controller-class-visitor.spec.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">3</span></div>
+            <span class="dag-name">controller-class-visitor.spec.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button><button type="button" class="dag-node pending" data-file="test/plugin/readonly-export-list.spec.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">3</span></div>
+            <span class="dag-name">readonly-export-list.spec.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button><button type="button" class="dag-node pending" data-file="test/plugin/prefix-unary-literal.spec.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">2</span></div>
+            <span class="dag-name">prefix-unary-literal.spec.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button></div><div class="dag-col"><div class="dag-col-head">Depth 10</div><button type="button" class="dag-node pending" data-file="lib/services/schema-object-factory.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">22</span></div>
+            <span class="dag-name">schema-object-factory.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button></div><div class="dag-col"><div class="dag-col-head">Depth 11</div><button type="button" class="dag-node pending" data-file="test/services/schema-object-factory.spec.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">16</span></div>
+            <span class="dag-name">schema-object-factory.spec.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button><button type="button" class="dag-node pending" data-file="test/type-helpers/partial-type.helper.spec.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">1</span></div>
+            <span class="dag-name">partial-type.helper.spec.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button></div><div class="dag-col"><div class="dag-col-head">Depth 12</div><button type="button" class="dag-node pending" data-file="lib/explorers/api-response.explorer.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">3</span></div>
+            <span class="dag-name">api-response.explorer.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button><button type="button" class="dag-node pending" data-file="test/explorers/api-parameters.explorer.spec.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">7</span></div>
+            <span class="dag-name">api-parameters.explorer.spec.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button></div><div class="dag-col"><div class="dag-col-head">Depth 13</div><button type="button" class="dag-node pending" data-file="lib/swagger-explorer.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">4</span></div>
+            <span class="dag-name">swagger-explorer.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button></div><div class="dag-col"><div class="dag-col-head">Depth 14</div><button type="button" class="dag-node pending" data-file="test/explorer/swagger-explorer.spec.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">46</span></div>
+            <span class="dag-name">swagger-explorer.spec.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button></div><div class="dag-col"><div class="dag-col-head">Depth 15</div><button type="button" class="dag-node pending" data-file="lib/swagger-module.ts">
+            <div class="dag-node-top"><span class="dag-kind">PROD</span><span class="dag-delta">2</span></div>
+            <span class="dag-name">swagger-module.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button></div><div class="dag-col"><div class="dag-col-head">Depth 17</div><button type="button" class="dag-node pending" data-file="e2e/swagger-module-duplicate-routes.e2e-spec.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">2</span></div>
+            <span class="dag-name">swagger-module-duplicate-routes.e2e-spec.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button><button type="button" class="dag-node pending" data-file="e2e/swagger-module-non-standard-methods.e2e-spec.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">2</span></div>
+            <span class="dag-name">swagger-module-non-standard-methods.e2e-spec.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button><button type="button" class="dag-node pending" data-file="e2e/swagger-module-query-method.e2e-spec.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">2</span></div>
+            <span class="dag-name">swagger-module-query-method.e2e-spec.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button><button type="button" class="dag-node pending" data-file="e2e/swagger-module-stock-files.e2e-spec.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">1</span></div>
+            <span class="dag-name">swagger-module-stock-files.e2e-spec.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button><button type="button" class="dag-node pending" data-file="e2e/swagger-module-webhooks.e2e-spec.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">1</span></div>
+            <span class="dag-name">swagger-module-webhooks.e2e-spec.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button></div><div class="dag-col"><div class="dag-col-head">Depth 20</div><button type="button" class="dag-node pending" data-file="e2e/src/cats/cats.controller.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">1</span></div>
+            <span class="dag-name">cats.controller.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button></div><div class="dag-col"><div class="dag-col-head">Depth 23</div><button type="button" class="dag-node pending" data-file="e2e/express.e2e-spec.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">10</span></div>
+            <span class="dag-name">express.e2e-spec.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button><button type="button" class="dag-node pending" data-file="e2e/validate-schema.e2e-spec.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">9</span></div>
+            <span class="dag-name">validate-schema.e2e-spec.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button><button type="button" class="dag-node pending" data-file="e2e/fastify.e2e-spec.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">7</span></div>
+            <span class="dag-name">fastify.e2e-spec.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button><button type="button" class="dag-node pending" data-file="e2e/manual-e2e.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">7</span></div>
+            <span class="dag-name">manual-e2e.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button><button type="button" class="dag-node pending" data-file="e2e/standard-schema.e2e-spec.ts">
+            <div class="dag-node-top"><span class="dag-kind">TEST</span><span class="dag-delta">6</span></div>
+            <span class="dag-name">standard-schema.e2e-spec.ts</span>
+            <span class="dag-meta">PENDING</span>
+          </button></div></div>
+      </div>
+      <aside class="inspector" id="receipt-inspector">Click a file node to inspect its Court receipt, emit hashes, imports, and Sonar gate.</aside>
+    </div>
+  </section>
+
+  <section id="chronicle" class="panel">
+    <div class="panel-head"><h2>Night Shift Chronicle</h2><span class="pill">4-Panel Recap</span></div>
+    <div class="comic-grid"><div class="comic-panel tone-neutral">
+    <div class="comic-top">
+      <span class="comic-badge">01 · CLOCKED IN</span>
+      <svg class="comic-ico" viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><circle cx="18" cy="18" r="10" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M18 12v6l4 2.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </div>
+    <div class="comic-title">Shift Started</div>
+    <div class="comic-stat">46 files</div>
+    <p class="comic-cap">swagger queued leaf-first (225 stage errors). Model: scripted-analyst (rules-based).</p>
+  </div><div class="comic-panel tone-accent">
+    <div class="comic-top">
+      <span class="comic-badge">02 · CRASH SURVIVED</span>
+      <svg class="comic-ico" viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M18 5L7 10v7.5c0 6.8 4.6 11.4 11 13.5 6.4-2.1 11-6.7 11-13.5V10L18 5z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M13.5 18l3 3 6.5-6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </div>
+    <div class="comic-title">Pulled The Plug</div>
+    <div class="comic-stat">2 resumes</div>
+    <p class="comic-cap">Picked up from the exact Omega checkpoint without repeating finished Analyst work.</p>
+  </div><div class="comic-panel tone-ok">
+    <div class="comic-top">
+      <span class="comic-badge">03 · PROOF &amp; GATE</span>
+      <svg class="comic-ico" viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><polygon points="18,6 29,12 29,24 18,30 7,24 7,12" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="18" cy="18" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>
+    </div>
+    <div class="comic-title">Erasure + Sonar</div>
+    <div class="comic-stat">8 sealed</div>
+    <p class="comic-cap">TypeScript emit matched byte-for-byte; Omega Memory stored 16 records across the DAG.</p>
+  </div><div class="comic-panel tone-warn">
+    <div class="comic-top">
+      <span class="comic-badge">04 · MORNING COFFEE</span>
+      <svg class="comic-ico" viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M8 17h15v5a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5v-5z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M23 18h2.5a2.5 2.5 0 0 1 0 5H23M12 10c0 1.5 1.5 2 1.5 3.5M17 9c0 1.5 1.5 2 1.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </div>
+    <div class="comic-title">Handover Ready</div>
+    <div class="comic-stat">225 → 194</div>
+    <p class="comic-cap">Main stayed untouched. 8 items wait in Needs You alongside your staging PR.</p>
+  </div></div>
+  </section>
+
+  <section id="court" class="bento-2">
+    <div class="panel">
+      <div class="panel-head"><h2>Night Court Cheat Log</h2><span class="pill pill-ok">0 blocked</span></div>
+      <div class="empty-seal"><span>ZERO SHORTCUTS ATTEMPTED</span><small>No any-casts, suppressions, or weakened assertions detected across any diff.</small></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Omega Memory &amp; SDK Telemetry</h2><span class="pill pill-accent">16 records · 64 spans</span></div>
+      <div class="mem-bar-wrap">
+        <div class="mem-bar"><span class="mem-sem" style="width:50%"></span><span class="mem-epi" style="width:50%"></span></div>
+        <div class="mem-counts"><span>Semantic signatures: <b>8</b></span><span>Episodic lessons: <b>8</b></span><span>Errors: <b>0</b></span></div>
+      </div>
+      <div class="span-pills"><span class="mini-pill">span.custom: <b>64</b></span></div>
+      <ul class="mem-list"><li><span class="mem-tag mem-semantic">semantic</span> <span>lib/extra/swagger-shim.ts (1-&gt;0 errors): export function ApiProperty() | export function ApiPropertyOptional() | export function ApiResponseProperty() | export function ApiBa…</span></li><li><span class="mem-tag mem-semantic">semantic</span> <span>lib/utils/reverse-object-keys.util.ts (1-&gt;0 errors): export function reverseObjectKeys&lt;T&gt;( originalObject: Record&lt;string, T&gt; ): Record&lt;string, T&gt;</span></li><li><span class="mem-tag mem-semantic">semantic</span> <span>lib/plugin/merge-options.ts (1-&gt;0 errors): export interface PluginOptions | export const mergePluginOptions = ( options: Record&lt;string, any&gt; =</span></li><li><span class="mem-tag mem-semantic">semantic</span> <span>lib/plugin/utils/plugin-utils.ts (3-&gt;0 errors): export function getDecoratorOrUndefinedByNames( names: string[], decorators: readonly ts.Decorator[], factory: ts.NodeFactory …</span></li><li><span class="mem-tag mem-semantic">semantic</span> <span>lib/plugin/utils/ast-utils.ts (3-&gt;0 errors): export function renderDocNode(docNode: DocNode) | export function isArray(type: Type) | export function isTuple(type: Type) | exp…</span></li><li><span class="mem-tag mem-semantic">semantic</span> <span>lib/plugin/visitors/model-class.visitor.ts (17-&gt;0 errors): export class ModelClassVisitor extends AbstractFileVisitor</span></li><li><span class="mem-tag mem-semantic">semantic</span> <span>lib/plugin/visitors/controller-class.visitor.ts (2-&gt;0 errors): export class ControllerClassVisitor extends AbstractFileVisitor</span></li><li><span class="mem-tag mem-semantic">semantic</span> <span>lib/type-helpers/deep-partial-type.helper.ts (3-&gt;0 errors): export function DeepPartialType&lt;T&gt;( classRef: Type&lt;T&gt;, options: | export type DeepPartial&lt;T&gt; = T extends object ?</span></li></ul>
+    </div>
+  </section>
+  <section id="timeline" class="stack">
+    <div class="hb-card">
+    <div class="hb-head">
+      <span>Shift Continuity (63 heartbeats · 2 crash resumes · 0 uncovered gaps)</span>
+      <span class="hb-legend"><i class="dot-ok"></i>beat <i class="dot-hold"></i>resume <i class="dot-bad"></i>gap</span>
+    </div>
+    <svg class="hb-svg" viewBox="0 0 840 54" preserveAspectRatio="none">
+      <line x1="12" y1="28" x2="828" y2="28" stroke="var(--line)" stroke-width="2"/>
+      <line x1="24.2" y1="18" x2="24.2" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="33.3" y1="18" x2="33.3" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="42.4" y1="18" x2="42.4" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="51.5" y1="18" x2="51.5" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="60.6" y1="18" x2="60.6" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="60.8" y1="18" x2="60.8" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="69.7" y1="18" x2="69.7" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="78.7" y1="18" x2="78.7" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="87.8" y1="18" x2="87.8" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="96.9" y1="18" x2="96.9" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="106.0" y1="18" x2="106.0" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="115.1" y1="18" x2="115.1" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="124.2" y1="18" x2="124.2" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="133.3" y1="18" x2="133.3" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="262.7" y1="18" x2="262.7" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="263.8" y1="18" x2="263.8" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="271.8" y1="18" x2="271.8" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="280.9" y1="18" x2="280.9" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="290.0" y1="18" x2="290.0" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="293.7" y1="18" x2="293.7" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="299.1" y1="18" x2="299.1" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="308.2" y1="18" x2="308.2" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="316.1" y1="18" x2="316.1" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="317.3" y1="18" x2="317.3" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="326.3" y1="18" x2="326.3" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="335.4" y1="18" x2="335.4" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="339.7" y1="18" x2="339.7" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="344.5" y1="18" x2="344.5" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="353.6" y1="18" x2="353.6" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="362.7" y1="18" x2="362.7" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="371.8" y1="18" x2="371.8" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="380.9" y1="18" x2="380.9" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="390.0" y1="18" x2="390.0" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="399.0" y1="18" x2="399.0" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="403.1" y1="18" x2="403.1" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="405.2" y1="18" x2="405.2" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="405.7" y1="18" x2="405.7" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="405.9" y1="18" x2="405.9" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="406.1" y1="18" x2="406.1" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="406.3" y1="18" x2="406.3" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="408.1" y1="18" x2="408.1" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="417.2" y1="18" x2="417.2" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="426.3" y1="18" x2="426.3" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="428.8" y1="18" x2="428.8" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="429.0" y1="18" x2="429.0" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="435.4" y1="18" x2="435.4" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="444.5" y1="18" x2="444.5" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="453.6" y1="18" x2="453.6" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="463.1" y1="18" x2="463.1" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="471.2" y1="18" x2="471.2" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="472.1" y1="18" x2="472.1" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="488.4" y1="18" x2="488.4" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="497.5" y1="18" x2="497.5" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="507.0" y1="18" x2="507.0" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="512.8" y1="18" x2="512.8" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="650.1" y1="18" x2="650.1" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="650.1" y1="18" x2="650.1" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="790.8" y1="18" x2="790.8" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="799.9" y1="18" x2="799.9" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="809.0" y1="18" x2="809.0" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="818.1" y1="18" x2="818.1" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="826.6" y1="18" x2="826.6" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><line x1="826.6" y1="18" x2="826.6" y2="38" stroke="var(--done)" stroke-width="2" opacity="0.82"/><g><line x1="262.7" y1="6" x2="262.7" y2="48" stroke="var(--hold)" stroke-width="2.4"/><circle cx="262.7" cy="8" r="4" fill="var(--hold)"/></g><g><line x1="263.0" y1="6" x2="263.0" y2="48" stroke="var(--hold)" stroke-width="2.4"/><circle cx="263.0" cy="8" r="4" fill="var(--hold)"/></g><g><line x1="488.4" y1="6" x2="488.4" y2="48" stroke="var(--hold)" stroke-width="2.4"/><circle cx="488.4" cy="8" r="4" fill="var(--hold)"/></g><g><line x1="488.6" y1="6" x2="488.6" y2="48" stroke="var(--hold)" stroke-width="2.4"/><circle cx="488.6" cy="8" r="4" fill="var(--hold)"/></g><g><line x1="650.1" y1="6" x2="650.1" y2="48" stroke="var(--hold)" stroke-width="2.4"/><circle cx="650.1" cy="8" r="4" fill="var(--hold)"/></g><g><line x1="790.8" y1="6" x2="790.8" y2="48" stroke="var(--hold)" stroke-width="2.4"/><circle cx="790.8" cy="8" r="4" fill="var(--hold)"/></g>
+    </svg>
+    <div class="hb-times"><span>2026-12-23T14:06:56.744Z</span><span>2026-12-23T15:36:44.853Z</span></div>
+  </div>
+    <div class="bento-2">
+      <div class="panel">
+        <div class="panel-head"><h2>What Went Wrong</h2><span class="pill">4 events</span></div>
+        <ul class="inc-list"><li>2026-12-23T14:34:33.807Z: resumed lib/utils/reverse-object-keys.util.ts (attempt 1) from gate (superstep 3; kept input,analyst,typist,court)</li><li>2026-12-23T14:59:24.012Z: resumed lib/plugin/visitors/controller-class.visitor.ts (attempt 1) from typist (superstep 1; kept input,analyst)</li><li>Stop reason: max_minutes</li><li>Stop reason: max_minutes</li></ul>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>Needs You</h2><span class="pill pill-warn">9 actions</span></div>
+        <ul class="needs-list"><li><span class="mini-pill">pr</span> Review and approve (or close) the staging pull request: https://github.com/ketarora/swagger/pull/6</li><li><span class="mini-pill">needs_human</span> lib/decorators/api-property.decorator.ts needs a human: risk signal: Reflect</li><li><span class="mini-pill">needs_human</span> lib/decorators/api-response.decorator.ts needs a human: risk signal: Reflect</li><li><span class="mini-pill">needs_human</span> lib/decorators/helpers.ts needs a human: risk signal: Reflect</li><li><span class="mini-pill">flagged</span> Runtime-flagged patch for lib/document-builder.ts: runs\patches\lib-document-builder-ts-a1.patch — emitted JavaScript differs, so it was not staged.</li><li><span class="mini-pill">needs_human</span> lib/explorers/api-operation.explorer.ts needs a human: risk signal: Reflect</li><li><span class="mini-pill">needs_human</span> lib/services/model-properties-accessor.ts needs a human: risk signal: Reflect</li><li><span class="mini-pill">needs_human</span> lib/type-helpers/mapped-types.utils.ts needs a human: risk signal: Reflect, Object.defineProperty</li><li><span class="mini-pill">flagged</span> Runtime-flagged patch for lib/utils/enum.utils.ts: runs\patches\lib-utils-enum-utils-ts-a1.patch — emitted JavaScript differs, so it was not staged.</li></ul>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Accepted Proofs</h2><span class="pill pill-ok">8 verified</span></div>
+      <div class="table-wrap"><table class="ledger-tbl"><thead><tr><th>File</th><th>Errors</th><th>Emit</th><th>Receipt</th><th>Gate</th></tr></thead><tbody><tr class="row-jump" data-file="lib/extra/swagger-shim.ts">
+              <td><code>lib/extra/swagger-shim.ts</code></td>
+              <td>1 → 0</td>
+              <td><span class="pill pill-ok">identical</span></td>
+              <td><code>6dbcdfb15ac813ad</code></td>
+              <td>OK</td>
+            </tr><tr class="row-jump" data-file="lib/plugin/merge-options.ts">
+              <td><code>lib/plugin/merge-options.ts</code></td>
+              <td>1 → 0</td>
+              <td><span class="pill pill-ok">identical</span></td>
+              <td><code>9ad50958415bd6cc</code></td>
+              <td>OK</td>
+            </tr><tr class="row-jump" data-file="lib/plugin/utils/ast-utils.ts">
+              <td><code>lib/plugin/utils/ast-utils.ts</code></td>
+              <td>3 → 0</td>
+              <td><span class="pill pill-ok">identical</span></td>
+              <td><code>ee832f6d995c4bb9</code></td>
+              <td>OK</td>
+            </tr><tr class="row-jump" data-file="lib/plugin/utils/plugin-utils.ts">
+              <td><code>lib/plugin/utils/plugin-utils.ts</code></td>
+              <td>3 → 0</td>
+              <td><span class="pill pill-ok">identical</span></td>
+              <td><code>83a51260d7bd5c0c</code></td>
+              <td>OK</td>
+            </tr><tr class="row-jump" data-file="lib/plugin/visitors/controller-class.visitor.ts">
+              <td><code>lib/plugin/visitors/controller-class.visitor.ts</code></td>
+              <td>2 → 0</td>
+              <td><span class="pill pill-ok">identical</span></td>
+              <td><code>c934f7154b29fe3d</code></td>
+              <td>OK</td>
+            </tr><tr class="row-jump" data-file="lib/plugin/visitors/model-class.visitor.ts">
+              <td><code>lib/plugin/visitors/model-class.visitor.ts</code></td>
+              <td>17 → 0</td>
+              <td><span class="pill pill-ok">identical</span></td>
+              <td><code>c8efe51bb540e3ec</code></td>
+              <td>OK</td>
+            </tr><tr class="row-jump" data-file="lib/type-helpers/deep-partial-type.helper.ts">
+              <td><code>lib/type-helpers/deep-partial-type.helper.ts</code></td>
+              <td>3 → 0</td>
+              <td><span class="pill pill-ok">identical</span></td>
+              <td><code>1ded5af0851b1eb0</code></td>
+              <td>OK</td>
+            </tr><tr class="row-jump" data-file="lib/utils/reverse-object-keys.util.ts">
+              <td><code>lib/utils/reverse-object-keys.util.ts</code></td>
+              <td>1 → 0</td>
+              <td><span class="pill pill-ok">identical</span></td>
+              <td><code>7ec63853a4f15a49</code></td>
+              <td>OK</td>
+            </tr></tbody></table></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>File Board</h2><span class="pill">46 files</span></div>
+      <div class="board"><button type="button" class="chip done row-jump" data-file="lib/extra/swagger-shim.ts" title="lib/extra/swagger-shim.ts">swagger-shim.ts <b>DONE</b></button><button type="button" class="chip done row-jump" data-file="lib/utils/reverse-object-keys.util.ts" title="lib/utils/reverse-object-keys.util.ts">reverse-object-keys.util.ts <b>DONE</b></button><button type="button" class="chip done row-jump" data-file="lib/plugin/merge-options.ts" title="lib/plugin/merge-options.ts">merge-options.ts <b>DONE</b></button><button type="button" class="chip done row-jump" data-file="lib/plugin/utils/plugin-utils.ts" title="lib/plugin/utils/plugin-utils.ts">plugin-utils.ts <b>DONE</b></button><button type="button" class="chip done row-jump" data-file="lib/plugin/utils/ast-utils.ts" title="lib/plugin/utils/ast-utils.ts">ast-utils.ts <b>DONE</b></button><button type="button" class="chip flagged row-jump" data-file="lib/utils/enum.utils.ts" title="lib/utils/enum.utils.ts">enum.utils.ts <b>FLAGGED</b></button><button type="button" class="chip human row-jump" data-file="lib/decorators/helpers.ts" title="lib/decorators/helpers.ts">helpers.ts <b>NEEDS_HUMAN</b></button><button type="button" class="chip human row-jump" data-file="lib/decorators/api-response.decorator.ts" title="lib/decorators/api-response.decorator.ts">api-response.decorator.ts <b>NEEDS_HUMAN</b></button><button type="button" class="chip human row-jump" data-file="lib/decorators/api-property.decorator.ts" title="lib/decorators/api-property.decorator.ts">api-property.decorator.ts <b>NEEDS_HUMAN</b></button><button type="button" class="chip human row-jump" data-file="lib/services/model-properties-accessor.ts" title="lib/services/model-properties-accessor.ts">model-properties-accessor.ts <b>NEEDS_HUMAN</b></button><button type="button" class="chip human row-jump" data-file="lib/explorers/api-operation.explorer.ts" title="lib/explorers/api-operation.explorer.ts">api-operation.explorer.ts <b>NEEDS_HUMAN</b></button><button type="button" class="chip done row-jump" data-file="lib/plugin/visitors/model-class.visitor.ts" title="lib/plugin/visitors/model-class.visitor.ts">model-class.visitor.ts <b>DONE</b></button><button type="button" class="chip human row-jump" data-file="lib/type-helpers/mapped-types.utils.ts" title="lib/type-helpers/mapped-types.utils.ts">mapped-types.utils.ts <b>NEEDS_HUMAN</b></button><button type="button" class="chip flagged row-jump" data-file="lib/document-builder.ts" title="lib/document-builder.ts">document-builder.ts <b>FLAGGED</b></button><button type="button" class="chip done row-jump" data-file="lib/plugin/visitors/controller-class.visitor.ts" title="lib/plugin/visitors/controller-class.visitor.ts">controller-class.visitor.ts <b>DONE</b></button><button type="button" class="chip done row-jump" data-file="lib/type-helpers/deep-partial-type.helper.ts" title="lib/type-helpers/deep-partial-type.helper.ts">deep-partial-type.helper.ts <b>DONE</b></button><button type="button" class="chip pending row-jump" data-file="lib/type-helpers/omit-type.helper.ts" title="lib/type-helpers/omit-type.helper.ts">omit-type.helper.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="lib/type-helpers/partial-type.helper.ts" title="lib/type-helpers/partial-type.helper.ts">partial-type.helper.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="lib/type-helpers/pick-type.helper.ts" title="lib/type-helpers/pick-type.helper.ts">pick-type.helper.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="lib/type-helpers/intersection-type.helper.ts" title="lib/type-helpers/intersection-type.helper.ts">intersection-type.helper.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="lib/services/schema-object-factory.ts" title="lib/services/schema-object-factory.ts">schema-object-factory.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="lib/explorers/api-response.explorer.ts" title="lib/explorers/api-response.explorer.ts">api-response.explorer.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="lib/swagger-explorer.ts" title="lib/swagger-explorer.ts">swagger-explorer.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="lib/swagger-module.ts" title="lib/swagger-module.ts">swagger-module.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="test/plugin/helpers/metadata-printer.ts" title="test/plugin/helpers/metadata-printer.ts">metadata-printer.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="test/services/standard-schema-openapi.converter.spec.ts" title="test/services/standard-schema-openapi.converter.spec.ts">standard-schema-openapi.converter.spec.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="test/decorators/api-query.decorator.spec.ts" title="test/decorators/api-query.decorator.spec.ts">api-query.decorator.spec.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="test/plugin/readonly-visitor-project-refs.spec.ts" title="test/plugin/readonly-visitor-project-refs.spec.ts">readonly-visitor-project-refs.spec.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="test/plugin/controller-class-visitor.spec.ts" title="test/plugin/controller-class-visitor.spec.ts">controller-class-visitor.spec.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="test/plugin/readonly-export-list.spec.ts" title="test/plugin/readonly-export-list.spec.ts">readonly-export-list.spec.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="test/plugin/prefix-unary-literal.spec.ts" title="test/plugin/prefix-unary-literal.spec.ts">prefix-unary-literal.spec.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="test/services/schema-object-factory.spec.ts" title="test/services/schema-object-factory.spec.ts">schema-object-factory.spec.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="test/type-helpers/partial-type.helper.spec.ts" title="test/type-helpers/partial-type.helper.spec.ts">partial-type.helper.spec.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="test/explorers/api-parameters.explorer.spec.ts" title="test/explorers/api-parameters.explorer.spec.ts">api-parameters.explorer.spec.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="test/explorer/swagger-explorer.spec.ts" title="test/explorer/swagger-explorer.spec.ts">swagger-explorer.spec.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="e2e/swagger-module-duplicate-routes.e2e-spec.ts" title="e2e/swagger-module-duplicate-routes.e2e-spec.ts">swagger-module-duplicate-routes.e2e-spec.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="e2e/swagger-module-non-standard-methods.e2e-spec.ts" title="e2e/swagger-module-non-standard-methods.e2e-spec.ts">swagger-module-non-standard-methods.e2e-spec.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="e2e/swagger-module-query-method.e2e-spec.ts" title="e2e/swagger-module-query-method.e2e-spec.ts">swagger-module-query-method.e2e-spec.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="e2e/swagger-module-stock-files.e2e-spec.ts" title="e2e/swagger-module-stock-files.e2e-spec.ts">swagger-module-stock-files.e2e-spec.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="e2e/swagger-module-webhooks.e2e-spec.ts" title="e2e/swagger-module-webhooks.e2e-spec.ts">swagger-module-webhooks.e2e-spec.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="e2e/src/cats/cats.controller.ts" title="e2e/src/cats/cats.controller.ts">cats.controller.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="e2e/express.e2e-spec.ts" title="e2e/express.e2e-spec.ts">express.e2e-spec.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="e2e/validate-schema.e2e-spec.ts" title="e2e/validate-schema.e2e-spec.ts">validate-schema.e2e-spec.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="e2e/fastify.e2e-spec.ts" title="e2e/fastify.e2e-spec.ts">fastify.e2e-spec.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="e2e/manual-e2e.ts" title="e2e/manual-e2e.ts">manual-e2e.ts <b>PENDING</b></button><button type="button" class="chip pending row-jump" data-file="e2e/standard-schema.e2e-spec.ts" title="e2e/standard-schema.e2e-spec.ts">standard-schema.e2e-spec.ts <b>PENDING</b></button></div>
+    </div>
+  </section>
+
+  <footer class="foot">Generated deterministically by Ratchet from <code>runs/ledger.jsonl</code>, <code>runs/receipts/</code>, <code>omega-memory.json</code>, and <code>omega-traces.jsonl</code>. No numbers were model-generated.</footer>
+</main>
+<script id="ratchet-dossier-data" type="application/json">[{"file":"lib/extra/swagger-shim.ts","shortName":"swagger-shim.ts","depth":0,"isTestFile":false,"status":"DONE","errorsBefore":1,"errorsAfter":0,"imports":[],"receiptId":"6dbcdfb15ac813ad","emitIdentical":true,"emitBefore":"6f4af0538e1a","emitAfter":"6f4af0538e1a","sonarGate":"OK","analysisKey":"0c7a53f0-d195-4054-8550-87d5ae4f5b5b","complexity":"0 -> 0","anyCount":"0 -> 0","reasons":[],"patch":null},{"file":"lib/utils/reverse-object-keys.util.ts","shortName":"reverse-object-keys.util.ts","depth":0,"isTestFile":false,"status":"DONE","errorsBefore":1,"errorsAfter":0,"imports":[],"receiptId":"7ec63853a4f15a49","emitIdentical":true,"emitBefore":"60a987066816","emitAfter":"60a987066816","sonarGate":"OK","analysisKey":"2026-12-23T15:27:23+0000|140d0b5883bad5e0f90840fe05ca82a5216fcd37","complexity":"1 -> 1","anyCount":"2 -> 0","reasons":[],"patch":null},{"file":"lib/plugin/merge-options.ts","shortName":"merge-options.ts","depth":1,"isTestFile":false,"status":"DONE","errorsBefore":1,"errorsAfter":0,"imports":["lib/plugin/plugin-debug-logger.ts"],"receiptId":"9ad50958415bd6cc","emitIdentical":true,"emitBefore":"89820e455b44","emitAfter":"89820e455b44","sonarGate":"OK","analysisKey":"2026-12-23T15:50:12+0000|df68097917f0d78f39ed2745037932b9624aab81","complexity":"6 -> 6","anyCount":"1 -> 1","reasons":[],"patch":null},{"file":"lib/plugin/utils/plugin-utils.ts","shortName":"plugin-utils.ts","depth":2,"isTestFile":false,"status":"DONE","errorsBefore":3,"errorsAfter":0,"imports":["lib/plugin/merge-options.ts","lib/plugin/utils/ast-utils.ts"],"receiptId":"83a51260d7bd5c0c","emitIdentical":true,"emitBefore":"94d288cb243c","emitAfter":"94d288cb243c","sonarGate":"OK","analysisKey":"2026-12-23T15:52:43+0000|d6f14fa112e90c7f9418c5c2a1c481467eac9a06","complexity":"153 -> 153","anyCount":"8 -> 8","reasons":[],"patch":null},{"file":"lib/plugin/utils/ast-utils.ts","shortName":"ast-utils.ts","depth":3,"isTestFile":false,"status":"DONE","errorsBefore":3,"errorsAfter":0,"imports":["lib/plugin/utils/plugin-utils.ts"],"receiptId":"ee832f6d995c4bb9","emitIdentical":true,"emitBefore":"6caa389d7349","emitAfter":"6caa389d7349","sonarGate":"OK","analysisKey":"2026-12-23T15:55:17+0000|0a1c7f6aeb972c71c596b129cd1871846658fda0","complexity":"87 -> 87","anyCount":"3 -> 3","reasons":[],"patch":null},{"file":"lib/utils/enum.utils.ts","shortName":"enum.utils.ts","depth":3,"isTestFile":false,"status":"FLAGGED","errorsBefore":2,"errorsAfter":0,"imports":["lib/interfaces/open-api-spec.interface.ts","lib/interfaces/schema-object-metadata.interface.ts","lib/types/swagger-enum.type.ts"],"receiptId":"77c5baf37a89cb83","emitIdentical":false,"emitBefore":"796758f0313c","emitAfter":"9e8d97a0b263","sonarGate":"NONE","analysisKey":null,"complexity":"17 -> 17","anyCount":"13 -> 12","reasons":["runtime-affecting: emitted JavaScript differs from the original"],"patch":"runs\\patches\\lib-utils-enum-utils-ts-a1.patch"},{"file":"lib/decorators/helpers.ts","shortName":"helpers.ts","depth":4,"isTestFile":false,"status":"NEEDS_HUMAN","errorsBefore":2,"errorsAfter":2,"imports":["lib/constants.ts","lib/plugin/plugin-constants.ts","lib/utils/enum.utils.ts","lib/utils/is-built-in-type.util.ts"],"receiptId":"f1c916ca5de77bd4","emitIdentical":true,"emitBefore":"930096ddcfc2","emitAfter":"930096ddcfc2","sonarGate":"NONE","analysisKey":null,"complexity":"44 -> 44","anyCount":"19 -> 19","reasons":["risk signal: Reflect"],"patch":null},{"file":"lib/decorators/api-response.decorator.ts","shortName":"api-response.decorator.ts","depth":5,"isTestFile":false,"status":"NEEDS_HUMAN","errorsBefore":2,"errorsAfter":2,"imports":["lib/constants.ts","lib/decorators/helpers.ts","lib/interfaces/open-api-spec.interface.ts","lib/interfaces/swagger-document-options.interface.ts"],"receiptId":"181d3910d69aaae1","emitIdentical":true,"emitBefore":"78039d3b15fc","emitAfter":"78039d3b15fc","sonarGate":"NONE","analysisKey":null,"complexity":"18 -> 18","anyCount":"6 -> 6","reasons":["risk signal: Reflect"],"patch":null},{"file":"lib/decorators/api-property.decorator.ts","shortName":"api-property.decorator.ts","depth":5,"isTestFile":false,"status":"NEEDS_HUMAN","errorsBefore":1,"errorsAfter":1,"imports":["lib/constants.ts","lib/decorators/helpers.ts","lib/interfaces/enum-schema-attributes.interface.ts","lib/interfaces/schema-object-metadata.interface.ts","lib/utils/enum.utils.ts"],"receiptId":"4123d89a4a8e8892","emitIdentical":true,"emitBefore":"22013cbc5586","emitAfter":"22013cbc5586","sonarGate":"NONE","analysisKey":null,"complexity":"19 -> 19","anyCount":"4 -> 4","reasons":["risk signal: Reflect"],"patch":null},{"file":"lib/services/model-properties-accessor.ts","shortName":"model-properties-accessor.ts","depth":6,"isTestFile":false,"status":"NEEDS_HUMAN","errorsBefore":3,"errorsAfter":3,"imports":["lib/constants.ts","lib/decorators/api-property.decorator.ts","lib/plugin/plugin-constants.ts"],"receiptId":"931007a3d46354ed","emitIdentical":true,"emitBefore":"2a031046a242","emitAfter":"2a031046a242","sonarGate":"NONE","analysisKey":null,"complexity":"33 -> 33","anyCount":"5 -> 5","reasons":["risk signal: Reflect"],"patch":null},{"file":"lib/explorers/api-operation.explorer.ts","shortName":"api-operation.explorer.ts","depth":6,"isTestFile":false,"status":"NEEDS_HUMAN","errorsBefore":2,"errorsAfter":2,"imports":["lib/constants.ts","lib/decorators/api-operation.decorator.ts","lib/plugin/plugin-constants.ts"],"receiptId":"5b33914024ff154d","emitIdentical":true,"emitBefore":"a3d6a9c122a6","emitAfter":"a3d6a9c122a6","sonarGate":"NONE","analysisKey":null,"complexity":"10 -> 10","anyCount":"3 -> 3","reasons":["risk signal: Reflect"],"patch":null},{"file":"lib/plugin/visitors/model-class.visitor.ts","shortName":"model-class.visitor.ts","depth":7,"isTestFile":false,"status":"DONE","errorsBefore":17,"errorsAfter":0,"imports":["lib/decorators/index.ts","lib/plugin/merge-options.ts","lib/plugin/plugin-constants.ts","lib/plugin/plugin-debug-logger.ts","lib/plugin/utils/ast-utils.ts","lib/plugin/utils/module-format.util.ts","lib/plugin/utils/plugin-utils.ts","lib/plugin/utils/type-reference-to-identifier.util.ts","lib/plugin/visitors/abstract.visitor.ts","lib/services/decorators-properties.ts"],"receiptId":"c8efe51bb540e3ec","emitIdentical":true,"emitBefore":"9264d6be12ae","emitAfter":"9264d6be12ae","sonarGate":"OK","analysisKey":"2026-12-23T16:05:04+0000|9167b3aa7f0420daa2d84e0480ff19440d8d8d83","complexity":"184 -> 184","anyCount":"9 -> 9","reasons":[],"patch":null},{"file":"lib/type-helpers/mapped-types.utils.ts","shortName":"mapped-types.utils.ts","depth":7,"isTestFile":false,"status":"NEEDS_HUMAN","errorsBefore":5,"errorsAfter":5,"imports":["lib/constants.ts","lib/plugin/plugin-constants.ts","lib/services/model-properties-accessor.ts"],"receiptId":"8ca6276c75c3dfed","emitIdentical":true,"emitBefore":"c4498cef4bbd","emitAfter":"c4498cef4bbd","sonarGate":"NONE","analysisKey":null,"complexity":"10 -> 10","anyCount":"3 -> 3","reasons":["risk signal: Reflect, Object.defineProperty"],"patch":null},{"file":"lib/document-builder.ts","shortName":"document-builder.ts","depth":7,"isTestFile":false,"status":"FLAGGED","errorsBefore":3,"errorsAfter":0,"imports":["lib/decorators/api-response.decorator.ts","lib/decorators/helpers.ts","lib/fixtures/document.base.ts","lib/interfaces/global-metadata.interface.ts","lib/interfaces/index.ts","lib/interfaces/open-api-spec.interface.ts"],"receiptId":"9fadb561aaafaea2","emitIdentical":false,"emitBefore":"58ccaa8dfc18","emitAfter":"75fa72fb44e7","sonarGate":"NONE","analysisKey":null,"complexity":"14 -> 14","anyCount":"4 -> 2","reasons":["runtime-affecting: emitted JavaScript differs from the original"],"patch":"runs\\patches\\lib-document-builder-ts-a1.patch"},{"file":"lib/plugin/visitors/controller-class.visitor.ts","shortName":"controller-class.visitor.ts","depth":7,"isTestFile":false,"status":"DONE","errorsBefore":2,"errorsAfter":0,"imports":["lib/decorators/index.ts","lib/plugin/merge-options.ts","lib/plugin/plugin-constants.ts","lib/plugin/utils/ast-utils.ts","lib/plugin/utils/module-format.util.ts","lib/plugin/utils/plugin-utils.ts","lib/plugin/utils/type-reference-to-identifier.util.ts","lib/plugin/visitors/abstract.visitor.ts"],"receiptId":"c934f7154b29fe3d","emitIdentical":true,"emitBefore":"0a1cdce161f1","emitAfter":"0a1cdce161f1","sonarGate":"OK","analysisKey":"2026-12-23T16:14:17+0000|092451a5e4f56d17403d2215ad8698aad61fae81","complexity":"110 -> 110","anyCount":"2 -> 2","reasons":[],"patch":null},{"file":"lib/type-helpers/deep-partial-type.helper.ts","shortName":"deep-partial-type.helper.ts","depth":8,"isTestFile":false,"status":"DONE","errorsBefore":3,"errorsAfter":0,"imports":["lib/decorators/index.ts","lib/plugin/metadata-loader.ts","lib/plugin/plugin-constants.ts","lib/services/model-properties-accessor.ts","lib/type-helpers/mapped-types.utils.ts"],"receiptId":"1ded5af0851b1eb0","emitIdentical":true,"emitBefore":"73f70546d463","emitAfter":"73f70546d463","sonarGate":"OK","analysisKey":"2026-12-23T16:48:51+0000|bd363ca6a28b82304128f05b591af6ca9a952cea","complexity":"24 -> 24","anyCount":"3 -> 2","reasons":[],"patch":null},{"file":"lib/type-helpers/omit-type.helper.ts","shortName":"omit-type.helper.ts","depth":8,"isTestFile":false,"status":"PENDING","errorsBefore":2,"errorsAfter":null,"imports":["lib/decorators/index.ts","lib/plugin/metadata-loader.ts","lib/plugin/plugin-constants.ts","lib/services/model-properties-accessor.ts","lib/type-helpers/mapped-types.utils.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"lib/type-helpers/partial-type.helper.ts","shortName":"partial-type.helper.ts","depth":8,"isTestFile":false,"status":"PENDING","errorsBefore":2,"errorsAfter":null,"imports":["lib/decorators/index.ts","lib/plugin/metadata-loader.ts","lib/plugin/plugin-constants.ts","lib/services/model-properties-accessor.ts","lib/type-helpers/mapped-types.utils.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"lib/type-helpers/pick-type.helper.ts","shortName":"pick-type.helper.ts","depth":8,"isTestFile":false,"status":"PENDING","errorsBefore":2,"errorsAfter":null,"imports":["lib/decorators/index.ts","lib/plugin/metadata-loader.ts","lib/plugin/plugin-constants.ts","lib/services/model-properties-accessor.ts","lib/type-helpers/mapped-types.utils.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"lib/type-helpers/intersection-type.helper.ts","shortName":"intersection-type.helper.ts","depth":8,"isTestFile":false,"status":"PENDING","errorsBefore":1,"errorsAfter":null,"imports":["lib/constants.ts","lib/decorators/api-property.decorator.ts","lib/decorators/index.ts","lib/plugin/metadata-loader.ts","lib/plugin/plugin-constants.ts","lib/services/model-properties-accessor.ts","lib/type-helpers/mapped-types.utils.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"lib/services/schema-object-factory.ts","shortName":"schema-object-factory.ts","depth":10,"isTestFile":false,"status":"PENDING","errorsBefore":22,"errorsAfter":null,"imports":["lib/constants.ts","lib/decorators/helpers.ts","lib/decorators/index.ts","lib/explorers/api-extra-models.explorer.ts","lib/interfaces/open-api-spec.interface.ts","lib/interfaces/schema-object-metadata.interface.ts","lib/interfaces/swagger-document-options.interface.ts","lib/services/model-properties-accessor.ts","lib/services/parameter-metadata-accessor.ts","lib/services/standard-schema-openapi.converter.ts","lib/services/swagger-types-mapper.ts","lib/types/swagger-enum.type.ts","lib/utils/enum.utils.ts","lib/utils/get-class-extensions.util.ts","lib/utils/index.ts","lib/utils/is-body-parameter.util.ts","lib/utils/is-built-in-type.util.ts","lib/utils/is-date-ctor.util.ts","lib/utils/wrap-ref-in-all-of.util.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"lib/explorers/api-response.explorer.ts","shortName":"api-response.explorer.ts","depth":12,"isTestFile":false,"status":"PENDING","errorsBefore":3,"errorsAfter":null,"imports":["lib/constants.ts","lib/decorators/index.ts","lib/interfaces/global-metadata.interface.ts","lib/interfaces/open-api-spec.interface.ts","lib/plugin/plugin-constants.ts","lib/services/response-object-factory.ts","lib/utils/merge-and-uniq.util.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"lib/swagger-explorer.ts","shortName":"swagger-explorer.ts","depth":13,"isTestFile":false,"status":"PENDING","errorsBefore":4,"errorsAfter":null,"imports":["lib/constants.ts","lib/explorers/api-callbacks.explorer.ts","lib/explorers/api-exclude-controller.explorer.ts","lib/explorers/api-exclude-endpoint.explorer.ts","lib/explorers/api-extra-models.explorer.ts","lib/explorers/api-headers.explorer.ts","lib/explorers/api-include-endpoint.explorer.ts","lib/explorers/api-operation.explorer.ts","lib/explorers/api-parameters.explorer.ts","lib/explorers/api-response.explorer.ts","lib/explorers/api-security.explorer.ts","lib/explorers/api-use-tags.explorer.ts","lib/interfaces/denormalized-doc-resolvers.interface.ts","lib/interfaces/denormalized-doc.interface.ts","lib/interfaces/global-metadata.interface.ts","lib/interfaces/index.ts","lib/interfaces/open-api-spec.interface.ts","lib/interfaces/swagger-document-options.interface.ts","lib/services/mimetype-content-wrapper.ts","lib/services/response-object-factory.ts","lib/services/schema-object-factory.ts","lib/utils/get-class-extensions.util.ts","lib/utils/is-body-parameter.util.ts","lib/utils/is-same-parameter.util.ts","lib/utils/merge-and-uniq.util.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"lib/swagger-module.ts","shortName":"swagger-module.ts","depth":15,"isTestFile":false,"status":"PENDING","errorsBefore":2,"errorsAfter":null,"imports":["lib/interfaces/global-metadata.interface.ts","lib/interfaces/index.ts","lib/plugin/metadata-loader.ts","lib/swagger-scanner.ts","lib/swagger-ui/index.ts","lib/utils/assign-two-levels-deep.ts","lib/utils/get-global-prefix.ts","lib/utils/is-oas31-or-later.util.ts","lib/utils/is-oas32-or-later.util.ts","lib/utils/normalize-rel-path.ts","lib/utils/nullable-to-oas31.util.ts","lib/utils/remove-dangling-links.util.ts","lib/utils/resolve-path.util.ts","lib/utils/strip-last-slash.util.ts","lib/utils/validate-global-prefix.util.ts","lib/utils/validate-path.util.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"test/plugin/helpers/metadata-printer.ts","shortName":"metadata-printer.ts","depth":0,"isTestFile":true,"status":"PENDING","errorsBefore":1,"errorsAfter":null,"imports":[],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"test/services/standard-schema-openapi.converter.spec.ts","shortName":"standard-schema-openapi.converter.spec.ts","depth":4,"isTestFile":true,"status":"PENDING","errorsBefore":2,"errorsAfter":null,"imports":["lib/interfaces/index.ts","lib/interfaces/open-api-spec.interface.ts","lib/services/standard-schema-openapi.converter.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"test/decorators/api-query.decorator.spec.ts","shortName":"api-query.decorator.spec.ts","depth":7,"isTestFile":true,"status":"PENDING","errorsBefore":1,"errorsAfter":null,"imports":["lib/constants.ts","lib/decorators/index.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"test/plugin/readonly-visitor-project-refs.spec.ts","shortName":"readonly-visitor-project-refs.spec.ts","depth":9,"isTestFile":true,"status":"PENDING","errorsBefore":6,"errorsAfter":null,"imports":["lib/plugin/visitors/readonly.visitor.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"test/plugin/controller-class-visitor.spec.ts","shortName":"controller-class-visitor.spec.ts","depth":9,"isTestFile":true,"status":"PENDING","errorsBefore":3,"errorsAfter":null,"imports":["lib/plugin/compiler-plugin.ts","test/plugin/fixtures/app.controller-api-operation-args.ts","test/plugin/fixtures/app.controller-api-operation-dedupe.ts","test/plugin/fixtures/app.controller-api-operation-tags.ts","test/plugin/fixtures/app.controller-api-response-error.ts","test/plugin/fixtures/app.controller-api-response.ts","test/plugin/fixtures/app.controller-optional-query.ts","test/plugin/fixtures/app.controller-param-description.ts","test/plugin/fixtures/app.controller-param-enum.ts","test/plugin/fixtures/app.controller-promise-prefix.ts","test/plugin/fixtures/app.controller-redirect.ts","test/plugin/fixtures/app.controller-tabs.ts","test/plugin/fixtures/app.controller-temporal.ts","test/plugin/fixtures/app.controller-throws-multiline.ts","test/plugin/fixtures/app.controller-throws-quotes.ts","test/plugin/fixtures/app.controller-without-modifiers.ts","test/plugin/fixtures/app.controller.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"test/plugin/readonly-export-list.spec.ts","shortName":"readonly-export-list.spec.ts","depth":9,"isTestFile":true,"status":"PENDING","errorsBefore":3,"errorsAfter":null,"imports":["lib/plugin/metadata-loader.ts","lib/plugin/plugin-constants.ts","lib/plugin/visitors/readonly.visitor.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"test/plugin/prefix-unary-literal.spec.ts","shortName":"prefix-unary-literal.spec.ts","depth":9,"isTestFile":true,"status":"PENDING","errorsBefore":2,"errorsAfter":null,"imports":["lib/plugin/compiler-plugin.ts","lib/plugin/visitors/model-class.visitor.ts","lib/plugin/visitors/readonly.visitor.ts","test/plugin/helpers/metadata-printer.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"test/services/schema-object-factory.spec.ts","shortName":"schema-object-factory.spec.ts","depth":11,"isTestFile":true,"status":"PENDING","errorsBefore":16,"errorsAfter":null,"imports":["lib/constants.ts","lib/decorators/index.ts","lib/interfaces/index.ts","lib/interfaces/open-api-spec.interface.ts","lib/services/model-properties-accessor.ts","lib/services/parameter-metadata-accessor.ts","lib/services/parameters-metadata-mapper.ts","lib/services/schema-object-factory.ts","lib/services/swagger-types-mapper.ts","lib/type-helpers/index.ts","test/services/fixtures/create-user.dto.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"test/type-helpers/partial-type.helper.spec.ts","shortName":"partial-type.helper.spec.ts","depth":11,"isTestFile":true,"status":"PENDING","errorsBefore":1,"errorsAfter":null,"imports":["lib/constants.ts","lib/decorators/index.ts","lib/plugin/metadata-loader.ts","lib/services/model-properties-accessor.ts","lib/services/schema-object-factory.ts","lib/services/swagger-types-mapper.ts","lib/type-helpers/index.ts","test/type-helpers/fixtures/create-user-dto.fixture.ts","test/type-helpers/fixtures/serialized-metadata.fixture.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"test/explorers/api-parameters.explorer.spec.ts","shortName":"api-parameters.explorer.spec.ts","depth":12,"isTestFile":true,"status":"PENDING","errorsBefore":7,"errorsAfter":null,"imports":["lib/decorators/api-hide-property.decorator.ts","lib/decorators/api-param.decorator.ts","lib/decorators/api-property.decorator.ts","lib/decorators/api-query.decorator.ts","lib/explorers/api-parameters.explorer.ts","lib/interfaces/index.ts","lib/services/model-properties-accessor.ts","lib/services/schema-object-factory.ts","lib/services/swagger-types-mapper.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"test/explorer/swagger-explorer.spec.ts","shortName":"swagger-explorer.spec.ts","depth":14,"isTestFile":true,"status":"PENDING","errorsBefore":46,"errorsAfter":null,"imports":["lib/decorators/index.ts","lib/interfaces/denormalized-doc.interface.ts","lib/interfaces/open-api-spec.interface.ts","lib/plugin/plugin-constants.ts","lib/services/model-properties-accessor.ts","lib/services/schema-object-factory.ts","lib/services/swagger-types-mapper.ts","lib/swagger-explorer.ts","lib/type-helpers/index.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"e2e/swagger-module-duplicate-routes.e2e-spec.ts","shortName":"swagger-module-duplicate-routes.e2e-spec.ts","depth":17,"isTestFile":true,"status":"PENDING","errorsBefore":2,"errorsAfter":null,"imports":["lib/index.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"e2e/swagger-module-non-standard-methods.e2e-spec.ts","shortName":"swagger-module-non-standard-methods.e2e-spec.ts","depth":17,"isTestFile":true,"status":"PENDING","errorsBefore":2,"errorsAfter":null,"imports":["lib/index.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"e2e/swagger-module-query-method.e2e-spec.ts","shortName":"swagger-module-query-method.e2e-spec.ts","depth":17,"isTestFile":true,"status":"PENDING","errorsBefore":2,"errorsAfter":null,"imports":["lib/index.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"e2e/swagger-module-stock-files.e2e-spec.ts","shortName":"swagger-module-stock-files.e2e-spec.ts","depth":17,"isTestFile":true,"status":"PENDING","errorsBefore":1,"errorsAfter":null,"imports":["lib/index.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"e2e/swagger-module-webhooks.e2e-spec.ts","shortName":"swagger-module-webhooks.e2e-spec.ts","depth":17,"isTestFile":true,"status":"PENDING","errorsBefore":1,"errorsAfter":null,"imports":["lib/index.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"e2e/src/cats/cats.controller.ts","shortName":"cats.controller.ts","depth":20,"isTestFile":true,"status":"PENDING","errorsBefore":1,"errorsAfter":null,"imports":["e2e/src/cats/cats.service.ts","e2e/src/cats/classes/cat-created-event.class.ts","e2e/src/cats/classes/cat.class.ts","e2e/src/cats/dto/create-cat.dto.ts","e2e/src/cats/dto/pagination-query.dto.ts","e2e/src/cats/dto/tag.dto.ts","e2e/src/cats/enums/cat-breed.enum.ts","lib/index.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"e2e/express.e2e-spec.ts","shortName":"express.e2e-spec.ts","depth":23,"isTestFile":true,"status":"PENDING","errorsBefore":10,"errorsAfter":null,"imports":["e2e/src/app.module.ts","e2e/src/express.controller.ts","lib/index.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"e2e/validate-schema.e2e-spec.ts","shortName":"validate-schema.e2e-spec.ts","depth":23,"isTestFile":true,"status":"PENDING","errorsBefore":9,"errorsAfter":null,"imports":["e2e/src/app.module.ts","e2e/src/cats/cats.controller.ts","e2e/src/cats/classes/cat.class.ts","e2e/src/cats/dto/create-cat.dto.ts","e2e/src/cats/dto/pagination-query.dto.ts","e2e/src/cats/dto/tag.dto.ts","e2e/src/common/dto/validation-error.dto.ts","e2e/src/express.controller.ts","lib/index.ts","lib/interfaces/open-api-spec.interface.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"e2e/fastify.e2e-spec.ts","shortName":"fastify.e2e-spec.ts","depth":23,"isTestFile":true,"status":"PENDING","errorsBefore":7,"errorsAfter":null,"imports":["e2e/src/app.module.ts","e2e/src/fastify.controller.ts","lib/index.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"e2e/manual-e2e.ts","shortName":"manual-e2e.ts","depth":23,"isTestFile":true,"status":"PENDING","errorsBefore":7,"errorsAfter":null,"imports":["e2e/src/app.module.ts","lib/index.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null},{"file":"e2e/standard-schema.e2e-spec.ts","shortName":"standard-schema.e2e-spec.ts","depth":23,"isTestFile":true,"status":"PENDING","errorsBefore":6,"errorsAfter":null,"imports":["e2e/src/app.module.ts","e2e/src/express.controller.ts","e2e/src/fastify.controller.ts","lib/index.ts","lib/interfaces/open-api-spec.interface.ts"],"receiptId":null,"emitIdentical":null,"emitBefore":null,"emitAfter":null,"sonarGate":null,"analysisKey":null,"complexity":null,"anyCount":null,"reasons":[],"patch":null}]</script>
+<script>
+(function(){
+  var themeBtn=document.getElementById("theme-toggle");
+  if(themeBtn){
+    themeBtn.onclick=function(){
+      var root=document.documentElement;
+      var next=root.getAttribute("data-theme")==="dawn"?"nocturne":"dawn";
+      if(next==="dawn"){root.setAttribute("data-theme","dawn");themeBtn.textContent="Nocturne Theme";}
+      else{root.removeAttribute("data-theme");themeBtn.textContent="Dawn Theme";}
+    };
+  }
+  var playBtn=document.getElementById("play-briefing"),stopBtn=document.getElementById("stop-briefing"),copyBtn=document.getElementById("copy-briefing"),statusEl=document.getElementById("voice-status"),scriptEl=document.getElementById("voice-script"),eqEl=document.getElementById("voice-eq");
+  if(playBtn&&stopBtn&&scriptEl){
+    playBtn.onclick=function(){
+      if(!("speechSynthesis" in window)){statusEl.textContent="SpeechSynthesis unavailable; read script below.";return;}
+      window.speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(scriptEl.textContent||"");
+      u.rate=1.03;
+      u.onstart=function(){statusEl.textContent="Speaking morning handover...";if(eqEl)eqEl.classList.add("speaking");};
+      u.onend=function(){statusEl.textContent="Briefing complete.";if(eqEl)eqEl.classList.remove("speaking");};
+      window.speechSynthesis.speak(u);
+    };
+    stopBtn.onclick=function(){
+      if("speechSynthesis" in window){window.speechSynthesis.cancel();statusEl.textContent="Stopped.";}
+      if(eqEl)eqEl.classList.remove("speaking");
+    };
+  }
+  if(copyBtn&&scriptEl&&navigator.clipboard){
+    copyBtn.onclick=function(){
+      navigator.clipboard.writeText(scriptEl.textContent||"").then(function(){if(statusEl)statusEl.textContent="Copied summary to clipboard.";});
+    };
+  }
+  var raw=document.getElementById("ratchet-dossier-data"),insp=document.getElementById("receipt-inspector"),stage=document.getElementById("dag-stage"),svg=document.getElementById("dag-svg"),searchIn=document.getElementById("dag-search");
+  if(!raw||!insp)return;
+  var nodes=JSON.parse(raw.textContent||"[]"),byFile={},btnByFile={},activeFilter="ALL",activeQuery="";
+  nodes.forEach(function(n){byFile[n.file]=n;});
+  document.querySelectorAll(".dag-node").forEach(function(b){btnByFile[b.getAttribute("data-file")]=b;});
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function applyFilters(){
+    nodes.forEach(function(n){
+      var b=btnByFile[n.file];
+      if(!b)return;
+      var okStatus=activeFilter==="ALL"||n.status===activeFilter;
+      var okQuery=activeQuery===""||n.file.toLowerCase().indexOf(activeQuery)>=0;
+      if(okStatus&&okQuery)b.classList.remove("dim");else b.classList.add("dim");
+    });
+  }
+  function drawEdges(activeFile){
+    if(!stage||!svg)return;
+    var sr=stage.getBoundingClientRect();
+    svg.setAttribute("width",String(stage.scrollWidth));
+    svg.setAttribute("height",String(stage.scrollHeight));
+    var out="";
+    nodes.forEach(function(n){
+      var fromBtn=btnByFile[n.file];
+      if(!fromBtn||!n.imports)return;
+      var fr=fromBtn.getBoundingClientRect();
+      n.imports.forEach(function(dep){
+        var toBtn=btnByFile[dep];
+        if(!toBtn)return;
+        var tr=toBtn.getBoundingClientRect();
+        var x1=tr.right-sr.left+stage.scrollLeft,y1=tr.top-sr.top+tr.height/2;
+        var x2=fr.left-sr.left+stage.scrollLeft,y2=fr.top-sr.top+fr.height/2;
+        var mx=(x1+x2)/2,hi=(activeFile===n.file||activeFile===dep);
+        out+='<path d="M'+x1+' '+y1+' C'+mx+' '+y1+' '+mx+' '+y2+' '+x2+' '+y2+'" fill="none" stroke="'+(hi?'var(--accent)':'var(--muted)')+'" stroke-width="'+(hi?'2.4':'1.1')+'" opacity="'+(hi?'0.95':'0.28')+'"/>';
+      });
+    });
+    svg.innerHTML=out;
+  }
+  function selectFile(file){
+    var n=byFile[file];
+    if(!n)return;
+    document.querySelectorAll(".dag-node").forEach(function(b){b.classList.remove("selected");});
+    if(btnByFile[file])btnByFile[file].classList.add("selected");
+    drawEdges(file);
+    var emitOk=n.emitIdentical===true;
+    var html='<div class="insp-head"><div><b>'+esc(n.file)+'</b><br><span class="muted">'+(n.isTestFile?"Test file":"Production source")+' · Depth '+n.depth+'</span></div><span class="pill '+(n.status==="DONE"?"pill-ok":n.status==="FLAGGED"?"pill-warn":"pill-bad")+'">'+esc(n.status)+'</span></div>';
+    html+='<div class="insp-grid"><div class="insp-box"><small>Stage Errors</small><b>'+n.errorsBefore+(n.errorsAfter!==null?" → "+n.errorsAfter:"")+'</b></div>';
+    html+='<div class="insp-box"><small>Sonar Gate</small><b>'+esc(n.sonarGate||"—")+'</b></div>';
+    html+='<div class="insp-box"><small>Complexity</small><code>'+esc(n.complexity||"—")+'</code></div>';
+    html+='<div class="insp-box"><small>Explicit any</small><code>'+esc(n.anyCount||"—")+'</code></div></div>';
+    if(n.receiptId){
+      html+='<div class="insp-box" style="margin-bottom:.5rem"><small>Cryptographic Proof Receipt · <code>'+esc(n.receiptId)+'</code></small><b>'+(emitOk?"BYTE-IDENTICAL JS EMIT":"EMIT DIFFERS (QUARANTINED)")+'</b><br><code>'+esc(n.emitBefore)+'</code> vs <code>'+esc(n.emitAfter)+'</code>'+(n.analysisKey?'<br><small>Sonar Analysis: <code>'+esc(n.analysisKey)+'</code></small>':'')+'</div>';
+    }
+    if(n.imports&&n.imports.length){
+      html+='<div style="margin-bottom:.45rem"><small class="muted">Imports in scope:</small><br>'+n.imports.map(function(i){return '<button type="button" class="dep-chip" data-jump="'+esc(i)+'">'+esc(i)+'</button>';}).join("")+'</div>';
+    }
+    if(n.patch){html+='<div style="margin-bottom:.45rem"><small class="muted">Quarantined patch:</small> <code>'+esc(n.patch)+'</code></div>';}
+    if(n.reasons&&n.reasons.length){html+='<div><small class="muted">Court / Sonar reasons:</small><ul>'+n.reasons.map(function(r){return '<li>'+esc(r)+'</li>';}).join("")+'</ul></div>';}
+    insp.innerHTML=html;
+    insp.querySelectorAll("[data-jump]").forEach(function(j){
+      j.onclick=function(){selectFile(j.getAttribute("data-jump"));};
+    });
+  }
+  document.querySelectorAll("#dag-filters .fbtn").forEach(function(fb){
+    fb.onclick=function(){
+      document.querySelectorAll("#dag-filters .fbtn").forEach(function(x){x.classList.remove("active");});
+      fb.classList.add("active");
+      activeFilter=fb.getAttribute("data-filter")||"ALL";
+      applyFilters();
+    };
+  });
+  if(searchIn){
+    searchIn.oninput=function(){activeQuery=(searchIn.value||"").trim().toLowerCase();applyFilters();};
+  }
+  document.querySelectorAll(".dag-node").forEach(function(btn){
+    btn.onclick=function(){selectFile(btn.getAttribute("data-file"));};
+  });
+  document.querySelectorAll(".row-jump").forEach(function(el){
+    el.onclick=function(){
+      var f=el.getAttribute("data-file");
+      if(f){selectFile(f);var dag=document.getElementById("dag");if(dag)dag.scrollIntoView({behavior:"smooth"});}
+    };
+  });
+  drawEdges(null);
+  var first=nodes.find(function(n){return n.status==="DONE";})||nodes[0];
+  if(first)selectFile(first.file);
+  window.addEventListener("resize",function(){var s=document.querySelector(".dag-node.selected");drawEdges(s?s.getAttribute("data-file"):null);});
+})();
+</script>
+</body>
+</html>

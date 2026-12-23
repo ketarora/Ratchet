@@ -1,24 +1,22 @@
 {
-  "receiptId": "084830ce169b5003",
-  "ts": "2026-12-23T12:04:41.027Z",
-  "runId": "noImplicitAny-20261223115854",
+  "receiptId": "c8efe51bb540e3ec",
+  "ts": "2026-12-23T14:52:04.650Z",
+  "runId": "noImplicitAny-20261223140656",
   "itemId": "lib/plugin/visitors/model-class.visitor.ts",
   "file": "lib/plugin/visitors/model-class.visitor.ts",
   "attempt": 1,
-  "verdict": "REJECT",
-  "reasons": [
-    "ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17)"
-  ],
+  "verdict": "ACCEPT_TYPE_ONLY",
+  "reasons": [],
   "beforeHash": "c7bd7e3e05972cc9bc8a0086556b458905542c90a9319a0e39c98497f176b1ef",
-  "afterHash": "f31752baadc13a80e9c45094ec244cc63edafb7cbd004ca243c9d7d10654c23f",
+  "afterHash": "0cd29a7d043d25740ed87235a03ecf0816519214ebce0a3cdeb53c21c9546d56",
   "emitHashBefore": "9264d6be12ae76884de508b34513456eaf9691b323ce70bd0554a33df34af5d0",
   "emitHashAfter": "9264d6be12ae76884de508b34513456eaf9691b323ce70bd0554a33df34af5d0",
   "emitIdentical": true,
   "tsc": {
     "fileBefore": 17,
-    "fileAfter": 17,
-    "projectBefore": 225,
-    "projectAfter": 225
+    "fileAfter": 0,
+    "projectBefore": 216,
+    "projectAfter": 199
   },
   "anyCount": {
     "before": 9,
@@ -31,21 +29,23 @@
   "cheat": [],
   "tests": {
     "baselinePassed": true,
-    "ran": false,
-    "passed": false,
+    "ran": true,
+    "passed": true,
     "total": 0,
-    "durationMs": 0
+    "durationMs": 50008
   },
   "sonar": {
-    "gate": "NONE",
-    "newIssues": 0
+    "gate": "OK",
+    "newIssues": 0,
+    "pr": 6,
+    "url": "https://github.com/ketarora/swagger/pull/6",
+    "analysisKey": "2026-12-23T16:05:04+0000|9167b3aa7f0420daa2d84e0480ff19440d8d8d83"
   },
   "typist": {
     "provider": "tirion",
-    "exitCode": 1,
-    "durationMs": 2302,
-    "changed": false,
-    "note": "tirion exited 1"
+    "exitCode": 0,
+    "durationMs": 44025,
+    "changed": true
   },
   "analyst": {
     "source": "scripted",
@@ -53,5 +53,5 @@
     "risk": "MEDIUM"
   },
   "model": "scripted-analyst (rules-based)",
-  "baseSha": "03605a1b4ca621696e0705ae4096d28e243c90ac"
+  "baseSha": "0a1c7f6aeb972c71c596b129cd1871846658fda0"
 }

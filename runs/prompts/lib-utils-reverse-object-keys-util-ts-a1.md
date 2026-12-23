@@ -8,6 +8,8 @@ Do not run git commands, do not commit, do not push, do not change tsconfig, pac
 Goal: remove the TypeScript noImplicitAny errors listed below by adding explicit, correct type annotations.
 Keep runtime behaviour identical: annotations are erased when TypeScript compiles, so the emitted JavaScript must stay the same.
 Add no new branches or runtime checks. Do not add new dependencies.
+Work fast: read only the target file and at most one imported type file if you must. Do not run npm test, tsc, builds, installs, or git. Do not explore the rest of the repository. Apply one small edit and finish.
+If the errors cannot be fixed by type-only annotations, make no change and reply with the reason.
 
 Forbidden in your change (the Court rejects all of these):
 - the word `any` in any type position (`: any`, `as any`, `any[]`, `Array<any>`, `Record<..., any>`)
@@ -21,7 +23,7 @@ TypeScript errors (verbatim, most relevant first):
 - L7: TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
 
 Project context from Omega Memory (earlier accepted files and lessons):
-- [episodic] lib/extra/swagger-shim.ts [REJECT]: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)
+- [semantic] lib/extra/swagger-shim.ts (1->0 errors): export function ApiProperty() | export function ApiPropertyOptional() | export function ApiResponseProperty() | export function ApiBasicAuth() | export functi…
 
 Make the smallest edit that removes the errors. Prefer explicit interfaces, type aliases and parameter types over changes to logic.
 When done, reply with a short summary of what you changed and why.

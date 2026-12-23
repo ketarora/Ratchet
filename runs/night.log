@@ -1,91 +1,94 @@
-2026-12-23T11:58:54.875Z run_started run=noImplicitAny-20261223115854 mode=real target=swagger stage=noImplicitAny sonar_gate=true
-2026-12-23T11:58:55.144Z baseline_tsc baseline
-2026-12-23T11:59:04.608Z baseline_tsc stage
-2026-12-23T12:00:02.856Z baseline_done files=303 queued=46 stage_errors=225 baseline_errors=283 tests_passed=true
-2026-12-23T12:00:04.222Z item_start lib/extra/swagger-shim.ts attempt=1 base=03605a1b stage_errors=1 depth=0
-2026-12-23T12:00:17.369Z attempt_rejected lib/extra/swagger-shim.ts attempt=1: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)
-2026-12-23T12:00:18.844Z item_start lib/extra/swagger-shim.ts attempt=2 base=03605a1b stage_errors=1 depth=0
-2026-12-23T12:00:33.537Z attempt_rejected lib/extra/swagger-shim.ts attempt=2: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)
-2026-12-23T12:00:34.761Z item_start lib/extra/swagger-shim.ts attempt=3 base=03605a1b stage_errors=1 depth=0
-2026-12-23T12:00:52.685Z attempt_rejected lib/extra/swagger-shim.ts attempt=3: ratchet: lib/extra/swagger-shim.ts stage errors did not decrease (1 -> 1)
-2026-12-23T12:00:52.686Z item_needs_human lib/extra/swagger-shim.ts attempts=3
-2026-12-23T12:00:54.022Z item_start lib/utils/reverse-object-keys.util.ts attempt=1 base=03605a1b stage_errors=1 depth=0
-2026-12-23T12:01:13.814Z attempt_rejected lib/utils/reverse-object-keys.util.ts attempt=1: ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1)
-2026-12-23T12:01:15.083Z item_start lib/utils/reverse-object-keys.util.ts attempt=2 base=03605a1b stage_errors=1 depth=0
-2026-12-23T12:01:28.542Z attempt_rejected lib/utils/reverse-object-keys.util.ts attempt=2: ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1)
-2026-12-23T12:01:29.704Z item_start lib/utils/reverse-object-keys.util.ts attempt=3 base=03605a1b stage_errors=1 depth=0
-2026-12-23T12:01:42.710Z attempt_rejected lib/utils/reverse-object-keys.util.ts attempt=3: ratchet: lib/utils/reverse-object-keys.util.ts stage errors did not decrease (1 -> 1)
-2026-12-23T12:01:42.712Z item_needs_human lib/utils/reverse-object-keys.util.ts attempts=3
-2026-12-23T12:01:43.870Z item_start lib/plugin/merge-options.ts attempt=1 base=03605a1b stage_errors=1 depth=1
-2026-12-23T12:01:56.036Z attempt_rejected lib/plugin/merge-options.ts attempt=1: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)
-2026-12-23T12:01:56.817Z item_start lib/plugin/merge-options.ts attempt=2 base=03605a1b stage_errors=1 depth=1
-2026-12-23T12:02:08.959Z attempt_rejected lib/plugin/merge-options.ts attempt=2: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)
-2026-12-23T12:02:10.332Z item_start lib/plugin/merge-options.ts attempt=3 base=03605a1b stage_errors=1 depth=1
-2026-12-23T12:02:22.212Z attempt_rejected lib/plugin/merge-options.ts attempt=3: ratchet: lib/plugin/merge-options.ts stage errors did not decrease (1 -> 1)
-2026-12-23T12:02:22.214Z item_needs_human lib/plugin/merge-options.ts attempts=3
-2026-12-23T12:02:23.441Z item_start lib/plugin/utils/plugin-utils.ts attempt=1 base=03605a1b stage_errors=3 depth=2
-2026-12-23T12:02:37.114Z attempt_rejected lib/plugin/utils/plugin-utils.ts attempt=1: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)
-2026-12-23T12:02:38.253Z item_start lib/plugin/utils/plugin-utils.ts attempt=2 base=03605a1b stage_errors=3 depth=2
-2026-12-23T12:02:51.210Z attempt_rejected lib/plugin/utils/plugin-utils.ts attempt=2: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)
-2026-12-23T12:02:52.542Z item_start lib/plugin/utils/plugin-utils.ts attempt=3 base=03605a1b stage_errors=3 depth=2
-2026-12-23T12:03:04.592Z attempt_rejected lib/plugin/utils/plugin-utils.ts attempt=3: ratchet: lib/plugin/utils/plugin-utils.ts stage errors did not decrease (3 -> 3)
-2026-12-23T12:03:04.595Z item_needs_human lib/plugin/utils/plugin-utils.ts attempts=3
-2026-12-23T12:03:05.962Z item_start lib/plugin/utils/ast-utils.ts attempt=1 base=03605a1b stage_errors=3 depth=3
-2026-12-23T12:03:17.332Z attempt_rejected lib/plugin/utils/ast-utils.ts attempt=1: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)
-2026-12-23T12:03:18.929Z item_start lib/plugin/utils/ast-utils.ts attempt=2 base=03605a1b stage_errors=3 depth=3
-2026-12-23T12:03:30.619Z attempt_rejected lib/plugin/utils/ast-utils.ts attempt=2: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)
-2026-12-23T12:03:31.393Z item_start lib/plugin/utils/ast-utils.ts attempt=3 base=03605a1b stage_errors=3 depth=3
-2026-12-23T12:03:43.360Z attempt_rejected lib/plugin/utils/ast-utils.ts attempt=3: ratchet: lib/plugin/utils/ast-utils.ts stage errors did not decrease (3 -> 3)
-2026-12-23T12:03:43.362Z item_needs_human lib/plugin/utils/ast-utils.ts attempts=3
-2026-12-23T12:03:44.152Z item_start lib/utils/enum.utils.ts attempt=1 base=03605a1b stage_errors=2 depth=3
-2026-12-23T12:03:56.636Z attempt_rejected lib/utils/enum.utils.ts attempt=1: ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)
-2026-12-23T12:03:57.609Z item_start lib/utils/enum.utils.ts attempt=2 base=03605a1b stage_errors=2 depth=3
-2026-12-23T12:04:10.195Z attempt_rejected lib/utils/enum.utils.ts attempt=2: ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)
-2026-12-23T12:04:11.572Z item_start lib/utils/enum.utils.ts attempt=3 base=03605a1b stage_errors=2 depth=3
-2026-12-23T12:04:23.683Z attempt_rejected lib/utils/enum.utils.ts attempt=3: ratchet: lib/utils/enum.utils.ts stage errors did not decrease (2 -> 2)
-2026-12-23T12:04:23.684Z item_needs_human lib/utils/enum.utils.ts attempts=3
-2026-12-23T12:04:24.481Z item_start lib/decorators/helpers.ts attempt=1 base=03605a1b stage_errors=2 depth=4
-2026-12-23T12:04:24.837Z item_needs_human lib/decorators/helpers.ts attempt=1: risk signal: Reflect
-2026-12-23T12:04:25.530Z item_start lib/decorators/api-response.decorator.ts attempt=1 base=03605a1b stage_errors=2 depth=5
-2026-12-23T12:04:25.945Z item_needs_human lib/decorators/api-response.decorator.ts attempt=1: risk signal: Reflect
-2026-12-23T12:04:26.686Z item_start lib/decorators/api-property.decorator.ts attempt=1 base=03605a1b stage_errors=1 depth=5
-2026-12-23T12:04:27.061Z item_needs_human lib/decorators/api-property.decorator.ts attempt=1: risk signal: Reflect
-2026-12-23T12:04:27.668Z item_start lib/services/model-properties-accessor.ts attempt=1 base=03605a1b stage_errors=3 depth=6
-2026-12-23T12:04:28.044Z item_needs_human lib/services/model-properties-accessor.ts attempt=1: risk signal: Reflect
-2026-12-23T12:04:28.775Z item_start lib/explorers/api-operation.explorer.ts attempt=1 base=03605a1b stage_errors=2 depth=6
-2026-12-23T12:04:29.126Z item_needs_human lib/explorers/api-operation.explorer.ts attempt=1: risk signal: Reflect
-2026-12-23T12:04:29.897Z item_start lib/plugin/visitors/model-class.visitor.ts attempt=1 base=03605a1b stage_errors=17 depth=7
-2026-12-23T12:04:41.169Z attempt_rejected lib/plugin/visitors/model-class.visitor.ts attempt=1: ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17)
-2026-12-23T12:04:41.969Z item_start lib/plugin/visitors/model-class.visitor.ts attempt=2 base=03605a1b stage_errors=17 depth=7
-2026-12-23T12:04:53.140Z attempt_rejected lib/plugin/visitors/model-class.visitor.ts attempt=2: ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17)
-2026-12-23T12:04:53.928Z item_start lib/plugin/visitors/model-class.visitor.ts attempt=3 base=03605a1b stage_errors=17 depth=7
-2026-12-23T12:05:04.962Z attempt_rejected lib/plugin/visitors/model-class.visitor.ts attempt=3: ratchet: lib/plugin/visitors/model-class.visitor.ts stage errors did not decrease (17 -> 17)
-2026-12-23T12:05:04.964Z item_needs_human lib/plugin/visitors/model-class.visitor.ts attempts=3
-2026-12-23T12:05:05.671Z item_start lib/type-helpers/mapped-types.utils.ts attempt=1 base=03605a1b stage_errors=5 depth=7
-2026-12-23T12:05:05.985Z item_needs_human lib/type-helpers/mapped-types.utils.ts attempt=1: risk signal: Reflect, Object.defineProperty
-2026-12-23T12:05:06.839Z item_start lib/document-builder.ts attempt=1 base=03605a1b stage_errors=3 depth=7
-2026-12-23T12:05:17.560Z attempt_rejected lib/document-builder.ts attempt=1: ratchet: lib/document-builder.ts stage errors did not decrease (3 -> 3)
-2026-12-23T12:05:18.886Z item_start lib/document-builder.ts attempt=2 base=03605a1b stage_errors=3 depth=7
-2026-12-23T12:05:30.206Z attempt_rejected lib/document-builder.ts attempt=2: ratchet: lib/document-builder.ts stage errors did not decrease (3 -> 3)
-2026-12-23T12:05:31.266Z item_start lib/document-builder.ts attempt=3 base=03605a1b stage_errors=3 depth=7
-2026-12-23T12:05:51.264Z attempt_rejected lib/document-builder.ts attempt=3: ratchet: lib/document-builder.ts stage errors did not decrease (3 -> 3)
-2026-12-23T12:05:51.267Z item_needs_human lib/document-builder.ts attempts=3
-2026-12-23T12:05:52.048Z item_start lib/plugin/visitors/controller-class.visitor.ts attempt=1 base=03605a1b stage_errors=2 depth=7
-2026-12-23T12:06:04.688Z attempt_rejected lib/plugin/visitors/controller-class.visitor.ts attempt=1: ratchet: lib/plugin/visitors/controller-class.visitor.ts stage errors did not decrease (2 -> 2)
-2026-12-23T12:06:05.834Z item_start lib/plugin/visitors/controller-class.visitor.ts attempt=2 base=03605a1b stage_errors=2 depth=7
-2026-12-23T12:06:17.057Z attempt_rejected lib/plugin/visitors/controller-class.visitor.ts attempt=2: ratchet: lib/plugin/visitors/controller-class.visitor.ts stage errors did not decrease (2 -> 2)
-2026-12-23T12:06:17.854Z item_start lib/plugin/visitors/controller-class.visitor.ts attempt=3 base=03605a1b stage_errors=2 depth=7
-2026-12-23T12:06:29.164Z attempt_rejected lib/plugin/visitors/controller-class.visitor.ts attempt=3: ratchet: lib/plugin/visitors/controller-class.visitor.ts stage errors did not decrease (2 -> 2)
-2026-12-23T12:06:29.166Z item_needs_human lib/plugin/visitors/controller-class.visitor.ts attempts=3
-2026-12-23T12:06:29.971Z item_start lib/type-helpers/deep-partial-type.helper.ts attempt=1 base=03605a1b stage_errors=3 depth=8
-2026-12-23T12:06:41.486Z attempt_rejected lib/type-helpers/deep-partial-type.helper.ts attempt=1: ratchet: lib/type-helpers/deep-partial-type.helper.ts stage errors did not decrease (3 -> 3)
-2026-12-23T12:06:42.290Z item_start lib/type-helpers/deep-partial-type.helper.ts attempt=2 base=03605a1b stage_errors=3 depth=8
-2026-12-23T12:06:53.780Z attempt_rejected lib/type-helpers/deep-partial-type.helper.ts attempt=2: ratchet: lib/type-helpers/deep-partial-type.helper.ts stage errors did not decrease (3 -> 3)
-2026-12-23T12:06:54.543Z item_start lib/type-helpers/deep-partial-type.helper.ts attempt=3 base=03605a1b stage_errors=3 depth=8
-2026-12-23T12:07:06.504Z attempt_rejected lib/type-helpers/deep-partial-type.helper.ts attempt=3: ratchet: lib/type-helpers/deep-partial-type.helper.ts stage errors did not decrease (3 -> 3)
-2026-12-23T12:07:06.505Z item_needs_human lib/type-helpers/deep-partial-type.helper.ts attempts=3
-2026-12-23T12:07:07.340Z item_start lib/type-helpers/omit-type.helper.ts attempt=1 base=03605a1b stage_errors=2 depth=8
-2026-12-23T12:07:18.511Z attempt_rejected lib/type-helpers/omit-type.helper.ts attempt=1: ratchet: lib/type-helpers/omit-type.helper.ts stage errors did not decrease (2 -> 2)
-2026-12-23T12:07:19.430Z item_start lib/type-helpers/omit-type.helper.ts attempt=2 base=03605a1b stage_errors=2 depth=8
-2026-12-23T12:07:31.535Z attempt_rejected lib/type-helpers/omit-type.helper.ts attempt=2: ratchet: lib/type-helpers/omit-type.helper.ts stage errors did not decrease (2 -> 2)
-2026-12-23T12:07:32.355Z item_start lib/type-helpers/omit-type.helper.ts attempt=3 base=03605a1b stage_errors=2 depth=8
+2026-12-23T14:06:56.746Z run_started run=noImplicitAny-20261223140656 mode=real target=swagger stage=noImplicitAny sonar_gate=true
+2026-12-23T14:06:57.034Z baseline_tsc baseline
+2026-12-23T14:07:08.137Z baseline_tsc stage
+2026-12-23T14:08:17.400Z baseline_done files=303 queued=46 stage_errors=225 baseline_errors=283 tests_passed=true
+2026-12-23T14:08:19.371Z item_start lib/extra/swagger-shim.ts attempt=1 base=03605a1b stage_errors=1 depth=0
+2026-12-23T14:12:19.266Z item_done lib/extra/swagger-shim.ts attempt=1 errors=1->0 emit=identical gate=OK
+2026-12-23T14:12:20.386Z item_start lib/utils/reverse-object-keys.util.ts attempt=1 base=d4bd72d9 stage_errors=1 depth=0
+2026-12-23T14:34:32.365Z run_resumed run=noImplicitAny-20261223140656 mode=real target=swagger stage=noImplicitAny sonar_gate=true
+2026-12-23T14:34:32.398Z skip lib/extra/swagger-shim.ts: DONE
+2026-12-23T14:34:33.809Z resumed lib/utils/reverse-object-keys.util.ts attempt=1 from=gate superstep=3 kept=input,analyst,typist,court
+2026-12-23T14:34:39.477Z item_done lib/utils/reverse-object-keys.util.ts attempt=1 errors=1->0 emit=identical gate=OK
+2026-12-23T14:34:40.412Z item_start lib/plugin/merge-options.ts attempt=1 base=140d0b58 stage_errors=1 depth=1
+2026-12-23T14:37:56.527Z item_done lib/plugin/merge-options.ts attempt=1 errors=1->0 emit=identical gate=OK
+2026-12-23T14:37:57.454Z item_start lib/plugin/utils/plugin-utils.ts attempt=1 base=df680979 stage_errors=3 depth=2
+2026-12-23T14:40:24.716Z item_done lib/plugin/utils/plugin-utils.ts attempt=1 errors=3->0 emit=identical gate=OK
+2026-12-23T14:40:25.631Z item_start lib/plugin/utils/ast-utils.ts attempt=1 base=d6f14fa1 stage_errors=3 depth=3
+2026-12-23T14:43:00.764Z item_done lib/plugin/utils/ast-utils.ts attempt=1 errors=3->0 emit=identical gate=OK
+2026-12-23T14:43:01.455Z item_start lib/utils/enum.utils.ts attempt=1 base=0a1c7f6a stage_errors=2 depth=3
+2026-12-23T14:49:59.449Z item_flagged lib/utils/enum.utils.ts attempt=1: runtime-affecting: emitted JavaScript differs from the original
+2026-12-23T14:50:01.398Z item_start lib/decorators/helpers.ts attempt=1 base=0a1c7f6a stage_errors=2 depth=4
+2026-12-23T14:50:13.342Z item_needs_human lib/decorators/helpers.ts attempt=1: risk signal: Reflect
+2026-12-23T14:50:14.594Z item_start lib/decorators/api-response.decorator.ts attempt=1 base=0a1c7f6a stage_errors=2 depth=5
+2026-12-23T14:50:16.083Z item_needs_human lib/decorators/api-response.decorator.ts attempt=1: risk signal: Reflect
+2026-12-23T14:50:16.869Z item_start lib/decorators/api-property.decorator.ts attempt=1 base=0a1c7f6a stage_errors=1 depth=5
+2026-12-23T14:50:17.644Z item_needs_human lib/decorators/api-property.decorator.ts attempt=1: risk signal: Reflect
+2026-12-23T14:50:18.528Z item_start lib/services/model-properties-accessor.ts attempt=1 base=0a1c7f6a stage_errors=3 depth=6
+2026-12-23T14:50:19.172Z item_needs_human lib/services/model-properties-accessor.ts attempt=1: risk signal: Reflect
+2026-12-23T14:50:19.685Z item_start lib/explorers/api-operation.explorer.ts attempt=1 base=0a1c7f6a stage_errors=2 depth=6
+2026-12-23T14:50:20.374Z item_needs_human lib/explorers/api-operation.explorer.ts attempt=1: risk signal: Reflect
+2026-12-23T14:50:21.011Z item_start lib/plugin/visitors/model-class.visitor.ts attempt=1 base=0a1c7f6a stage_errors=17 depth=7
+2026-12-23T14:52:49.051Z item_done lib/plugin/visitors/model-class.visitor.ts attempt=1 errors=17->0 emit=identical gate=OK
+2026-12-23T14:52:49.734Z item_start lib/type-helpers/mapped-types.utils.ts attempt=1 base=9167b3aa stage_errors=5 depth=7
+2026-12-23T14:52:50.532Z item_needs_human lib/type-helpers/mapped-types.utils.ts attempt=1: risk signal: Reflect, Object.defineProperty
+2026-12-23T14:52:51.191Z item_start lib/document-builder.ts attempt=1 base=9167b3aa stage_errors=3 depth=7
+2026-12-23T14:57:29.153Z item_flagged lib/document-builder.ts attempt=1: runtime-affecting: emitted JavaScript differs from the original
+2026-12-23T14:57:30.451Z item_start lib/plugin/visitors/controller-class.visitor.ts attempt=1 base=9167b3aa stage_errors=2 depth=7
+2026-12-23T14:59:22.544Z run_resumed run=noImplicitAny-20261223140656 mode=real target=swagger stage=noImplicitAny sonar_gate=true
+2026-12-23T14:59:22.555Z skip lib/extra/swagger-shim.ts: DONE
+2026-12-23T14:59:22.556Z skip lib/utils/reverse-object-keys.util.ts: DONE
+2026-12-23T14:59:22.557Z skip lib/plugin/merge-options.ts: DONE
+2026-12-23T14:59:22.558Z skip lib/plugin/utils/plugin-utils.ts: DONE
+2026-12-23T14:59:22.559Z skip lib/plugin/utils/ast-utils.ts: DONE
+2026-12-23T14:59:22.560Z skip lib/utils/enum.utils.ts: FLAGGED
+2026-12-23T14:59:22.562Z skip lib/decorators/helpers.ts: NEEDS_HUMAN
+2026-12-23T14:59:22.563Z skip lib/decorators/api-response.decorator.ts: NEEDS_HUMAN
+2026-12-23T14:59:22.563Z skip lib/decorators/api-property.decorator.ts: NEEDS_HUMAN
+2026-12-23T14:59:22.564Z skip lib/services/model-properties-accessor.ts: NEEDS_HUMAN
+2026-12-23T14:59:22.565Z skip lib/explorers/api-operation.explorer.ts: NEEDS_HUMAN
+2026-12-23T14:59:22.566Z skip lib/plugin/visitors/model-class.visitor.ts: DONE
+2026-12-23T14:59:22.566Z skip lib/type-helpers/mapped-types.utils.ts: NEEDS_HUMAN
+2026-12-23T14:59:22.567Z skip lib/document-builder.ts: FLAGGED
+2026-12-23T14:59:24.013Z resumed lib/plugin/visitors/controller-class.visitor.ts attempt=1 from=typist superstep=1 kept=input,analyst
+2026-12-23T15:02:03.428Z item_done lib/plugin/visitors/controller-class.visitor.ts attempt=1 errors=2->0 emit=identical gate=OK
+2026-12-23T15:17:10.113Z run_resumed run=noImplicitAny-20261223140656 mode=real target=swagger stage=noImplicitAny sonar_gate=true
+2026-12-23T15:17:10.130Z skip lib/extra/swagger-shim.ts: DONE
+2026-12-23T15:17:10.131Z skip lib/utils/reverse-object-keys.util.ts: DONE
+2026-12-23T15:17:10.132Z skip lib/plugin/merge-options.ts: DONE
+2026-12-23T15:17:10.133Z skip lib/plugin/utils/plugin-utils.ts: DONE
+2026-12-23T15:17:10.134Z skip lib/plugin/utils/ast-utils.ts: DONE
+2026-12-23T15:17:10.135Z skip lib/utils/enum.utils.ts: FLAGGED
+2026-12-23T15:17:10.136Z skip lib/decorators/helpers.ts: NEEDS_HUMAN
+2026-12-23T15:17:10.137Z skip lib/decorators/api-response.decorator.ts: NEEDS_HUMAN
+2026-12-23T15:17:10.138Z skip lib/decorators/api-property.decorator.ts: NEEDS_HUMAN
+2026-12-23T15:17:10.139Z skip lib/services/model-properties-accessor.ts: NEEDS_HUMAN
+2026-12-23T15:17:10.139Z skip lib/explorers/api-operation.explorer.ts: NEEDS_HUMAN
+2026-12-23T15:17:10.140Z skip lib/plugin/visitors/model-class.visitor.ts: DONE
+2026-12-23T15:17:10.142Z skip lib/type-helpers/mapped-types.utils.ts: NEEDS_HUMAN
+2026-12-23T15:17:10.143Z skip lib/document-builder.ts: FLAGGED
+2026-12-23T15:17:10.145Z skip lib/plugin/visitors/controller-class.visitor.ts: DONE
+2026-12-23T15:17:10.146Z budget_stop reason=max_minutes
+2026-12-23T15:17:21.228Z run_finished run=noImplicitAny-20261223140656 stop=max_minutes accepted=7 flagged=2 needs_human=6 held_sonar=0 pending=31 stage_errors=225->197
+2026-12-23T15:17:21.929Z report_written md=runs\morning-report.md html=runs\morning-report.html webhook=false
+2026-12-23T15:32:39.269Z run_limit_extended max_minutes=60->89 max_tirion_calls=60 (previous end 2026-12-23T15:17:21.209Z)
+2026-12-23T15:32:39.271Z run_resumed run=noImplicitAny-20261223140656 mode=real target=swagger stage=noImplicitAny sonar_gate=true
+2026-12-23T15:32:39.296Z skip lib/extra/swagger-shim.ts: DONE
+2026-12-23T15:32:39.299Z skip lib/utils/reverse-object-keys.util.ts: DONE
+2026-12-23T15:32:39.301Z skip lib/plugin/merge-options.ts: DONE
+2026-12-23T15:32:39.302Z skip lib/plugin/utils/plugin-utils.ts: DONE
+2026-12-23T15:32:39.303Z skip lib/plugin/utils/ast-utils.ts: DONE
+2026-12-23T15:32:39.305Z skip lib/utils/enum.utils.ts: FLAGGED
+2026-12-23T15:32:39.307Z skip lib/decorators/helpers.ts: NEEDS_HUMAN
+2026-12-23T15:32:39.308Z skip lib/decorators/api-response.decorator.ts: NEEDS_HUMAN
+2026-12-23T15:32:39.309Z skip lib/decorators/api-property.decorator.ts: NEEDS_HUMAN
+2026-12-23T15:32:39.310Z skip lib/services/model-properties-accessor.ts: NEEDS_HUMAN
+2026-12-23T15:32:39.311Z skip lib/explorers/api-operation.explorer.ts: NEEDS_HUMAN
+2026-12-23T15:32:39.314Z skip lib/plugin/visitors/model-class.visitor.ts: DONE
+2026-12-23T15:32:39.315Z skip lib/type-helpers/mapped-types.utils.ts: NEEDS_HUMAN
+2026-12-23T15:32:39.317Z skip lib/document-builder.ts: FLAGGED
+2026-12-23T15:32:39.318Z skip lib/plugin/visitors/controller-class.visitor.ts: DONE
+2026-12-23T15:32:41.300Z item_start lib/type-helpers/deep-partial-type.helper.ts attempt=1 base=092451a5 stage_errors=3 depth=8
+2026-12-23T15:36:35.393Z item_done lib/type-helpers/deep-partial-type.helper.ts attempt=1 errors=3->0 emit=identical gate=OK
+2026-12-23T15:36:35.404Z budget_stop reason=max_minutes
+2026-12-23T15:36:44.884Z run_finished run=noImplicitAny-20261223140656 stop=max_minutes accepted=8 flagged=2 needs_human=6 held_sonar=0 pending=30 stage_errors=225->194
+2026-12-23T15:36:44.944Z report_written md=runs\morning-report.md html=runs\morning-report.html webhook=false

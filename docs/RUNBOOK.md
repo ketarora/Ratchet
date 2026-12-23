@@ -15,7 +15,7 @@ Deadline: **Wed 23 Dec, 23:59 IST**. Plan A: run the night of **Mon 21 → Tue 2
 3. **Target fork on the laptop**
    ```bash
    git clone https://github.com/ketarora/swagger.git ../swagger
-   cd ../swagger && npm ci && npm test        # expect ~927 tests pass in ~90 s
+   cd ../swagger && npm ci && npm test        # expect ~929 tests pass in ~60–90 s
    ```
    Leave `../swagger` clean on `master` — the fork's default branch (Ratchet creates `night-shift/staging` itself). Ratchet's default base branch is `main`, so set `RATCHET_BASE_BRANCH=master` in `.env`; preflight fails if base branch and GitHub default branch differ.
 4. **SonarQube Cloud** (sign in with GitHub; Free plan):
